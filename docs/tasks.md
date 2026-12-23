@@ -137,10 +137,32 @@ taille de texte avec une police système déjà agrandie.
 
 Skills : `foningo-design` (icône, fiche), `foningo-dev` (publication)
 
-- [ ] Icône pigeon
-- [ ] Fiche Play Store FR
-- [ ] Politique de confidentialité
-- [ ] Publication
+- [x] Icône pigeon (dessinée par moi : **à relire**, voir Décisions)
+- [x] Fiche Play Store FR (`docs/play-store.md`, brouillon à relire)
+- [x] Politique de confidentialité (`docs/confidentialite.md`, brouillon,
+  hébergement à choisir)
+- [!] Publication : **impossible depuis ici**, voir ci-dessous
+
+Ce qui est prêt : un build de publication réduit (`bundleRelease`,
+`assembleRelease`), non signé. Essayé sur l'émulateur, signé avec la clé
+de debug jetable : saisie, partage, sélection de texte et paramètres
+marchent, aucun plantage.
+
+Ce qu'il reste à faire à la main, dans l'ordre :
+1. Créer la clé de signature (`keytool -genkeypair ...`) et la garder
+   hors du dépôt, avec une copie de secours. C'est la question encore
+   ouverte de la phase 0 : sans cette clé, plus aucune mise à jour n'est
+   possible. Avec « Play App Signing », Google garde la clé finale et
+   vous gardez une clé d'envoi.
+2. Créer le compte Play Console (frais d'inscription uniques).
+3. Héberger la politique de confidentialité sur une page publique, et
+   mettre l'adresse e-mail de contact dedans.
+4. Prendre les captures d'écran sur le Galaxy S25.
+5. Générer l'AAB signé et l'envoyer en test interne d'abord.
+6. Remplir la fiche avec `docs/play-store.md` (dont « Sécurité des
+   données »).
+Pour les comptes personnels récents, Google demande un test fermé avec
+des testeurs avant la production : à vérifier dans la console.
 
 ## Design à reporter dans Penpot
 
@@ -387,3 +409,35 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   démarrage Android avant que l'app dessine) et le sélecteur de date
   qui reste clair en thème Sombre (voir ticket 5). Corriger l'un ou
   l'autre demande des choix de design : à décider.
+
+### Ticket 8
+
+- **Icône** : un pigeon blanc, de profil, sur le bleu d'accent du thème
+  Bleu pigeon (`#6E87A3`). Dessiné à la main en vecteur, donc simple. Elle
+  se lit bien en petit sur l'émulateur, mais je ne suis pas dessinateur :
+  c'est le point à regarder en premier. Une version monochrome existe
+  pour les icônes thématiques d'Android 13. Le fichier de dessin est
+  `ic_launcher_pigeon.xml`, facile à remplacer par un vrai dessin.
+- **Sauvegarde cloud désactivée** (`allowBackup=false`). La règle 6 de la
+  référence dit que rien ne sort sans action de l'utilisateur : la
+  sauvegarde automatique d'Android envoyait les notes vers Google sans
+  qu'on le demande. Conséquence : changer de téléphone ne restaure plus
+  les notes toute seule. Le remède est l'export JSON puis l'import. Pour
+  revenir en arrière, remettre `true` dans le manifeste.
+- **Build réduit** (R8 et ressources) : 2,3 Mo au lieu de 14,9 Mo. Essayé
+  sur l'émulateur, aucune règle spéciale n'a été nécessaire. Le fichier
+  de règles est vide exprès, avec la consigne d'y ajouter une règle
+  seulement quand un plantage le demande.
+- **Permissions** : l'app ne demande aucune permission sensible et pas
+  `INTERNET`. Mais le manifeste fusionné contient 4 permissions
+  techniques venues de la bibliothèque du widget (voir
+  `docs/play-store.md`). J'ai d'abord écrit « aucune permission » dans la
+  politique, puis corrigé après avoir lu le manifeste final. Je ne les ai
+  pas retirées : elles servent au widget, et le retirer pourrait le casser
+  sans que je puisse le prouver ici.
+- **Textes** : écrits dans l'esprit de la référence (mots simples, pas
+  de promesse que l'app ne tient pas). La fiche dit « Sans compte » et
+  « Aucun accès à Internet », vrais aujourd'hui. Elle ne dit jamais
+  « envoyé ».
+- **Public** : 13 ans et plus, non destiné aux enfants. C'est mon choix
+  par défaut, à confirmer par l'auteur.
