@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import dev.sitraka.foningo.actions.ActionsEcran
 import dev.sitraka.foningo.nouveau.NouveauEcran
 import dev.sitraka.foningo.prets.PretsEcran
 import dev.sitraka.foningo.theme.NomTheme
@@ -37,7 +38,12 @@ class MainActivity : ComponentActivity() {
                         onNouveau = { nav.aller(Ecran.Nouveau) },
                         onParametres = { nav.aller(Ecran.Parametres) },
                     )
-                    Ecran.Actions -> Unit
+                    Ecran.Actions -> ActionsEcran(
+                        idElement = nav.idElement,
+                        onRetour = { nav.retour() },
+                        onModifier = { nav.aller(Ecran.Nouveau, nav.idElement) },
+                        onParametres = { nav.aller(Ecran.Parametres) },
+                    )
                     Ecran.Parametres -> Unit
                 }
             }
