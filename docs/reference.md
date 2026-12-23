@@ -46,8 +46,9 @@ inspirée de Drafts (iOS), adaptée à Android avec ses intents.
    (l'éditeur), **Prêts** (la liste), **Envoyer** (l'action),
    **Modifier**, **Archiver après action**, **Récents**.
 8. Interface épurée inspirée iOS, couleurs très légères et
-   discrètes, aucun bruit visuel, pas de blabla sur les écrans
-   (un seul indice gardé : « Glisser pour déplacer »).
+   discrètes, aucun bruit visuel, pas de blabla sur les écrans.
+   Un seul indice gardé : « Glisser pour déplacer ». Les messages
+   courts d'erreur et d'écran vide restent permis.
 
 ## 3. Maquette Penpot
 
@@ -74,8 +75,8 @@ agit sur la page ouverte.
 - Police : **Source Sans 3** (validée sur maquettes). Échelle :
   titre d'écran 32 semibold, texte saisi 28, item de liste 17,
   label d'action 12, secondaire 14.
-- Icônes : **Material Symbols Outlined, regular partout**, trait
-  fin, contour, fill 0, une seule couleur, aucun fond derrière,
+- Icônes : **Material Symbols Outlined, regular partout**, graisse
+  400, contour, fill 0, une seule couleur, aucun fond derrière,
   y compris les items de Prêts et les Paramètres. Jamais les
   icônes des applications : équivalent générique + label qui dit
   l'app (WhatsApp = `forum` + label « WhatsApp »).
@@ -91,15 +92,14 @@ agit sur la page ouverte.
     (`link`, `lightbulb`, `description`…).
 - Tokens Bleu pigeon (défaut) : fond `#FFFFFF`, carte `#F2F6FA`,
   barre d'actions `#EDF2F8`, texte `#33475B`, texte secondaire
-  `#7A8CA0`, accent `#6E87A3`, bordure `#DCE6EF`.
+  `#5C6F83`, accent `#6E87A3`, bordure `#DCE6EF`.
+  - L'accent sert aux icônes, jamais aux petits textes.
 - Thème **Gris foncé** : c'est la couleur du **texte** (quasi noir
   `#1C1E21`) sur interface claire, cartes et barre en gris très
   léger. Ce n'est pas un thème sombre.
 - Thème **Sombre** : interface entière sombre, fond quasi noir
   `#121417`, cartes `#1C2026`, texte clair, icônes en clair
   discret `#A9BCCD`.
-- Les palettes Gris foncé et Sombre sont des propositions
-  cohérentes, à faire valider à l'œil par l'auteur.
 
 ## 4. Écrans et navigation
 
@@ -116,23 +116,29 @@ n'est pas un onglet : on envoie depuis un texte saisi ou un
   le clavier se ferme) : favorites SMS, E-mail, Calendrier,
   Tâche, puis **+**, icône regular + label dessous, fin
   séparateur au-dessus, fond très léger, **pas de petites cartes**
-  par action, hauteur totale de l'emplacement minimale.
+  par action, hauteur totale de l'emplacement minimale, avec des
+  zones tactiles d'au moins 48 dp.
 - **02 Prêts** : liste chronologique inverse, recherche
   instantanée, bouton **+** rond d'ajout, menu ⋯. Icône de chaque
   item automatique selon le contenu détecté, aucun choix manuel,
   pas de labels au MVP. Appui sur un élément = ses actions
   (favorites, Modifier, Plus), pas d'ouverture directe en
-  édition. Swipe archiver, suppression, état vide soigné.
+  édition. Swipe archiver, suppression, toutes deux annulables,
+  état vide soigné.
 - **03 Actions** : même écran que Nouveau à un clavier près,
   contenu affiché en plein texte, même barre d'actions au même
   emplacement et à la même taille (favorites puis +), **Modifier**
-  à part au-dessus, et **ligne de récents** propre à Foningo
-  entre Modifier et la barre : destinataires/destinations
-  fréquents appris de l'usage dans l'app, avatars initiales +
-  badge regular de l'app, prénom dessous, aucun titre. Vide au
-  départ, se remplit à l'usage, désactivable (« Récents »). Les
-  suggestions de destinataires du système Android ne sont pas
-  récupérables par une autre app, ne pas tenter.
+  à part au-dessus, et **ligne de récents** entre Modifier et la
+  barre.
+  - Au MVP, les récents sont des **destinations** : apps et
+    fichiers Markdown utilisés depuis Foningo. Icône regular
+    générique, nom dessous, aucun titre.
+  - Vide au départ, se remplit à l'usage, désactivable
+    (« Récents »).
+  - Pas de personnes au MVP : quand le destinataire est choisi
+    dans l'autre app, Foningo ne le connaît pas. Les suggestions
+    de destinataires du système Android ne sont pas récupérables
+    par une autre app, ne pas tenter.
 - **04 Paramètres** : carte Thème (3 pastilles rondes Bleu pigeon
   / Gris foncé / Sombre, sélectionnée avec coche), carte Actions
   (toutes les actions dans la même carte, poignées de glisser à
@@ -140,16 +146,26 @@ n'est pas un onglet : on envoie depuis un texte saisi ou un
   séparateur **légèrement plus épais** entre les 4 premières et
   le reste, aucun texte explicatif), carte sans titre avec
   « Archiver après action » et « Récents », simples interrupteurs
-  sans poignée.
+  sans poignée. Taille de texte, ouverture et export/import
+  restent à maquetter.
 - Menu ⋯ dans l'en-tête de Nouveau, Prêts et Actions, menant à
   l'archive et aux paramètres. L'écran archive lui-même n'est pas
   encore maquetté : le proposer à l'auteur avant de l'inventer.
 
-## 5. Comportements validés
+## 5. Comportements
 
-- **Archivage automatique après action** : une fois partagé/
-  envoyé, l'élément quitte Prêts et part dans l'archive.
-  Configurable, activé par défaut.
+- **Archivage automatique après action** : l'élément quitte Prêts
+  et part dans l'archive. Configurable, activé par défaut,
+  toujours annulable.
+  - Se déclenche quand l'autre app s'ouvre ou que le fichier est
+    écrit. Foningo ne prétend pas savoir si l'envoi a abouti et
+    n'affiche jamais « envoyé ».
+  - Archivent : Partager, WhatsApp, E-mail, SMS, Calendrier,
+    Tâche, Markdown nouveau, Markdown ajouter.
+  - N'archivent pas : Copier, Ouvrir le lien, Transformations.
+- **Échec d'une action** : l'élément reste dans Prêts, avec un
+  message court.
+- **Brouillon vide** : jamais enregistré.
 - **Actions activables** : chaque action activable/désactivable
   dans les paramètres, seules les actives sont visibles.
 - **Ordre des actions** : glisser-déposer dans les paramètres,
@@ -157,7 +173,10 @@ n'est pas un onglet : on envoie depuis un texte saisi ou un
   le « + ».
 - **Réception par partage** : Foningo cible de partage Android
   (texte et liens), confirmation discrète sans quitter l'app
-  d'origine, titre du lien récupéré si possible.
+  d'origine. Le titre du lien est gardé si l'app d'origine le
+  fournit ; Foningo ne contacte jamais le site pour le trouver.
+- **Import** : ajoute aux éléments existants, sans les écraser.
+  Un import raté ne modifie rien.
 - Actions intégrées MVP : copier, partager, WhatsApp, e-mail
   (1re ligne = objet), SMS, événement calendrier (sélecteur de
   date classique), tâche (partage ciblé vers l'app de tâches
@@ -173,14 +192,18 @@ n'est pas un onglet : on envoie depuis un texte saisi ou un
 - Aucun backend au MVP. Surfaces système : widget écran
   d'accueil (Nouveau + Prêts), tuile Quick Settings, raccourcis
   appui long, « Nouveau » dans le menu de sélection de texte.
+- Confidentialité : aucune requête réseau faite par Foningo.
+  Rien ne sort sans action de l'utilisateur.
+- Sauvegarde automatique Android vers le compte Google :
+  désactivée au MVP. L'export est le moyen de sauvegarde.
 - Export Markdown / texte / JSON, import JSON (exporter puis
-  réimporter restitue Prêts à l'identique).
+  réimporter dans une app vide restitue Prêts à l'identique).
 - Tests sur Galaxy S25 de l'auteur.
 - Hors périmètre MVP : synchro/comptes/cloud, parsing de dates
   (v1.1, règles déterministes FR puis EN, corpus Duckling/Chrono,
-  aperçu toujours visible avant création d'événement), actions
-  personnalisées/workspaces/scripting, collaboration, Wear OS,
-  iOS, web, IA.
+  aperçu toujours visible avant création d'événement), personnes
+  dans les récents, actions personnalisées/workspaces/scripting,
+  collaboration, Wear OS, iOS, web, IA.
 
 ## 7. Ordre de travail (tickets)
 
@@ -189,25 +212,34 @@ n'est pas un onglet : on envoie depuis un texte saisi ou un
 2. **Nouveau** : page blanche, clavier levé, sauvegarde auto,
    compteur, dictée. Écrire, fermer, rouvrir : l'élément est
    dans Prêts.
-3. **Prêts** : liste, recherche, +, icônes auto, appui = actions,
-   swipe. Traiter 10 brouillons en moins de 2 minutes sans menu.
+3. **Prêts** : liste, recherche, +, icônes auto, swipe annulable,
+   appui = écran Actions avec Modifier, Copier et Partager.
+   Traiter 10 brouillons en moins de 2 minutes sans menu.
 4. **Réception par partage** : partager une vidéo YouTube vers
    Foningo prend moins de temps que s'envoyer un e-mail.
-5. **Envoyer** : actions intégrées, barre favorites, activables,
-   glissables, archivage configurable, ligne de récents.
+5. **Envoyer**, en quatre étapes :
+   - **5a Actions** : les autres actions intégrées, app absente
+     et échecs compris.
+   - **5b Barre** : favorites, +, actions activables et
+     glissables dans les paramètres.
+   - **5c Archivage** : archivage après action, annulation,
+     réglage, écran archive une fois maquetté et validé.
+   - **5d Récents** : ligne de destinations et réglage.
 6. **Surfaces système** : widget, tuile, raccourcis, sélection
    de texte. Noter depuis l'écran d'accueil en 1 tap.
-7. **Réglages et export** : thèmes, taille de texte, ouverture,
-   Archiver après action, Récents, export/import.
+7. **Réglages et export** : choix du thème, taille de texte,
+   ouverture, export/import.
 8. **Finition** : icône pigeon, fiche Play Store FR (mots-clés
    « capture rapide », « brouillons », « notes rapides »),
-   confidentialité (données locales, rien ne sort), publication.
+   confidentialité (données locales, aucune requête réseau),
+   publication.
 
 ## 8. Comment travailler avec l'auteur
 
 - L'auteur ne maîtrise pas encore Kotlin ni l'environnement
-  Android. **Expliquer chaque brique avant de la coder** : ce
-  qu'on fait, comment, pourquoi. Pas de vibe-coding aveugle, pas
+  Android. **Expliquer chaque brique à sa première apparition**,
+  avant de la coder : ce qu'on fait, comment, pourquoi. Ensuite,
+  n'expliquer que ce qui change. Pas de vibe-coding aveugle, pas
   de résultats sans compréhension. Valider un point à la fois.
 - Réponses en français, directes, sans préambule inutile.
 - **Ne jamais présenter une supposition comme un fait vérifié.**
@@ -221,5 +253,33 @@ n'est pas un onglet : on envoie depuis un texte saisi ou un
   Ce n'est pas une clearance juridique (marques similaires ou
   phonétiques non exclues) : recherche d'antériorité avant
   engagement public, achat du domaine non fait.
-- Toute nouvelle décision validée se consigne dans les specs,
+- Toute nouvelle décision validée se consigne dans ce document,
   pas seulement dans le code ou la maquette.
+
+## 9. Rejeté
+
+Ne pas reproposer :
+
+- Barre d'onglets, écran d'envoi vide.
+- Petites cartes par action, fond derrière les icônes.
+- Icônes des applications.
+- Dossiers, labels manuels, choix manuel de l'icône.
+- Texte explicatif sur les écrans.
+- Achat unique, services IA.
+
+## 10. À valider ou à maquetter
+
+Ne pas traiter ces points comme acquis. Demander à l'auteur avant
+de coder ce qui en dépend.
+
+- Palettes Gris foncé et Sombre, à valider à l'œil.
+- Texte secondaire `#5C6F83` (remplace `#7A8CA0`, trop clair),
+  à valider à l'œil puis à reporter dans Penpot.
+- Récents limités aux destinations : maquette de l'écran 03 à
+  mettre à jour (avatars et prénoms à retirer).
+- Écran archive.
+- Paramètres : taille de texte, ouverture, export/import.
+- Réglage « ouverture » : définir ce qu'il propose.
+- Tâche : que faire si plusieurs apps de tâches sont installées,
+  ou aucune.
+- Export JSON : inclure ou non l'archive et les réglages.
