@@ -38,7 +38,7 @@ CE QUE FONINGO FAIT
 • Des actions en 1 ou 2 taps : SMS, e-mail, calendrier, tâche, WhatsApp, partager, copier, ouvrir un lien, fichier Markdown.
 • Transformations de texte : majuscules, minuscules, une seule ligne, puces.
 • Vos actions favorites en bas de l'écran. Vous choisissez lesquelles et dans quel ordre.
-• Récents : retrouvez en un tap les endroits que vous utilisez le plus.
+• Récents : retrouvez en un tap les personnes et les endroits que vous utilisez le plus.
 • Archive : rien n'est perdu, tout se rétablit.
 • Notez depuis l'écran d'accueil : widget, tuile des réglages rapides, raccourcis de l'icône.
 • Recevez du texte et des liens depuis les autres applications.

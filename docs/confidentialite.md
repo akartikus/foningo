@@ -14,9 +14,11 @@ Foningo ne collecte rien : vos notes restent sur votre téléphone.
 
 - Vos notes (texte et liens) et leur date.
 - Vos réglages : thème, taille du texte, actions choisies et leur ordre.
-- Les endroits où vous avez envoyé une note (nom de l'application ou
-  du fichier), pour la ligne « Récents ». Vous pouvez la désactiver
-  dans les paramètres.
+- Les endroits et les personnes à qui vous avez envoyé une note (nom de
+  l'application ou du fichier, nom et numéro ou adresse e-mail du contact
+  que vous avez choisi), pour la ligne « Récents ». Seuls les 20
+  derniers sont gardés. Vous pouvez désactiver la ligne dans les
+  paramètres.
 - L'adresse du fichier Markdown choisi pour « Markdown ajouter ».
 
 Tout cela est gardé dans l'espace privé de l'application. Les autres
@@ -45,7 +47,9 @@ message a été envoyé.
 Foningo ne demande aucune autorisation sensible : ni Internet, ni
 contacts, ni stockage, ni micro, ni position. Pour lire ou écrire un
 fichier, il utilise le sélecteur de fichiers d'Android : il ne voit que
-le fichier que vous choisissez.
+le fichier que vous choisissez. Il fait de même pour un contact : il
+ne voit que celui que vous choisissez dans la liste d'Android, jamais
+votre carnet d'adresses.
 
 Le widget de l'écran d'accueil utilise une bibliothèque d'Android qui
 ajoute quatre autorisations techniques (rester éveillé pour se mettre à

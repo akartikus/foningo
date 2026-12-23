@@ -155,12 +155,17 @@ minimale.
 - **03 Actions** : comme Nouveau, sans clavier. Contenu en plein
   texte, puis **Modifier** à part, la **ligne de récents** et la
   barre d'actions.
-  - Récents = **destinations** utilisées depuis Foningo : apps et
-    fichiers Markdown. Icône générique, nom dessous, aucun titre.
-    Vide au départ, se remplit à l'usage.
-  - Pas de personnes au MVP : un destinataire choisi dans l'autre
-    app reste inconnu de Foningo, et les suggestions du système
-    Android ne sont pas récupérables.
+  - Récents = **destinations** utilisées depuis Foningo : apps,
+    fichiers Markdown et **personnes**. Aucun titre. Vide au départ,
+    se remplit à l'usage.
+  - Personnes (décision de l'auteur, 23/12/2026) : pour SMS, E-mail
+    et WhatsApp, un tap ouvre la liste des contacts d'Android (sans
+    permission). Foningo ouvre ensuite l'app adressée à la personne
+    et la garde en récent : rond avec l'initiale, petite icône de
+    l'action, prénom dessous. Un tap dessus envoie directement. Les
+    20 derniers sont gardés. Pas de photo, pas de lecture du carnet.
+  - Apps et fichiers : icône générique, nom dessous (Calendrier,
+    Tâche, Markdown).
 - **04 Paramètres** :
   - Carte Thème : 3 pastilles rondes, coche sur la sélection.
   - Carte Actions : toutes dans la même carte, poignée de glisser
@@ -307,7 +312,6 @@ dépend, puis déplacer la décision dans la section concernée.
 - Palettes Gris foncé et Sombre, à valider à l'œil.
 - Texte secondaire `#5C6F83` (remplace `#7A8CA0`, trop clair) : à
   valider à l'œil, puis à reporter dans Penpot.
-- Écran 03 : retirer les avatars et prénoms des récents.
 - Écran archive : à proposer avant de l'inventer.
 - Paramètres : taille de texte, ouverture, export/import.
 - Suivre ou non le thème clair/sombre du système, en plus des trois

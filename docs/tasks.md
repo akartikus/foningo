@@ -457,3 +457,33 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
 - **Icône, thème** : inchangés, à la demande de l'auteur. L'icône
   définitive sera fournie plus tard.
 - **Récents** : à clarifier avec l'auteur (voir la question posée).
+
+### Récents avec des personnes
+
+Demande de l'auteur : « SMS avec Annah » dans les récents, comme sur la
+maquette 03 (rond avec initiale, petite icône, prénom). La référence
+disait « pas de personnes au MVP » : elle est mise à jour.
+
+- **Comment Foningo connaît Annah** : SMS, E-mail et WhatsApp ouvrent le
+  sélecteur de contacts d'Android. Il ne demande aucune permission et ne
+  donne que le contact choisi. Choix de l'auteur parmi trois options. Lire
+  l'historique des SMS a été écarté : permission sensible, refusée par
+  Google sans raison forte.
+- **Coût** : un tap de plus la première fois pour une personne. Ensuite,
+  un tap sur son prénom envoie directement. Un numéro absent des
+  contacts ne peut plus être saisi dans Foningo : il faut l'ajouter aux
+  contacts d'abord. À signaler à l'auteur, une option « Autre personne »
+  reste possible.
+- **Stockage** : table `destination` existante, pas de migration. La clé
+  est `contact:` + numéro ou adresse, le nom est le nom complet. Seuls les
+  20 derniers sont gardés. Les anciens récents SMS/E-mail/WhatsApp (qui
+  gardaient une app) ne sont plus affichés.
+- **WhatsApp** : le numéro est mis au format international avec le pays
+  du téléphone, puis ouvert par `wa.me`. Si le numéro ne peut pas être
+  converti, WhatsApp s'ouvre sans destinataire. Non testé : pas de
+  WhatsApp sur l'émulateur.
+- **Vie privée** : nom et numéro restent sur le téléphone. Politique de
+  confidentialité mise à jour.
+- **Vérifié** : émulateur, contact « Annah Rakoto », SMS puis récent
+  « Annah » puis envoi direct en un tap. Non vérifié : E-mail, WhatsApp,
+  thèmes sombres, plusieurs numéros pour un même contact.
