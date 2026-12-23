@@ -44,6 +44,8 @@ class NouveauViewModel(
     }
 
     fun saisir(nouveau: String) {
+        // Same text again (field filled from the saved note): nothing to save
+        if (nouveau == _texte.value) return
         _texte.value = nouveau
         _sauve.value = false
     }
