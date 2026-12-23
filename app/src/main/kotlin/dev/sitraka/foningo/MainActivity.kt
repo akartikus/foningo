@@ -1,5 +1,6 @@
 package dev.sitraka.foningo
 
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -9,6 +10,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.activity.viewModels
 import android.content.Intent
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
@@ -18,6 +21,7 @@ import dev.sitraka.foningo.nouveau.NouveauEcran
 import dev.sitraka.foningo.parametres.ParametresEcran
 import dev.sitraka.foningo.prets.PretsEcran
 import dev.sitraka.foningo.theme.ThemeFoningo
+import dev.sitraka.foningo.theme.couleursDe
 
 class MainActivity : ComponentActivity() {
     private val nav: Navigation by viewModels()
@@ -25,6 +29,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Same color as the screen, so no white flash before the first frame
+        val reglages0 = (application as FoningoApp).reglages
+        window.setBackgroundDrawable(ColorDrawable(couleursDe(reglages0.theme.value).fond.toArgb()))
         // Only the first launch: after a rotation the saved screen is kept
         if (savedInstanceState == null) {
             ouvrirDepuis(intent)
@@ -35,6 +42,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val theme by (application as FoningoApp).reglages.theme.collectAsState()
             val taille by (application as FoningoApp).reglages.tailleTexte.collectAsState()
+            LaunchedEffect(theme) {
+                window.setBackgroundDrawable(ColorDrawable(couleursDe(theme).fond.toArgb()))
+            }
             val densite = LocalDensity.current
             // Our factor is applied on top of the system font size
             CompositionLocalProvider(
