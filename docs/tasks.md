@@ -115,12 +115,23 @@ Skills : `foningo-dev`
 
 Skills : `foningo-dev`, `foningo-design`
 À trancher : écran Paramètres (taille de texte, ouverture, export),
-thème système
+thème système (voir Décisions du ticket 7)
 
-- [ ] Choix du thème
-- [ ] Taille de texte, ouverture
-- [ ] Export Markdown, texte, JSON
-- [ ] Import JSON (ajoute sans écraser)
+- [x] Choix du thème
+- [x] Taille de texte, ouverture
+- [x] Export Markdown, texte, JSON
+- [x] Import JSON (ajoute sans écraser)
+
+Vérifié sur l'émulateur : les 3 thèmes à l'écran (dont Gris foncé, resté
+à voir jusque-là), le choix survit à un redémarrage, les 3 tailles de
+texte, « Ouvrir sur Prêts » (lancement par l'icône) tandis que le
+raccourci ouvre toujours une page blanche, export JSON et Markdown par
+le vrai sélecteur de fichiers, import du même fichier (rien en double),
+import d'un fichier avec une note nouvelle (ajoutée), import d'un fichier
+dont une note est cassée (tout refusé, base inchangée).
+Non vérifié : export Texte (même code que Markdown, testé en unitaire),
+import après un export fait sur un autre téléphone, très gros fichier,
+taille de texte avec une police système déjà agrandie.
 
 ### 8. Finition
 
@@ -329,3 +340,50 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   l'aperçu dans le sélecteur de widgets est une icône par défaut.
 - **Widget à jour** : redessiné à chaque changement de Prêts tant que
   l'app tourne, sans mise à jour périodique (économie de batterie).
+
+### Ticket 7
+
+- **Thème** : 3 pastilles rondes, la coche sur le thème choisi. L'anneau
+  de chaque pastille prend la couleur d'accent de son thème (sans cela,
+  Gris foncé était presque invisible sur la carte). Rien dans la
+  référence ne dit où poser le choix : première carte de Paramètres.
+- **Thème système : non fait.** La question reste ouverte dans la
+  référence. Les trois thèmes sont choisis à la main, Bleu pigeon par
+  défaut. Si vous voulez « suivre le système », il faudra décider quel
+  thème clair prend la place (Bleu pigeon ou Gris foncé).
+- **Taille du texte** (réglage que la référence n'a pas défini) :
+  Petit, Normal, Grand = 0,9 / 1 / 1,2 fois la taille choisie dans
+  Android. On multiplie, on ne remplace jamais : « taille de texte
+  système respectée » reste vrai. Les 3 boutons s'affichent à leur
+  propre taille pour que le choix se voie.
+- **Ouverture** (réglage que la référence n'a pas défini) : « Ouvrir sur
+  Prêts » (interrupteur, éteint par défaut = page blanche, comme la
+  maquette 01). Il ne touche que le lancement par l'icône : raccourci,
+  tuile, widget et partage gardent leur écran.
+- **Export** : Exporter ouvre une feuille avec trois choix, puis le
+  sélecteur de fichiers d'Android. Pas de permission de stockage.
+  - Markdown et Texte : seulement Prêts (ce qu'on veut relire).
+  - JSON : Prêts **et archive**, pour tout retrouver. Les réglages ne
+    sont pas dedans : ils dépendent du téléphone (fichiers Markdown
+    mémorisés, apps installées).
+  - Nom proposé : `foningo-AAAA-MM-JJ.json`.
+- **Format JSON** : `format`, `version`, puis `elements` avec texte, date
+  de création, de modification et d'archivage. La version permet de
+  changer le format plus tard sans casser les anciens fichiers.
+- **Import** : le fichier est lu et vérifié en entier avant d'écrire
+  quoi que ce soit. Une seule note invalide refuse tout le fichier. Les
+  notes entrent dans une seule transaction : toutes ou aucune. Une note
+  déjà là (même texte, même date de création) n'est pas ajoutée deux
+  fois, donc réimporter le même fichier ne double rien. Pas de
+  confirmation avant d'ajouter, puisque l'import n'écrase jamais rien.
+  Message : « Ajoutés : 1, déjà là : 8 ».
+- **Dépendance de test `org.json:json`** : le `org.json` d'Android est
+  vide dans les tests sur ordinateur. Sans elle, le lire/écrire JSON ne
+  se teste pas. Elle n'est pas dans l'app. Alternative : écrire un
+  lecteur JSON à la main, plus long et plus risqué.
+- **Messages en Toast** et non dans le bandeau Annuler : on est sur
+  l'écran Paramètres, il n'y a rien à annuler.
+- **Pas fait** : le flash blanc au lancement en thème Sombre (écran de
+  démarrage Android avant que l'app dessine) et le sélecteur de date
+  qui reste clair en thème Sombre (voir ticket 5). Corriger l'un ou
+  l'autre demande des choix de design : à décider.
