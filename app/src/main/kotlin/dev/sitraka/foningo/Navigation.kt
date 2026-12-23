@@ -7,6 +7,10 @@ import kotlinx.coroutines.flow.StateFlow
 
 enum class Ecran { Nouveau, Prets, Actions, Parametres, Archive }
 
+// What other parts of Android ask the app to open (shortcuts, tile, widget)
+const val ACTION_NOUVEAU = "dev.sitraka.foningo.NOUVEAU"
+const val ACTION_PRETS = "dev.sitraka.foningo.PRETS"
+
 // id = item shown or edited, 0 = none (blank page).
 // ordre is different for every visit, so a new visit never reuses the screen state of an old one.
 data class Etape(val ecran: Ecran, val id: Long = 0, val ordre: Long = 0)
@@ -33,6 +37,13 @@ class Navigation(private val etat: SavedStateHandle) : ViewModel() {
         if (!peutRevenir) return false
         changer(pile.dropLast(1))
         return true
+    }
+
+    // From a shortcut, the tile or the widget: a blank page, with Prets behind it
+    fun ouvrirNouveau() {
+        compteur++
+        etat[CLE_COMPTEUR] = compteur
+        changer(listOf(Etape(Ecran.Prets), Etape(Ecran.Nouveau, 0, compteur)))
     }
 
     // After an action the item is gone from Prets: start again from the list

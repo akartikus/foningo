@@ -6,8 +6,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
+import androidx.activity.viewModels
+import android.content.Intent
 import androidx.compose.runtime.getValue
-import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.sitraka.foningo.actions.ActionsEcran
 import dev.sitraka.foningo.archive.ArchiveEcran
 import dev.sitraka.foningo.nouveau.NouveauEcran
@@ -17,13 +18,16 @@ import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.ThemeFoningo
 
 class MainActivity : ComponentActivity() {
+    private val nav: Navigation by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Only the first launch: after a rotation the saved screen is kept
+        if (savedInstanceState == null) ouvrirDepuis(intent)
         setContent {
             // Theme choice comes with ticket 7
             ThemeFoningo(NomTheme.BleuPigeon) {
-                val nav: Navigation = viewModel()
                 val etape by nav.etape.collectAsState()
 
                 // The system back button follows the same rules as the arrows
@@ -59,6 +63,19 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    // The app is already open and a shortcut, the tile or the widget was used
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        ouvrirDepuis(intent)
+    }
+
+    private fun ouvrirDepuis(intent: Intent) {
+        when (intent.action) {
+            ACTION_NOUVEAU -> nav.ouvrirNouveau()
+            ACTION_PRETS -> nav.repartirDePrets()
         }
     }
 }

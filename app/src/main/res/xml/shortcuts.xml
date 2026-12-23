@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long press on the app icon -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="nouveau"
+        android:enabled="true"
+        android:icon="@drawable/ic_edit"
+        android:shortcutShortLabel="@string/nouvel_element">
+        <intent
+            android:action="dev.sitraka.foningo.NOUVEAU"
+            android:targetClass="dev.sitraka.foningo.MainActivity"
+            android:targetPackage="dev.sitraka.foningo" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="prets"
+        android:enabled="true"
+        android:icon="@drawable/ic_check"
+        android:shortcutShortLabel="@string/prets">
+        <intent
+            android:action="dev.sitraka.foningo.PRETS"
+            android:targetClass="dev.sitraka.foningo.MainActivity"
+            android:targetPackage="dev.sitraka.foningo" />
+    </shortcut>
+</shortcuts>

@@ -70,4 +70,15 @@ class NavigationTest {
         apres.aller(Ecran.Nouveau)
         assertTrue(apres.etape.value.ordre != ancienne)
     }
+
+    @Test fun ouvrirNouveauDonnePageBlancheAvecPretsDerriere() {
+        val nav = Navigation(SavedStateHandle())
+        nav.aller(Ecran.Actions, 4)
+        nav.ouvrirNouveau()
+        assertEquals(Ecran.Nouveau, nav.etape.value.ecran)
+        assertEquals(0L, nav.etape.value.id)
+        nav.retour()
+        assertEquals(Ecran.Prets, nav.etape.value.ecran)
+        assertFalse(nav.peutRevenir)
+    }
 }
