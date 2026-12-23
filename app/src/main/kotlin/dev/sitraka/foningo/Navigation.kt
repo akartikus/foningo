@@ -5,35 +5,53 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-enum class Ecran { Nouveau, Prets, Actions, Parametres }
+enum class Ecran { Nouveau, Prets, Actions, Parametres, Archive }
 
-// Which screen is shown. Kept in SavedStateHandle to survive the system killing the app
+// id = item shown or edited, 0 = none (blank page)
+data class Etape(val ecran: Ecran, val id: Long = 0)
+
+// Back stack of screens. Kept in SavedStateHandle to survive the system killing the app.
+// The app opens on Nouveau, and back from Nouveau goes to Prets.
 class Navigation(private val etat: SavedStateHandle) : ViewModel() {
-    private val _ecran = MutableStateFlow(Ecran.valueOf(etat["ecran"] ?: Ecran.Nouveau.name))
-    val ecran: StateFlow<Ecran> = _ecran
+    private var pile: List<Etape> = lire()
 
-    // Item shown or edited, 0 = none (blank page)
-    var idElement: Long = etat["id"] ?: 0L
-        private set
+    private val _etape = MutableStateFlow(pile.last())
+    val etape: StateFlow<Etape> = _etape
 
-    private var precedent: Ecran = Ecran.valueOf(etat["precedent"] ?: Ecran.Prets.name)
+    val peutRevenir: Boolean get() = pile.size > 1
 
-    fun aller(ecran: Ecran, idElement: Long = 0L) {
-        if (ecran == Ecran.Parametres) precedent = _ecran.value
-        this.idElement = idElement
-        _ecran.value = ecran
-        etat["ecran"] = ecran.name
-        etat["id"] = idElement
-        etat["precedent"] = precedent.name
+    fun aller(ecran: Ecran, id: Long = 0L) {
+        changer(pile + Etape(ecran, id))
     }
 
     // Back button: false when there is nothing to go back to (leave the app)
     fun retour(): Boolean {
-        when (_ecran.value) {
-            Ecran.Nouveau, Ecran.Actions -> aller(Ecran.Prets)
-            Ecran.Parametres -> aller(precedent)
-            Ecran.Prets -> return false
-        }
+        if (!peutRevenir) return false
+        changer(pile.dropLast(1))
         return true
+    }
+
+    // After an action the item is gone from Prets: start again from the list
+    fun repartirDePrets() {
+        changer(listOf(Etape(Ecran.Prets)))
+    }
+
+    private fun changer(nouvelle: List<Etape>) {
+        pile = nouvelle
+        etat[CLE] = pile.joinToString(",") { "${it.ecran.name}:${it.id}" }
+        _etape.value = pile.last()
+    }
+
+    private fun lire(): List<Etape> {
+        val texte: String? = etat[CLE]
+        val lue = texte?.split(",")?.mapNotNull {
+            val (nom, id) = it.split(":").takeIf { p -> p.size == 2 } ?: return@mapNotNull null
+            Etape(Ecran.entries.firstOrNull { e -> e.name == nom } ?: return@mapNotNull null, id.toLongOrNull() ?: 0L)
+        }
+        return if (lue.isNullOrEmpty()) listOf(Etape(Ecran.Prets), Etape(Ecran.Nouveau)) else lue
+    }
+
+    private companion object {
+        const val CLE = "pile"
     }
 }

@@ -22,14 +22,14 @@ class MainActivity : ComponentActivity() {
             // Theme choice comes with ticket 7
             ThemeFoningo(NomTheme.BleuPigeon) {
                 val nav: Navigation = viewModel()
-                val ecran by nav.ecran.collectAsState()
+                val etape by nav.etape.collectAsState()
 
                 // The system back button follows the same rules as the arrows
-                BackHandler(enabled = ecran != Ecran.Prets) { nav.retour() }
+                BackHandler(enabled = nav.peutRevenir) { nav.retour() }
 
-                when (ecran) {
+                when (etape.ecran) {
                     Ecran.Nouveau -> NouveauEcran(
-                        idElement = nav.idElement,
+                        idElement = etape.id,
                         onRetour = { nav.retour() },
                         onParametres = { nav.aller(Ecran.Parametres) },
                     )
@@ -39,12 +39,13 @@ class MainActivity : ComponentActivity() {
                         onParametres = { nav.aller(Ecran.Parametres) },
                     )
                     Ecran.Actions -> ActionsEcran(
-                        idElement = nav.idElement,
+                        idElement = etape.id,
                         onRetour = { nav.retour() },
-                        onModifier = { nav.aller(Ecran.Nouveau, nav.idElement) },
+                        onModifier = { nav.aller(Ecran.Nouveau, etape.id) },
                         onParametres = { nav.aller(Ecran.Parametres) },
                     )
                     Ecran.Parametres -> Unit
+                    Ecran.Archive -> Unit
                 }
             }
         }
