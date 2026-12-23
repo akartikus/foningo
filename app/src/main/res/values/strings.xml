@@ -13,4 +13,19 @@
     <string name="compteur">%1$s · %2$s</string>
     <string name="sauve">sauvé</string>
     <string name="en_cours">…</string>
+
+    <string name="prets">Prêts</string>
+    <plurals name="elements">
+        <item quantity="one">%d élément</item>
+        <item quantity="other">%d éléments</item>
+    </plurals>
+    <string name="rechercher">Rechercher</string>
+    <string name="nouvel_element">Nouveau</string>
+    <string name="prets_vide">Rien à traiter</string>
+    <string name="aucun_resultat">Aucun résultat</string>
+
+    <string name="modifier">Modifier</string>
+    <string name="copier">Copier</string>
+    <string name="partager">Partager</string>
+    <string name="copie">Copié</string>
 </resources>

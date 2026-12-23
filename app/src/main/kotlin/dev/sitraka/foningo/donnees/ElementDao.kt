@@ -17,6 +17,9 @@ interface ElementDao {
     @Query("SELECT * FROM element WHERE id = :id")
     suspend fun trouver(id: Long): Element?
 
+    @Query("SELECT * FROM element WHERE id = :id")
+    fun observer(id: Long): Flow<Element?>
+
     // Empty drafts are never shown
     @Query("SELECT * FROM element WHERE archiveLe IS NULL AND TRIM(texte) != '' ORDER BY creeLe DESC")
     fun observerPrets(): Flow<List<Element>>
