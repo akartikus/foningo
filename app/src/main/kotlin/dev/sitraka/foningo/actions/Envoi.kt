@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import dev.sitraka.foningo.FoningoApp
 import dev.sitraka.foningo.R
+import dev.sitraka.foningo.donnees.Destination
 import dev.sitraka.foningo.ui.EntreeBarre
 import dev.sitraka.foningo.ui.FeuilleChoix
 import kotlinx.coroutines.Dispatchers
@@ -39,7 +41,8 @@ fun copier(contexte: Context, texte: String) {
     }
 }
 
-// Runs the actions of the bar. Returns a function (action, text) -> Unit.
+// Runs the actions of the bar. Returns a function (action, text, target) -> Unit.
+// target = app package or file address when the user taps a recent place, else null.
 // Some actions first ask something: a date, a file, a transformation.
 // onFait is called only when the other app was opened or the file written:
 // Foningo never knows if the message was really sent.
@@ -48,9 +51,10 @@ fun rememberEnvoi(
     onFait: (Action) -> Unit,
     onMessage: (Int) -> Unit,
     onTransforme: (String) -> Unit,
-): (Action, String) -> Unit {
+): (Action, String, String?) -> Unit {
     val contexte = LocalContext.current
-    val reglages = (contexte.applicationContext as FoningoApp).reglages
+    val app = contexte.applicationContext as FoningoApp
+    val reglages = app.reglages
     val scope = rememberCoroutineScope()
     val fait by rememberUpdatedState(onFait)
     val message by rememberUpdatedState(onMessage)
@@ -58,12 +62,36 @@ fun rememberEnvoi(
 
     // Text waiting for a picker (date, file) to answer
     var enAttente by remember { mutableStateOf("") }
+    var cibleEnAttente by remember { mutableStateOf<String?>(null) }
     var choixDate by remember { mutableStateOf(false) }
     var choixTransf by remember { mutableStateOf(false) }
 
+    // Remember where the note went, only when we really know the app
+    fun noter(action: Action, cle: String?, nom: String?) {
+        if (cle != null && nom != null) {
+            scope.launch {
+                app.base.destinationDao().noter(
+                    Destination(action = action.name, cle = cle, nom = nom, dernierUsage = System.currentTimeMillis()),
+                )
+            }
+        }
+    }
+
+    fun nomApp(paquet: String): String? = try {
+        val pm = contexte.packageManager
+        pm.getApplicationLabel(pm.getApplicationInfo(paquet, 0)).toString()
+    } catch (_: Exception) {
+        null
+    }
+
     fun ouvrir(intent: Intent, action: Action, echec: Int = R.string.echec_aucune_app) {
+        // The default app for this intent, if there is a single one (not the "choose an app" list)
+        val paquet = intent.`package`
+            ?: intent.resolveActivity(contexte.packageManager)?.packageName?.takeIf { it != "android" && it != contexte.packageName }
+        val destination = if (action in APPS_CONNUES) paquet else null
         try {
             contexte.startActivity(intent)
+            noter(action, destination, destination?.let(::nomApp))
             fait(action)
         } catch (_: ActivityNotFoundException) {
             message(echec)
@@ -82,6 +110,7 @@ fun rememberEnvoi(
                 }
             }
             if (ok) {
+                noter(Action.MarkdownAjouter, uri.toString(), nomDuFichier(contexte, uri))
                 fait(action)
             } else {
                 // The remembered file may be gone: ask again next time
@@ -92,7 +121,17 @@ fun rememberEnvoi(
     }
 
     val creerFichier = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/markdown")) { uri ->
-        if (uri != null) ecrire(uri, enAttente, Action.MarkdownNouveau, ajouter = false)
+        if (uri != null) {
+            // Keep access: this file becomes a recent place to add text to
+            try {
+                contexte.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            } catch (_: SecurityException) {
+            }
+            ecrire(uri, enAttente, Action.MarkdownNouveau, ajouter = false)
+        }
     }
     val choisirFichier = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -108,13 +147,14 @@ fun rememberEnvoi(
 
     if (choixDate) {
         val texte = enAttente
+        val cible = cibleEnAttente
         DisposableEffect(Unit) {
             val aujourdhui = LocalDate.now()
             val dialogue = DatePickerDialog(
                 contexte,
                 { _, annee, mois, jour ->
                     val debut = LocalDate.of(annee, mois + 1, jour).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
-                    ouvrir(intentCalendrier(texte, debut), Action.Calendrier)
+                    ouvrir(intentCalendrier(texte, debut, cible), Action.Calendrier)
                 },
                 aujourdhui.year, aujourdhui.monthValue - 1, aujourdhui.dayOfMonth,
             )
@@ -134,19 +174,21 @@ fun rememberEnvoi(
         )
     }
 
-    return { action, texte ->
+    return { action, texte, cible ->
         if (texte.isNotBlank()) {
             enAttente = texte
+            cibleEnAttente = cible
             when (action) {
-                Action.Sms -> ouvrir(intentSms(texte), action)
-                Action.Email -> ouvrir(intentEmail(texte), action)
+                Action.Sms -> ouvrir(intentSms(texte, cible), action)
+                Action.Email -> ouvrir(intentEmail(texte, cible), action)
                 Action.Calendrier -> choixDate = true
                 Action.Tache -> {
                     val pm = contexte.packageManager
                     val installees = APPS_TACHES.filter { pm.getLaunchIntentForPackage(it) != null }
-                    when (installees.size) {
-                        0 -> message(R.string.echec_taches)
-                        1 -> ouvrir(intentTexte(texte, installees[0]), action)
+                    when {
+                        cible != null -> ouvrir(intentTexte(texte, cible), action)
+                        installees.isEmpty() -> message(R.string.echec_taches)
+                        installees.size == 1 -> ouvrir(intentTexte(texte, installees[0]), action)
                         else -> {
                             // Several task apps: the system list, limited to them
                             val choix = Intent.createChooser(intentTexte(texte, installees[0]), null)
@@ -171,7 +213,8 @@ fun rememberEnvoi(
                 Action.Transformations -> choixTransf = true
                 Action.MarkdownNouveau -> creerFichier.launch(nomFichier(texte))
                 Action.MarkdownAjouter -> {
-                    val memorise = reglages.fichierMarkdown.value
+                    // A recent file, else the file chosen before, else ask once
+                    val memorise = cible ?: reglages.fichierMarkdown.value
                     if (memorise == null) {
                         choisirFichier.launch(arrayOf("text/markdown", "text/plain", "text/*"))
                     } else {
@@ -182,6 +225,14 @@ fun rememberEnvoi(
         }
     }
 }
+
+// Actions that open one other app, whose name is worth remembering
+private val APPS_CONNUES = setOf(Action.Sms, Action.Email, Action.Calendrier, Action.Tache, Action.WhatsApp)
+
+private fun nomDuFichier(contexte: Context, uri: Uri): String? =
+    contexte.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+        if (it.moveToFirst()) it.getString(0) else null
+    }
 
 // File name from the first line, safe for any file system
 fun nomFichier(texte: String): String {

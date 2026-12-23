@@ -208,8 +208,10 @@ private fun LigneAction(
 private fun CarteReglages() {
     val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
     val archiver by reglages.archiverApresAction.collectAsState()
+    val recents by reglages.recents.collectAsState()
     Carte {
         LigneInterrupteur(R.drawable.ic_archive, R.string.archive_apres_action, archiver, reglages::changerArchiverApresAction)
+        LigneInterrupteur(R.drawable.ic_history, R.string.recents, recents, reglages::changerRecents)
     }
 }
 

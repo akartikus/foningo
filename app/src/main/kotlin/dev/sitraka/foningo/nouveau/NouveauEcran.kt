@@ -37,6 +37,7 @@ import dev.sitraka.foningo.R
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.Typo
 import dev.sitraka.foningo.actions.BarreEnvoi
+import dev.sitraka.foningo.actions.rememberEnvoiElement
 import dev.sitraka.foningo.ui.Bandeau
 import dev.sitraka.foningo.ui.EnTete
 import dev.sitraka.foningo.ui.Message
@@ -78,6 +79,17 @@ fun NouveauEcran(
     LaunchedEffect(pret) {
         if (pret) snapshotFlow { champ.text.toString() }.collect { vm.saisir(it) }
     }
+
+    val envoyer = rememberEnvoiElement(
+        idElement = { vm.idCourant },
+        onArchive = onApresAction,
+        onMessage = { message = Message(it) },
+        onTransforme = { nouveau ->
+            val ancien = champ.text.toString()
+            champ.setTextAndPlaceCursorAtEnd(nouveau)
+            message = Message(R.string.transforme) { champ.setTextAndPlaceCursorAtEnd(ancien) }
+        },
+    )
 
     val retour = {
         vm.quitter()
@@ -123,17 +135,7 @@ fun NouveauEcran(
         }
         Bandeau(message, onFin = { message = null })
         if (texte.isNotBlank()) {
-            BarreEnvoi(
-                texte = texte,
-                idElement = { vm.idCourant },
-                onArchive = onApresAction,
-                onMessage = { message = Message(it) },
-                onTransforme = { nouveau ->
-                    val ancien = champ.text.toString()
-                    champ.setTextAndPlaceCursorAtEnd(nouveau)
-                    message = Message(R.string.transforme) { champ.setTextAndPlaceCursorAtEnd(ancien) }
-                },
-            )
+            BarreEnvoi(texte = texte, envoyer = envoyer)
         }
     }
 }

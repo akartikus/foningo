@@ -31,6 +31,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.ViewModelProvider
+import dev.sitraka.foningo.FoningoApp
 import dev.sitraka.foningo.R
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.Typo
@@ -61,6 +62,18 @@ fun ActionsEcran(
     val contexte = LocalContext.current
     val texte = element?.texte.orEmpty()
     var message by remember { mutableStateOf<Message?>(null) }
+    val recents by vm.recents.collectAsState()
+    val montrerRecents by (contexte.applicationContext as FoningoApp).reglages.recents.collectAsState()
+    val envoyer = rememberEnvoiElement(
+        idElement = { idElement },
+        onArchive = onApresAction,
+        onMessage = { message = Message(it) },
+        onTransforme = { nouveau ->
+            val ancien = texte
+            vm.remplacerTexte(nouveau)
+            message = Message(R.string.transforme) { vm.remplacerTexte(ancien) }
+        },
+    )
 
     Column(Modifier.fillMaxSize().background(couleurs.fond).safeDrawingPadding()) {
         EnTete(onRetour = onRetour, onArchive = onArchive, onParametres = onParametres)
@@ -90,18 +103,15 @@ fun ActionsEcran(
                     modifier = Modifier.padding(start = 10.dp),
                 )
             }
+            if (montrerRecents && recents.isNotEmpty()) {
+                RecentsLigne(
+                    recents,
+                    onChoix = { action, cible -> envoyer(action, texte, cible) },
+                    modifier = Modifier.padding(top = 32.dp),
+                )
+            }
         }
         Bandeau(message, onFin = { message = null })
-        BarreEnvoi(
-            texte = texte,
-            idElement = { idElement },
-            onArchive = onApresAction,
-            onMessage = { message = Message(it) },
-            onTransforme = { nouveau ->
-                val ancien = texte
-                vm.remplacerTexte(nouveau)
-                message = Message(R.string.transforme) { vm.remplacerTexte(ancien) }
-            },
-        )
+        BarreEnvoi(texte = texte, envoyer = envoyer)
     }
 }
