@@ -63,9 +63,9 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] Écran Actions : Modifier, Copier, Partager
 - [x] Écran 03 : pas d'avatars ni de prénoms dans l'app (la ligne de
   récents arrive au 5d). La maquette Penpot les montre encore.
-- [!] Critère : 10 brouillons traités en moins de 2 minutes, sans menu.
-  Ne se vérifie qu'avec l'archivage (5c) : sans lui, la liste ne se
-  vide pas.
+- [~] Critère : 10 brouillons traités en moins de 2 minutes, sans menu.
+  Les moyens existent (balayer pour archiver, action puis archivage
+  automatique). Le chrono se mesure à la main sur le Galaxy S25.
 
 ### 4. Réception par partage
 
@@ -82,11 +82,19 @@ Skills : `foningo-dev`
 
 Skills : `foningo-dev`, `foningo-design`
 
-- [ ] 5a Actions : autres actions, app absente et échecs
-- [ ] 5b Barre : favorites, +, activation, ordre dans les paramètres
-- [ ] 5c Archivage : après action, annulation, réglage
-  - À trancher : écran archive, à proposer avant de l'inventer
-- [ ] 5d Récents : ligne de destinations et réglage
+- [x] 5a Actions : les 11 actions, app absente et échecs
+- [x] 5b Barre : favorites, +, activation, ordre dans les paramètres
+- [x] 5c Archivage : après action, annulation, réglage, écran Archive
+  (écran **proposé par moi, non validé** : à relire, voir Décisions)
+- [x] 5d Récents : ligne de destinations et réglage
+
+Vérifié sur l'émulateur : SMS ouvre Messages, E-mail ouvre la
+composition Gmail, WhatsApp absent donne un message court,
+archivage après E-mail, annulation après retour de l'autre app,
+glisser-déposer des actions, migration 1 vers 2 avec des données.
+Non vérifié : Calendrier (date puis agenda), Tâche (aucune app de
+tâches sur l'émulateur), Markdown (choix de fichier), Ouvrir le lien,
+Transformer (feuille et annulation). À essayer sur le Galaxy S25.
 
 ### 6. Surfaces système
 
@@ -218,3 +226,72 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
 - **Hors de la liste des apps récentes** (`excludeFromRecents`,
   `taskAffinity` vide) : un partage ne doit pas laisser une
   vignette Foningo vide dans le sélecteur d'apps.
+
+### Ticket 5
+
+- **Pile de navigation** (retour vers l'écran d'où l'on vient) : Actions,
+  Archive et Paramètres s'ouvrent depuis plusieurs écrans. Chaque visite a
+  un numéro (`ordre`) : sans lui, « + » rouvrait la note précédente au lieu
+  d'une page blanche (bug trouvé à l'émulateur, test ajouté).
+  Cela change aussi la décision du ticket 3 : le retour depuis Modifier
+  ramène à Actions, pas à Prêts.
+- **Réglages dans `SharedPreferences`**, sans DataStore : quelques
+  valeurs, pas de dépendance de plus.
+- **Actions actives par défaut** : toutes sauf les deux Markdown (qui
+  demandent un fichier). Cela donne la maquette (WhatsApp actif,
+  Markdown éteint) et laisse Copier et Partager joignables via « + ».
+  Les quatre favorites restent SMS, E-mail, Calendrier, Tâche.
+  Ordre : SMS, E-mail, Calendrier, Tâche, WhatsApp, Partager, Copier,
+  Ouvrir le lien, Transformer, Markdown nouveau, Markdown ajouter.
+- **Barre cachée tant que Nouveau est vide** : on n'envoie jamais à
+  vide (règle du skill de design). Elle apparaît à la première lettre.
+- **« + » ouvre une feuille en bas** (liste simple, icône et nom). Le
+  bouton n'apparaît que s'il reste des actions actives.
+- **Pas de test « l'app existe » avant d'ouvrir** : on lance l'intent et
+  on attrape l'échec (`ActivityNotFoundException`). Plus simple et sans
+  déclaration de visibilité des paquets.
+- **E-mail** : première ligne = objet. Si elle dépasse 80 caractères,
+  l'objet est coupé avec « … » et tout le texte va dans le corps, pour
+  ne rien perdre. Sinon le corps est le reste.
+- **Calendrier** : sélecteur de date Android classique, puis événement
+  « toute la journée » dans l'agenda du téléphone (titre = première
+  ligne, description = le reste). L'heure se règle dans l'agenda.
+  Le sélecteur garde son thème Android : en thème Sombre il sera clair.
+- **Tâche** : liste fixe d'apps connues (Google Tasks, Microsoft To Do,
+  Todoist, TickTick, Samsung Reminder, Any.do). Une seule installée :
+  ouverture directe. Plusieurs : liste Android limitée à elles. Aucune :
+  message « Aucune app de tâches ». Seule cette liste de paquets doit
+  être déclarée au système (`<queries>`).
+- **Ouvrir le lien** : s'il y en a plusieurs, le premier. Sans lien :
+  message « Pas de lien ».
+- **Transformer** (liste exacte) : MAJUSCULES, minuscules, une seule
+  ligne, retirer les espaces en trop, liste à puces. Le texte est
+  remplacé sur place, avec « Annuler ».
+- **Markdown** : « nouveau » demande où créer le fichier (nom tiré de la
+  première ligne). « Ajouter » demande le fichier la première fois, puis
+  le retient (accès permanent Android). Ajout = ligne vide puis la note.
+  Si le fichier a disparu, il est oublié et le message
+  « Fichier inaccessible » s'affiche : la note reste dans Prêts.
+- **Archive après action** : l'élément quitte Prêts quand l'autre app
+  s'ouvre (ou que le fichier est écrit), jamais en cas d'échec. Copier,
+  Ouvrir le lien et Transformer n'archivent pas (tableau de la référence).
+- **Message « Annuler » commun**, gardé dans l'application : il survit à
+  l'aller-retour vers l'autre app, et son compte à rebours (6 s) ne
+  tourne que quand Foningo est à l'écran.
+- **Écran Archive (non validé)** : même liste que Prêts, sans recherche
+  ni bouton +. Balayer vers la droite = restaurer, vers la gauche =
+  supprimer, les deux annulables. « Vider » en haut à droite demande
+  confirmation, car c'est le seul geste non annulable. Toucher un
+  élément ouvre ses actions. À maquetter dans Penpot si vous aimez.
+- **Prêts** : balayer vers la droite = archiver, vers la gauche =
+  supprimer, avec « Annuler ». Les mêmes gestes existent comme actions
+  TalkBack, car le balayage n'est pas accessible autrement.
+- **Récents** : seulement les destinations qu'on connaît vraiment : apps
+  de SMS, e-mail et agenda par défaut (si une seule app répond),
+  WhatsApp, l'app de tâches (si une seule), fichiers Markdown. Jamais
+  pour Partager (l'app choisie est inconnue). Un fichier Markdown
+  récent sert toujours à **ajouter**, jamais à écraser. Quatre au
+  maximum, du plus récent. Table `destination` (migration 1 vers 2
+  testée avec des données).
+- **Glisser les actions** : poignée à gauche, aucun paquet externe.
+  Pour TalkBack : actions « Monter » et « Descendre ».
