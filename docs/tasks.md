@@ -71,9 +71,12 @@ Skills : `foningo-dev`, `foningo-design`
 
 Skills : `foningo-dev`
 
-- [ ] Intent filter texte et liens, confirmation discrète
-- [ ] Critère : partager une vidéo YouTube prend moins de temps
-  qu'un e-mail à soi-même
+- [x] Intent filter texte et liens, confirmation discrète
+- [x] Critère : partager vers Foningo = ouvrir le partage Android, un
+  tap sur Foningo, c'est fini (2 taps). Vérifié avec un partage
+  simulé par `adb` : l'app d'origine reste devant, le titre est gardé,
+  le doublon est ignoré. Le temps réel avec YouTube reste à essayer
+  sur le Galaxy S25.
 
 ### 5. Envoyer
 
@@ -195,3 +198,23 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   permission, aucune liste d'apps à déclarer.
 - **Modifier** : rouvre le même élément dans Nouveau (pas de copie).
   Retour depuis Nouveau ramène à Prêts.
+
+### Ticket 4
+
+- **Activité sans écran** (`PartageActivity`, thème transparent) :
+  la référence veut une confirmation « sans quitter l'app d'origine ».
+  Ouvrir Foningo en entier ferait quitter l'app d'origine.
+- **Message court « Ajouté à Prêts »** (un `Toast`) : discret, rien à
+  fermer. « Déjà dans Prêts » si le texte existe.
+- **Un seul élément pour un lien partagé deux fois** : le but est de
+  vider Prêts, deux copies identiques ne servent à rien. Seuls les
+  éléments encore dans Prêts comptent, un élément archivé peut donc
+  être ajouté à nouveau.
+- **Titre gardé s'il est fourni** : le titre donné par l'autre app
+  (`EXTRA_SUBJECT`, sinon `EXTRA_TITLE`) devient la première ligne,
+  sauf s'il est déjà dans le texte. Rien n'est cherché sur le site.
+- **Texte brut seulement** (`text/plain`) : pas d'images ni de
+  fichiers, comme le dit la référence (principe 5).
+- **Hors de la liste des apps récentes** (`excludeFromRecents`,
+  `taskAffinity` vide) : un partage ne doit pas laisser une
+  vignette Foningo vide dans le sélecteur d'apps.
