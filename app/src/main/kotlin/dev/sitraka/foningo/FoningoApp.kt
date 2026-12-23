@@ -2,16 +2,28 @@ package dev.sitraka.foningo
 
 import android.app.Application
 import androidx.room.Room
+import androidx.glance.appwidget.updateAll
+import dev.sitraka.foningo.surfaces.FoningoWidget
 import dev.sitraka.foningo.ui.Annulations
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import dev.sitraka.foningo.donnees.Archivage
 import dev.sitraka.foningo.donnees.BaseDeDonnees
 import dev.sitraka.foningo.donnees.MIGRATION_1_2
 import dev.sitraka.foningo.donnees.Reglages
 
 class FoningoApp : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+        // The widget shows Prets: redraw it each time the list changes
+        portee.launch {
+            base.elementDao().observerPrets().collect { FoningoWidget().updateAll(this@FoningoApp) }
+        }
+    }
+
     // One database for the whole app, created on first use
     val base: BaseDeDonnees by lazy {
         Room.databaseBuilder(this, BaseDeDonnees::class.java, "foningo.db")

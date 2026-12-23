@@ -74,4 +74,6 @@
     <string name="recents">Récents</string>
     <string name="tuile_label">Nouveau</string>
     <string name="menu_selection">Nouveau dans Foningo</string>
+    <string name="widget_description">Nouveau et les derniers éléments de Prêts</string>
+    <string name="widget_vide">Rien à traiter</string>
 </resources>
