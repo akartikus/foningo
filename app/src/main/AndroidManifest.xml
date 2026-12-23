@@ -67,5 +67,19 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+
+        <!-- "Nouveau dans Foningo" in the text selection menu of other apps.
+             Same job as sharing: save the selected text, no screen -->
+        <activity-alias
+            android:name=".SelectionTexte"
+            android:exported="true"
+            android:label="@string/menu_selection"
+            android:targetActivity=".partage.PartageActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

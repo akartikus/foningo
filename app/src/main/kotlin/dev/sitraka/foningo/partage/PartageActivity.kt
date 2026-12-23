@@ -10,16 +10,21 @@ import dev.sitraka.foningo.R
 import dev.sitraka.foningo.donnees.Element
 import kotlinx.coroutines.launch
 
-// No screen: save the shared text, say it in a short message, close
+// No screen: save the shared or selected text, say it in a short message, close
 class PartageActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val texte = assembler(
-            intent.getStringExtra(Intent.EXTRA_TEXT),
-            intent.getStringExtra(Intent.EXTRA_SUBJECT) ?: intent.getStringExtra(Intent.EXTRA_TITLE),
-        )
-        if (intent.action != Intent.ACTION_SEND || texte == null) {
+        val texte = when (intent.action) {
+            Intent.ACTION_SEND -> assembler(
+                intent.getStringExtra(Intent.EXTRA_TEXT),
+                intent.getStringExtra(Intent.EXTRA_SUBJECT) ?: intent.getStringExtra(Intent.EXTRA_TITLE),
+            )
+            // Selected text in another app (menu "Nouveau dans Foningo")
+            Intent.ACTION_PROCESS_TEXT -> assembler(intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString(), null)
+            else -> null
+        }
+        if (texte == null) {
             finish()
             return
         }
