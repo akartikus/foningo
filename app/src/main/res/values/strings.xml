@@ -28,4 +28,7 @@
     <string name="copier">Copier</string>
     <string name="partager">Partager</string>
     <string name="copie">Copié</string>
+
+    <string name="partage_ajoute">Ajouté à Prêts</string>
+    <string name="partage_existe">Déjà dans Prêts</string>
 </resources>

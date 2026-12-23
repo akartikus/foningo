@@ -20,6 +20,10 @@ interface ElementDao {
     @Query("SELECT * FROM element WHERE id = :id")
     fun observer(id: Long): Flow<Element?>
 
+    // Used to avoid adding the same shared text twice
+    @Query("SELECT id FROM element WHERE archiveLe IS NULL AND texte = :texte LIMIT 1")
+    suspend fun idIdentique(texte: String): Long?
+
     // Empty drafts are never shown
     @Query("SELECT * FROM element WHERE archiveLe IS NULL AND TRIM(texte) != '' ORDER BY creeLe DESC")
     fun observerPrets(): Flow<List<Element>>
