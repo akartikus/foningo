@@ -159,8 +159,9 @@ minimale.
     fichiers Markdown et **personnes**. Aucun titre. Vide au départ,
     se remplit à l'usage.
   - Personnes (décision de l'auteur, 23/12/2026) : pour SMS, E-mail
-    et WhatsApp, un tap ouvre la liste des contacts d'Android (sans
-    permission). Foningo ouvre ensuite l'app adressée à la personne
+    et WhatsApp, un tap propose « Un contact » (liste des contacts
+    d'Android, sans permission) ou « Autre personne » (l'app s'ouvre
+    sans destinataire, rien n'est gardé). Pour un contact, Foningo ouvre ensuite l'app adressée à la personne
     et la garde en récent : rond avec l'initiale, petite icône de
     l'action, prénom dessous. Un tap dessus envoie directement. Les
     20 derniers sont gardés. Pas de photo, pas de lecture du carnet.
