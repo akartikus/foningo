@@ -513,3 +513,10 @@ disait « pas de personnes au MVP » : elle est mise à jour.
   que dans `Couleurs.kt` pour les deux thèmes. Non comparés : les
   espacements et les tailles. Reste à valider à l'œil par l'auteur
   (section 10 de la référence).
+- **Vérifié ensuite sur l'émulateur** : E-mail avec un contact (la liste
+  montre l'adresse, Gmail s'ouvre, la base garde `contact:` + adresse et le
+  nom) ; la feuille « Un contact / Autre personne » en thème Sombre ; les
+  paramètres en Sombre ; l'interrupteur Récents coupé cache la ligne. Gmail
+  s'est ouvert sur son écran d'accueil (pas de compte sur l'émulateur) : le
+  destinataire dans le message n'a donc pas pu être vu. Toujours non testés :
+  WhatsApp, export Texte à l'écran, plusieurs numéros pour un contact.
