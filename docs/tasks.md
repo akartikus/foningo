@@ -36,9 +36,10 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 
 Skills : `foningo-dev`, `foningo-design` (thèmes)
 
-- [ ] Projet, navigation
-- [ ] Trois thèmes : Bleu pigeon, Gris foncé, Sombre
-- [ ] Critère : l'app s'ouvre sur Nouveau vide
+- [x] Projet, navigation (`when` sur un état)
+- [x] Trois thèmes : Bleu pigeon, Gris foncé, Sombre
+- [x] Critère : l'app s'ouvre sur Nouveau vide (vérifié sur émulateur
+  en Bleu pigeon et Sombre, Gris foncé non vérifié à l'écran)
 
 ### 2. Nouveau
 
