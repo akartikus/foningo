@@ -441,3 +441,19 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   « envoyé ».
 - **Public** : 13 ans et plus, non destiné aux enfants. C'est mon choix
   par défaut, à confirmer par l'auteur.
+
+### Retours de l'auteur (après revue)
+
+- **Rouge pour la suppression** : seule l'icône corbeille est rouge
+  (geste de balayage), sans fond rouge. La règle du design dit « une
+  seule couleur, aucun fond derrière » pour les icônes. Le bouton
+  « Vider » de la confirmation est aussi en rouge. Le bouton « Vider » en
+  haut de l'écran Archive reste neutre : il ouvre seulement la
+  confirmation. Couleur ajoutée aux trois thèmes : `#C62828` en clair,
+  `#FF8A80` en Sombre (contraste calculé : 4,8 à 5,2 en clair, 7,2 en Sombre,
+  donc au-dessus de 4,5:1 ; vu à l'écran sur Bleu pigeon seulement).
+- **Taille du texte** : une seule ligne, comme le thème. Le choix actif
+  est en gras, les autres en gris. Plus de trois gros boutons.
+- **Icône, thème** : inchangés, à la demande de l'auteur. L'icône
+  définitive sera fournie plus tard.
+- **Récents** : à clarifier avec l'auteur (voir la question posée).
