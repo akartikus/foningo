@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Switch
@@ -32,18 +34,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.sitraka.foningo.FoningoApp
 import dev.sitraka.foningo.R
 import dev.sitraka.foningo.actions.Action
 import dev.sitraka.foningo.actions.ListeActions
+import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.ThemeFoningo
+import dev.sitraka.foningo.theme.couleursDe
 import dev.sitraka.foningo.theme.Typo
 import dev.sitraka.foningo.ui.Icone
 import kotlin.math.roundToInt
@@ -67,6 +73,7 @@ fun ParametresEcran(onRetour: () -> Unit) {
             color = couleurs.texte,
             modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 16.dp),
         )
+        CarteTheme()
         CarteActions()
         CarteReglages()
         Box(Modifier.height(32.dp))
@@ -86,6 +93,49 @@ private fun Carte(contenu: @Composable () -> Unit) {
 }
 
 private val HAUTEUR_LIGNE = 56.dp
+
+// Three round swatches, a check on the chosen one
+@Composable
+private fun CarteTheme() {
+    val couleurs = ThemeFoningo.couleurs
+    val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
+    val choisi by reglages.theme.collectAsState()
+    val themes = listOf(
+        NomTheme.BleuPigeon to R.string.theme_bleu_pigeon,
+        NomTheme.GrisFonce to R.string.theme_gris_fonce,
+        NomTheme.Sombre to R.string.theme_sombre,
+    )
+    Carte {
+        Row(Modifier.fillMaxWidth().height(HAUTEUR_LIGNE), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.theme), style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f))
+            themes.forEach { (nom, label) ->
+                val pastille = couleursDe(nom)
+                val description = stringResource(label)
+                Box(
+                    Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = description; selected = nom == choisi }
+                        .clickable(role = Role.RadioButton) { reglages.changerTheme(nom) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(pastille.fond)
+                            .border(if (nom == choisi) 3.dp else 1.5.dp, pastille.icones, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        // Ring = theme accent, inside = card color, so the three stay apart
+                        Box(Modifier.size(24.dp).clip(CircleShape).background(pastille.carte), contentAlignment = Alignment.Center) {
+                            if (nom == choisi) Icone(R.drawable.ic_check, null, couleur = pastille.icones)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun CarteActions() {

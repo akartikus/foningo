@@ -76,4 +76,8 @@
     <string name="menu_selection">Nouveau dans Foningo</string>
     <string name="widget_description">Nouveau et les derniers éléments de Prêts</string>
     <string name="widget_vide">Rien à traiter</string>
+    <string name="theme">Thème</string>
+    <string name="theme_bleu_pigeon">Bleu pigeon</string>
+    <string name="theme_gris_fonce">Gris foncé</string>
+    <string name="theme_sombre">Sombre</string>
 </resources>

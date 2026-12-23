@@ -14,7 +14,6 @@ import dev.sitraka.foningo.archive.ArchiveEcran
 import dev.sitraka.foningo.nouveau.NouveauEcran
 import dev.sitraka.foningo.parametres.ParametresEcran
 import dev.sitraka.foningo.prets.PretsEcran
-import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.ThemeFoningo
 
 class MainActivity : ComponentActivity() {
@@ -26,8 +25,8 @@ class MainActivity : ComponentActivity() {
         // Only the first launch: after a rotation the saved screen is kept
         if (savedInstanceState == null) ouvrirDepuis(intent)
         setContent {
-            // Theme choice comes with ticket 7
-            ThemeFoningo(NomTheme.BleuPigeon) {
+            val theme by (application as FoningoApp).reglages.theme.collectAsState()
+            ThemeFoningo(theme) {
                 val etape by nav.etape.collectAsState()
 
                 // The system back button follows the same rules as the arrows
