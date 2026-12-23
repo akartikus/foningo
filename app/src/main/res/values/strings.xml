@@ -47,4 +47,11 @@
     <string name="transf_une_ligne">Une seule ligne</string>
     <string name="transf_espaces">Retirer les espaces en trop</string>
     <string name="transf_puces">Liste à puces</string>
+    <string name="echec_aucune_app">Aucune app pour cette action</string>
+    <string name="echec_whatsapp">WhatsApp n\'est pas installé</string>
+    <string name="echec_taches">Aucune app de tâches</string>
+    <string name="echec_lien">Pas de lien</string>
+    <string name="echec_fichier">Fichier inaccessible</string>
+    <string name="transforme">Texte transformé</string>
+    <string name="annuler">Annuler</string>
 </resources>

@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed to know which task apps are installed (Android 11+ package visibility) -->
+    <queries>
+        <package android:name="com.google.android.apps.tasks" />
+        <package android:name="com.microsoft.todos" />
+        <package android:name="com.todoist" />
+        <package android:name="com.ticktick.task" />
+        <package android:name="com.samsung.android.app.reminder" />
+        <package android:name="com.anydo" />
+    </queries>
+
     <application
         android:name=".FoningoApp"
         android:allowBackup="true"

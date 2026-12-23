@@ -8,10 +8,18 @@ import dev.sitraka.foningo.donnees.Element
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class ActionsViewModel(application: Application, id: Long) : AndroidViewModel(application) {
     private val dao = (application as FoningoApp).base.elementDao()
 
     val element: StateFlow<Element?> =
         dao.observer(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun remplacerTexte(texte: String) {
+        val actuel = element.value ?: return
+        viewModelScope.launch {
+            dao.modifier(actuel.copy(texte = texte, modifieLe = System.currentTimeMillis()))
+        }
+    }
 }

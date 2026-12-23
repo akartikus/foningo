@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -15,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -32,7 +36,10 @@ import androidx.lifecycle.ViewModelProvider
 import dev.sitraka.foningo.R
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.Typo
+import dev.sitraka.foningo.actions.BarreEnvoi
+import dev.sitraka.foningo.ui.Bandeau
 import dev.sitraka.foningo.ui.EnTete
+import dev.sitraka.foningo.ui.Message
 
 // idElement: item to edit, or 0 for a blank page
 @Composable
@@ -52,6 +59,7 @@ fun NouveauEcran(idElement: Long, onRetour: () -> Unit, onParametres: () -> Unit
     val pret by vm.pret.collectAsState()
     val sauve by vm.sauve.collectAsState()
     val texte by vm.texte.collectAsState()
+    var message by remember { mutableStateOf<Message?>(null) }
 
     // Fill the field once the saved text is loaded, then raise the keyboard
     LaunchedEffect(pret) {
@@ -76,6 +84,7 @@ fun NouveauEcran(idElement: Long, onRetour: () -> Unit, onParametres: () -> Unit
             .safeDrawingPadding(),
     ) {
         EnTete(onRetour = retour, onParametres = onParametres)
+        Column(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
         Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) {
             BasicTextField(
                 state = champ,
@@ -102,6 +111,20 @@ fun NouveauEcran(idElement: Long, onRetour: () -> Unit, onParametres: () -> Unit
                 style = Typo.secondaire,
                 color = couleurs.texteSecondaire,
                 modifier = Modifier.padding(horizontal = 24.dp),
+            )
+        }
+        }
+        Bandeau(message, onFin = { message = null })
+        if (texte.isNotBlank()) {
+            BarreEnvoi(
+                texte = texte,
+                onFait = {},
+                onMessage = { message = Message(it) },
+                onTransforme = { nouveau ->
+                    val ancien = champ.text.toString()
+                    champ.setTextAndPlaceCursorAtEnd(nouveau)
+                    message = Message(R.string.transforme) { champ.setTextAndPlaceCursorAtEnd(ancien) }
+                },
             )
         }
     }

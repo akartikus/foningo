@@ -16,6 +16,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,9 +34,9 @@ import androidx.lifecycle.ViewModelProvider
 import dev.sitraka.foningo.R
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.Typo
-import dev.sitraka.foningo.ui.BarreActions
+import dev.sitraka.foningo.ui.Bandeau
 import dev.sitraka.foningo.ui.EnTete
-import dev.sitraka.foningo.ui.EntreeBarre
+import dev.sitraka.foningo.ui.Message
 import dev.sitraka.foningo.ui.Icone
 
 @Composable
@@ -55,6 +58,7 @@ fun ActionsEcran(
     val couleurs = ThemeFoningo.couleurs
     val contexte = LocalContext.current
     val texte = element?.texte.orEmpty()
+    var message by remember { mutableStateOf<Message?>(null) }
 
     Column(Modifier.fillMaxSize().background(couleurs.fond).safeDrawingPadding()) {
         EnTete(onRetour = onRetour, onParametres = onParametres)
@@ -85,12 +89,16 @@ fun ActionsEcran(
                 )
             }
         }
-        // Only the two actions of ticket 3, the full bar comes with ticket 5
-        BarreActions(
-            listOf(
-                EntreeBarre(R.drawable.ic_content_copy, R.string.copier) { copier(contexte, texte) },
-                EntreeBarre(R.drawable.ic_ios_share, R.string.partager) { partager(contexte, texte) },
-            ),
+        Bandeau(message, onFin = { message = null })
+        BarreEnvoi(
+            texte = texte,
+            onFait = {},
+            onMessage = { message = Message(it) },
+            onTransforme = { nouveau ->
+                val ancien = texte
+                vm.remplacerTexte(nouveau)
+                message = Message(R.string.transforme) { vm.remplacerTexte(ancien) }
+            },
         )
     }
 }
