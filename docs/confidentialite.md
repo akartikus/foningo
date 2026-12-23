@@ -1,0 +1,70 @@
+# Politique de confidentialité de Foningo
+
+*Brouillon à relire par l'auteur. À héberger sur une page web publique
+avant de remplir la fiche Play Store (lieu à choisir, voir
+`docs/tasks.md`). Compléter les deux champs entre crochets.*
+
+Dernière mise à jour : [date de publication]
+
+## En une phrase
+
+Foningo ne collecte rien : vos notes restent sur votre téléphone.
+
+## Ce que Foningo enregistre sur votre téléphone
+
+- Vos notes (texte et liens) et leur date.
+- Vos réglages : thème, taille du texte, actions choisies et leur ordre.
+- Les endroits où vous avez envoyé une note (nom de l'application ou
+  du fichier), pour la ligne « Récents ». Vous pouvez la désactiver
+  dans les paramètres.
+- L'adresse du fichier Markdown choisi pour « Markdown ajouter ».
+
+Tout cela est gardé dans l'espace privé de l'application. Les autres
+applications n'y ont pas accès.
+
+## Ce que Foningo n'envoie pas
+
+Foningo n'a pas accès à Internet. Il n'y a ni compte, ni publicité, ni
+statistiques, ni rapport de plantage, ni service tiers. Aucune donnée
+n'est transmise à l'auteur ni à personne.
+
+La sauvegarde automatique d'Android vers votre compte Google est
+désactivée pour Foningo : vos notes n'y partent pas.
+
+## Quand une note sort de l'application
+
+Seulement quand vous le décidez : en touchant une action (SMS,
+e-mail, calendrier, tâche, WhatsApp, partager, fichier Markdown…),
+ou en exportant un fichier. Le texte est alors confié à l'application
+ou au fichier que vous avez choisi. Cette application a sa propre
+politique de confidentialité. Foningo ne peut pas savoir si le
+message a été envoyé.
+
+## Autorisations
+
+Foningo ne demande aucune autorisation Android. Pour lire ou écrire
+un fichier, il utilise le sélecteur de fichiers d'Android : il ne voit
+que le fichier que vous choisissez.
+
+## Supprimer vos données
+
+- Supprimer un élément, ou vider l'archive : dans l'application.
+- Tout effacer : désinstaller Foningo, ou « Stockage » puis « Effacer
+  les données » dans les réglages d'Android.
+- Les fichiers que vous avez exportés vous appartiennent : Foningo ne
+  peut pas les effacer.
+
+## Enfants
+
+Foningo n'est pas destiné aux enfants et ne collecte aucune donnée,
+sur personne.
+
+## Changements
+
+Si cette politique change (par exemple si l'application se connecte un
+jour à Internet), la nouvelle version sera publiée ici et annoncée dans
+la fiche de l'application avant la mise à jour.
+
+## Contact
+
+[adresse e-mail de l'auteur]
