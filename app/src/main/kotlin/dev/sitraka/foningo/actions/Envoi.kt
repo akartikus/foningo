@@ -8,7 +8,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.provider.ContactsContract
 import android.provider.OpenableColumns
+import android.telephony.PhoneNumberUtils
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,6 +33,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.util.Locale
 
 fun copier(contexte: Context, texte: String) {
     val presse = contexte.getSystemService(ClipboardManager::class.java)
@@ -65,6 +68,7 @@ fun rememberEnvoi(
     var cibleEnAttente by remember { mutableStateOf<String?>(null) }
     var choixDate by remember { mutableStateOf(false) }
     var choixTransf by remember { mutableStateOf(false) }
+    var actionContact by remember { mutableStateOf<Action?>(null) }
 
     // Remember where the note went, only when we really know the app
     fun noter(action: Action, cle: String?, nom: String?) {
@@ -73,6 +77,7 @@ fun rememberEnvoi(
                 app.base.destinationDao().noter(
                     Destination(action = action.name, cle = cle, nom = nom, dernierUsage = System.currentTimeMillis()),
                 )
+                app.base.destinationDao().garderLesDerniers()
             }
         }
     }
@@ -84,17 +89,43 @@ fun rememberEnvoi(
         null
     }
 
-    fun ouvrir(intent: Intent, action: Action, echec: Int = R.string.echec_aucune_app) {
+    // contact = (key, name) of the person; name is null when the person comes from a recent
+    fun ouvrir(
+        intent: Intent,
+        action: Action,
+        echec: Int = R.string.echec_aucune_app,
+        contact: Pair<String, String?>? = null,
+    ) {
         // The default app for this intent, if there is a single one (not the "choose an app" list)
         val paquet = intent.`package`
             ?: intent.resolveActivity(contexte.packageManager)?.packageName?.takeIf { it != "android" && it != contexte.packageName }
         val destination = if (action in APPS_CONNUES) paquet else null
         try {
             contexte.startActivity(intent)
-            noter(action, destination, destination?.let(::nomApp))
+            if (contact == null) {
+                noter(action, destination, destination?.let(::nomApp))
+            } else if (contact.second != null) {
+                noter(action, contact.first, contact.second)
+            } else {
+                scope.launch {
+                    app.base.destinationDao().toucher(action.name, contact.first, System.currentTimeMillis())
+                }
+            }
             fait(action)
         } catch (_: ActivityNotFoundException) {
             message(echec)
+        }
+    }
+
+    // Opens the other app already addressed to the person
+    fun envoyerAContact(action: Action, texte: String, valeur: String, nom: String?) {
+        val contact = cleContact(valeur) to nom
+        when (action) {
+            Action.Sms -> ouvrir(intentSms(texte, valeur), action, contact = contact)
+            Action.Email -> ouvrir(intentEmail(texte, valeur), action, contact = contact)
+            Action.WhatsApp ->
+                ouvrir(intentWhatsApp(texte, numeroWhatsApp(valeur)), action, R.string.echec_whatsapp, contact)
+            else -> {}
         }
     }
 
@@ -145,6 +176,23 @@ fun rememberEnvoi(
         }
     }
 
+    // The system contact list gives access to the one contact chosen, without any permission
+    val choisirContact = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { resultat ->
+        val action = actionContact
+        val uri = resultat.data?.data
+        actionContact = null
+        if (action != null && uri != null) {
+            scope.launch {
+                val contact = withContext(Dispatchers.IO) { lireContact(contexte, uri, action) }
+                if (contact == null) {
+                    message(R.string.echec_contact)
+                } else {
+                    envoyerAContact(action, enAttente, contact.first, contact.second)
+                }
+            }
+        }
+    }
+
     if (choixDate) {
         val texte = enAttente
         val cible = cibleEnAttente
@@ -179,8 +227,20 @@ fun rememberEnvoi(
             enAttente = texte
             cibleEnAttente = cible
             when (action) {
-                Action.Sms -> ouvrir(intentSms(texte, cible), action)
-                Action.Email -> ouvrir(intentEmail(texte, cible), action)
+                Action.Sms, Action.Email, Action.WhatsApp -> {
+                    val valeur = valeurContact(cible)
+                    if (valeur != null) {
+                        envoyerAContact(action, texte, valeur, null)
+                    } else {
+                        actionContact = action
+                        try {
+                            choisirContact.launch(Intent(Intent.ACTION_PICK, listeContacts(action)))
+                        } catch (_: ActivityNotFoundException) {
+                            actionContact = null
+                            message(R.string.echec_aucune_app)
+                        }
+                    }
+                }
                 Action.Calendrier -> choixDate = true
                 Action.Tache -> {
                     val pm = contexte.packageManager
@@ -200,7 +260,6 @@ fun rememberEnvoi(
                         }
                     }
                 }
-                Action.WhatsApp -> ouvrir(intentWhatsApp(texte), action, R.string.echec_whatsapp)
                 Action.Partager -> ouvrir(Intent.createChooser(intentTexte(texte), null), action)
                 Action.Copier -> {
                     copier(contexte, texte)
@@ -227,7 +286,30 @@ fun rememberEnvoi(
 }
 
 // Actions that open one other app, whose name is worth remembering
-private val APPS_CONNUES = setOf(Action.Sms, Action.Email, Action.Calendrier, Action.Tache, Action.WhatsApp)
+private val APPS_CONNUES = setOf(Action.Calendrier, Action.Tache)
+
+private fun listeContacts(action: Action): Uri =
+    if (action == Action.Email) ContactsContract.CommonDataKinds.Email.CONTENT_URI
+    else ContactsContract.CommonDataKinds.Phone.CONTENT_URI
+
+// Name and number (or address) of the contact the user picked
+private fun lireContact(contexte: Context, uri: Uri, action: Action): Pair<String, String?>? {
+    val colonne = if (action == Action.Email) {
+        ContactsContract.CommonDataKinds.Email.ADDRESS
+    } else {
+        ContactsContract.CommonDataKinds.Phone.NUMBER
+    }
+    val projection = arrayOf(colonne, ContactsContract.Contacts.DISPLAY_NAME)
+    return contexte.contentResolver.query(uri, projection, null, null, null)?.use {
+        if (!it.moveToFirst()) return@use null
+        val valeur = it.getString(0)?.trim().orEmpty()
+        if (valeur.isEmpty()) null else valeur to it.getString(1)
+    }
+}
+
+// WhatsApp wants digits with the country code. Null if the number cannot be read that way.
+private fun numeroWhatsApp(numero: String): String? =
+    PhoneNumberUtils.formatNumberToE164(numero, Locale.getDefault().country)?.removePrefix("+")
 
 private fun nomDuFichier(contexte: Context, uri: Uri): String? =
     contexte.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {

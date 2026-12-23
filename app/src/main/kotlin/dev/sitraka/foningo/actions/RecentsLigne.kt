@@ -1,5 +1,6 @@
 package dev.sitraka.foningo.actions
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,12 +21,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.sitraka.foningo.donnees.Destination
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.Typo
 import dev.sitraka.foningo.ui.Icone
 
-// Places used before: a generic icon, the name under it, no title. One tap sends there.
+// Places and people used before, no title. One tap sends there.
 @Composable
 fun RecentsLigne(destinations: List<Destination>, onChoix: (Action, String) -> Unit, modifier: Modifier = Modifier) {
     val couleurs = ThemeFoningo.couleurs
@@ -39,14 +41,30 @@ fun RecentsLigne(destinations: List<Destination>, onChoix: (Action, String) -> U
                     .clickable { onChoix(action, destination.cle) },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                val personne = valeurContact(destination.cle) != null
                 Box(
                     Modifier.size(64.dp).border(1.dp, couleurs.bordure, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icone(action.icone, null, taille = 28.dp)
+                    if (personne) {
+                        // A person: first letter, with a small icon of the action
+                        Text(initialeDe(destination.nom), style = Typo.item.copy(fontSize = 26.sp), color = couleurs.texte)
+                        Box(
+                            Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(24.dp)
+                                .background(couleurs.fond, CircleShape)
+                                .border(1.dp, couleurs.bordure, CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icone(action.icone, null, taille = 14.dp)
+                        }
+                    } else {
+                        Icone(action.icone, null, taille = 28.dp)
+                    }
                 }
                 Text(
-                    text = destination.nom,
+                    text = if (personne) prenomDe(destination.nom) else destination.nom,
                     style = Typo.labelAction,
                     color = couleurs.texte,
                     maxLines = 1,

@@ -1,6 +1,7 @@
 package dev.sitraka.foningo.actions
 
 import android.content.Intent
+import android.net.Uri
 import android.provider.CalendarContract
 import androidx.core.net.toUri
 
@@ -14,16 +15,15 @@ val APPS_TACHES = listOf(
     "com.anydo",
 )
 
-// paquet = send to this app only (used by the Recents row)
-fun intentSms(texte: String, paquet: String? = null) =
-    Intent(Intent.ACTION_SENDTO, "smsto:".toUri()).putExtra("sms_body", texte).apply { paquet?.let { setPackage(it) } }
+// numero / adresse = the person chosen, when known
+fun intentSms(texte: String, numero: String? = null) =
+    Intent(Intent.ACTION_SENDTO, "smsto:${Uri.encode(numero.orEmpty())}".toUri()).putExtra("sms_body", texte)
 
-fun intentEmail(texte: String, paquet: String? = null): Intent {
+fun intentEmail(texte: String, adresse: String? = null): Intent {
     val c = courrier(texte)
-    return Intent(Intent.ACTION_SENDTO, "mailto:".toUri())
+    return Intent(Intent.ACTION_SENDTO, "mailto:${Uri.encode(adresse.orEmpty(), "@")}".toUri())
         .putExtra(Intent.EXTRA_SUBJECT, c.objet)
         .putExtra(Intent.EXTRA_TEXT, c.corps)
-        .apply { paquet?.let { setPackage(it) } }
 }
 
 // An all-day event: Android calendars expect midnight UTC for those
@@ -47,4 +47,10 @@ fun intentTexte(texte: String, paquet: String? = null): Intent =
 
 fun intentLien(lien: String) = Intent(Intent.ACTION_VIEW, lien.toUri())
 
-fun intentWhatsApp(texte: String) = intentTexte(texte, "com.whatsapp")
+// numero = digits with country code, else WhatsApp asks who to send to
+fun intentWhatsApp(texte: String, numero: String? = null): Intent =
+    if (numero == null) {
+        intentTexte(texte, "com.whatsapp")
+    } else {
+        Intent(Intent.ACTION_VIEW, "https://wa.me/$numero?text=${Uri.encode(texte)}".toUri()).setPackage("com.whatsapp")
+    }
