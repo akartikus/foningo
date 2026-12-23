@@ -31,4 +31,20 @@
 
     <string name="partage_ajoute">Ajouté à Prêts</string>
     <string name="partage_existe">Déjà dans Prêts</string>
+
+    <string name="action_sms">SMS</string>
+    <string name="action_email">E-mail</string>
+    <string name="action_calendrier">Calendrier</string>
+    <string name="action_tache">Tâche</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_markdown_nouveau">Markdown nouveau</string>
+    <string name="action_markdown_ajouter">Markdown ajouter</string>
+    <string name="action_ouvrir_lien">Ouvrir le lien</string>
+    <string name="action_transformations">Transformer</string>
+    <string name="plus">Plus</string>
+    <string name="transf_majuscules">MAJUSCULES</string>
+    <string name="transf_minuscules">minuscules</string>
+    <string name="transf_une_ligne">Une seule ligne</string>
+    <string name="transf_espaces">Retirer les espaces en trop</string>
+    <string name="transf_puces">Liste à puces</string>
 </resources>
