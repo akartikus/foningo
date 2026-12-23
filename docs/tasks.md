@@ -57,11 +57,15 @@ Skills : `foningo-dev`, `foningo-design`
 
 Skills : `foningo-dev`, `foningo-design`
 À trancher : phrase de Prêts vide, ordre, date affichée, recherche
+(tout tranché, voir Décisions)
 
-- [ ] Écran 02 Prêts
-- [ ] Écran Actions : Modifier, Copier, Partager
-- [ ] Écran 03 : retirer avatars et prénoms des récents (maquette)
-- [ ] Critère : 10 brouillons traités en moins de 2 minutes, sans menu
+- [x] Écran 02 Prêts : liste, recherche, bouton +, état vide
+- [x] Écran Actions : Modifier, Copier, Partager
+- [x] Écran 03 : pas d'avatars ni de prénoms dans l'app (la ligne de
+  récents arrive au 5d). La maquette Penpot les montre encore.
+- [!] Critère : 10 brouillons traités en moins de 2 minutes, sans menu.
+  Ne se vérifie qu'avec l'archivage (5c) : sans lui, la liste ne se
+  vide pas.
 
 ### 4. Réception par partage
 
@@ -116,6 +120,7 @@ Skills : `foningo-design` (icône, fiche), `foningo-dev` (publication)
 Skills : `foningo-design`
 
 - [ ] Texte secondaire Bleu pigeon : `#7A8CA0` vers `#5C6F83`
+- [ ] Écran 03 : retirer avatars et prénoms des récents
 - [ ] Réexporter `docs/penpot/` après chaque changement de maquette
 
 ## Hors MVP
@@ -160,3 +165,33 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   car Compose les teinte lui-même.
 - **Textes dans `strings.xml`** : l'anglais viendra ensuite sans
   toucher au code.
+
+### Ticket 3
+
+- **Ordre de Prêts : par création, du plus récent au plus ancien.**
+  Une note modifiée ne saute pas en haut de la liste. La liste reste
+  stable pendant le tri.
+- **Pas de date affichée** : la maquette n'en montre pas, et le but
+  est de vider la liste, pas de la consulter.
+- **Recherche sans accents ni majuscules**, faite en Kotlin plutôt
+  qu'en SQL : SQLite ne sait pas ignorer les accents. Pour des
+  centaines de notes, c'est instantané.
+- **Prêts vide : icône coche + « Rien à traiter »** (trois mots). Le
+  succès est une liste vide. Je n'ai pas écrit « envoyé »,
+  que l'app ne peut jamais prouver.
+- **Recherche sans résultat : icône loupe + « Aucun résultat ».**
+- **Icône d'un élément** : lien si le texte contient `http://`,
+  `https://` ou `www.` ; note (document) si le texte a plusieurs
+  lignes ou dépasse 80 caractères ; sinon ampoule. La maquette
+  ne dit pas la règle, c'est la plus simple qui reproduit ses trois
+  exemples sauf « Article : intents Android », qui serait une ampoule.
+- **Titre d'un élément** : sa première ligne non vide, sur une ligne.
+- **Barre d'actions provisoire** : Copier et Partager seulement.
+  Le composant `BarreActions` prend déjà une liste, il sera
+  réutilisé tel quel au ticket 5.
+- **Copier** : message « Copié » seulement avant Android 13, car
+  Android 13 et plus affiche déjà sa propre confirmation.
+- **Partager** : feuille de partage Android standard, aucune
+  permission, aucune liste d'apps à déclarer.
+- **Modifier** : rouvre le même élément dans Nouveau (pas de copie).
+  Retour depuis Nouveau ramène à Prêts.
