@@ -100,11 +100,16 @@ Transformer (feuille et annulation). À essayer sur le Galaxy S25.
 
 Skills : `foningo-dev`
 
-- [ ] Widget Glance (Nouveau + Prêts)
-- [ ] Tuile Quick Settings
-- [ ] Raccourcis appui long
-- [ ] « Nouveau » dans le menu de sélection de texte
-- [ ] Critère : noter depuis l'écran d'accueil en 1 tap
+- [x] Widget Glance (Nouveau + Prêts)
+- [x] Tuile Quick Settings
+- [x] Raccourcis appui long
+- [x] « Nouveau » dans le menu de sélection de texte
+- [x] Critère : noter depuis l'écran d'accueil en 1 tap. Vérifié sur
+  l'émulateur : un tap sur le widget ouvre une page blanche avec le
+  clavier, le texte est enregistré. Même chose avec la tuile, le
+  raccourci et la sélection de texte (simulée avec `adb`).
+  Non vérifié : tuile sur Android 13 ou moins, redimensionnement du
+  widget, widget sur un fond sombre, appui long réel sur l'icône.
 
 ### 7. Réglages et export
 
@@ -295,3 +300,32 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   testée avec des données).
 - **Glisser les actions** : poignée à gauche, aucun paquet externe.
   Pour TalkBack : actions « Monter » et « Descendre ».
+
+### Ticket 6
+
+- **Une seule porte d'entrée** : raccourcis, tuile et widget envoient
+  la même demande (`NOUVEAU` ou `PRETS`) à `MainActivity`, qui passe
+  en `singleTask` pour la recevoir même si l'app est déjà ouverte.
+  « Nouveau » ouvre toujours une page **blanche** avec Prêts derrière :
+  ce qui était en cours est déjà enregistré.
+- **Raccourcis d'appui long** : Nouveau et Prêts.
+- **Sélection de texte** : le menu s'appelle « Nouveau dans Foningo »
+  (« Nouveau » seul est incompréhensible au milieu des autres apps).
+  Il enregistre le texte comme un partage, sans ouvrir l'app, avec le
+  même message discret. La référence ne dit pas si Foningo doit
+  s'ouvrir : j'ai gardé le même comportement que le partage.
+- **Tuile** : un tap ferme le volet et ouvre une page blanche.
+  Sur Android 14 et plus, il faut passer un `PendingIntent` : les deux
+  chemins existent (lint signale l'ancien, supprimé volontairement, car
+  `minSdk` est 26).
+- **Widget : dépendance `glance-appwidget` 1.1.1** (bibliothèque
+  officielle Google). Elle apporte la façon de dessiner un widget avec
+  Compose. Sans elle, il faut des `RemoteViews` en XML, plus long et
+  plus fragile. Contenu : bouton « Nouveau » puis les 3 derniers
+  éléments de Prêts. Toucher la liste ouvre Prêts.
+- **Widget : limites connues** : il reste en Bleu pigeon quel que soit
+  le thème choisi dans l'app (à relier au ticket 7), il utilise la
+  police système (Glance ne charge pas Source Sans 3 simplement), et
+  l'aperçu dans le sélecteur de widgets est une icône par défaut.
+- **Widget à jour** : redessiné à chaque changement de Prêts tant que
+  l'app tourne, sans mise à jour périodique (économie de batterie).
