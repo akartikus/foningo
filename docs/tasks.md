@@ -28,8 +28,8 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 - [x] Projet Android Kotlin + Compose initialisé
 - [x] Maquette Penpot exportée dans `docs/penpot/`
 - [x] Palettes des trois thèmes relevées dans la référence
-- [ ] `applicationId` définitif (par exemple `app.foningo`)
-- [ ] Versions Android minimale et cible
+- [x] `applicationId` `dev.sitraka.foningo`
+- [x] `minSdk 26`, `targetSdk 36`
 - [ ] Clé de signature Play Store : où, et qui y a accès
 
 ### 1. Squelette

@@ -238,6 +238,10 @@ Règles :
 
 - **Kotlin natif + Jetpack Compose**, stockage Room, recherche
   plein texte.
+- **`applicationId` `dev.sitraka.foningo`** (définitif après
+  publication), `minSdk 26`, `targetSdk 36`.
+- **Navigation** : un simple état et un `when`, sans librairie de
+  navigation.
 - **Icônes dans Compose** : une icône = un fichier XML Android
   (vector drawable) dans `res/drawable/`, téléchargé avec les
   réglages de la section 3. Affichage avec
@@ -296,9 +300,6 @@ dépend, puis déplacer la décision dans la section concernée.
 
 **Avant le ticket 1**
 
-- `applicationId` (par exemple `app.foningo`), définitif après
-  publication.
-- Versions Android minimale et cible.
 - Clé de signature Play Store : où elle est gardée, qui y a accès.
 
 **Design à valider ou à maquetter**
