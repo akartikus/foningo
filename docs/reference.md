@@ -83,8 +83,9 @@ claude mcp add --transport http penpot "https://design.penpot.app/mcp/stream?use
 
 ### Mesures et texte
 
-- Cadres Android 412 × 915, marges latérales 24, rayon des cartes
-  16, bordures 1 px.
+- Cadres Android 412 × 915, marges latérales 24, bordures 1 px.
+- Rayons (ceux de la maquette) : 8 pour les boutons d'action, 14
+  pour les interrupteurs, 16 pour les cartes.
 - **Source Sans 3** : titre d'écran 32 semibold, texte saisi 28,
   item de liste 17, secondaire 14, label d'action 12.
 
