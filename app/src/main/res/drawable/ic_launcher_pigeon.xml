@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pigeon facing left, kept inside the 66 dp safe zone of the adaptive icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Tail -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M70,56 L90,47 L91,61 L72,66 Z" />
+    <!-- Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,58 a20,13 0 1,0 40,0 a20,13 0 1,0 -40,0 Z" />
+    <!-- Neck -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,50 L45,48 L50,62 L34,64 Z" />
+    <!-- Head -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,43 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 Z" />
+    <!-- Beak -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,41 L21,45 L31,48 Z" />
+    <!-- Wing -->
+    <path
+        android:fillColor="#DCE6EF"
+        android:pathData="M44,56 Q60,47 80,56 Q64,71 46,63 Z" />
+    <!-- Eye -->
+    <path
+        android:fillColor="#33475B"
+        android:pathData="M35,41.5 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 Z" />
+</vector>
