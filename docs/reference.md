@@ -68,6 +68,15 @@ claude mcp add --transport http penpot "https://design.penpot.app/mcp/stream?use
 
 - Clé : Ton compte → Intégrations → MCP Server. Ne jamais la
   committer.
+- Sans MCP (accès bloqué ou Penpot fermé) : lire le dossier
+  `docs/penpot/`, **seulement quand on travaille sur le design**
+  (écran, couleur, texte, icône, maquette). Sinon, ne pas l'ouvrir.
+  `Maquettes.penpot` est la source complète (zip de JSON : couleurs,
+  polices, mesures, composants). Les 4 SVG (`01 Nouveau`, `02 Prêts`,
+  `03 Actions`, `04 Paramètres`) donnent le rendu des écrans de la
+  page principale. Ces fichiers ne se mettent pas à jour seuls :
+  l'auteur les réexporte à la demande, et Claude doit lui demander
+  de le faire quand la maquette a changé.
 - Connexion : ouvrir le fichier, puis Fichier → MCP Server →
   Connect, et laisser l'onglet ouvert. Le MCP agit sur la page
   ouverte, avec un seul client à la fois sur le fichier.
@@ -98,14 +107,23 @@ générique et un label qui la nomme, jamais par sa propre icône.
 
 Mêmes écrans, seules les couleurs changent.
 
-- **Bleu pigeon** (défaut) : fond `#FFFFFF`, carte `#F2F6FA`,
-  barre d'actions `#EDF2F8`, texte `#33475B`, texte secondaire
-  `#5C6F83`, accent `#6E87A3` (icônes, jamais les petits textes),
-  bordure `#DCE6EF`.
-- **Gris foncé** : interface claire, texte quasi noir `#1C1E21`,
-  cartes et barre en gris très léger.
-- **Sombre** : interface entière sombre, fond quasi noir `#121417`,
-  cartes `#1C2026`, texte clair, icônes en clair discret `#A9BCCD`.
+Valeurs relevées dans `docs/penpot/Maquettes.penpot` (23/12/2026).
+
+| Rôle | Bleu pigeon (défaut) | Gris foncé | Sombre |
+|---|---|---|---|
+| Fond | `#FFFFFF` | `#FFFFFF` | `#121417` |
+| Carte | `#F2F6FA` | `#F4F4F5` | `#1C2026` |
+| Barre d'actions | `#EDF2F8` | `#ECECEE` | `#1A1E24` |
+| Bordure | `#DCE6EF` | `#E3E3E6` | `#2A3038` |
+| Texte | `#33475B` | `#1C1E21` | `#EEF1F5` |
+| Texte secondaire | `#5C6F83` (*) | `#6B7280` | `#9AA6B5` |
+| Icônes (accent) | `#6E87A3` | `#3F454D` | `#A9BCCD` |
+
+- (*) La maquette a encore `#7A8CA0`, trop clair : à reporter dans
+  Penpot.
+- Bleu pigeon : l'accent sert aux icônes, jamais aux petits textes.
+- Gris foncé : interface claire, texte quasi noir.
+- Sombre : interface entière sombre.
 
 ### Accessibilité
 
