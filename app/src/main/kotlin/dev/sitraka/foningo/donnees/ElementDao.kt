@@ -2,6 +2,7 @@ package dev.sitraka.foningo.donnees
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
@@ -10,6 +11,25 @@ import kotlinx.coroutines.flow.Flow
 interface ElementDao {
     @Insert
     suspend fun inserer(element: Element): Long
+
+    // Puts back a deleted item with the same id (undo)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun reinserer(element: Element)
+
+    @Query("UPDATE element SET archiveLe = :quand WHERE id = :id")
+    suspend fun archiver(id: Long, quand: Long)
+
+    @Query("UPDATE element SET archiveLe = NULL WHERE id = :id")
+    suspend fun restaurer(id: Long)
+
+    @Query("DELETE FROM element WHERE id = :id")
+    suspend fun supprimer(id: Long)
+
+    @Query("SELECT * FROM element WHERE archiveLe IS NOT NULL AND TRIM(texte) != '' ORDER BY archiveLe DESC")
+    fun observerArchive(): Flow<List<Element>>
+
+    @Query("DELETE FROM element WHERE archiveLe IS NOT NULL")
+    suspend fun viderArchive()
 
     @Update
     suspend fun modifier(element: Element)
