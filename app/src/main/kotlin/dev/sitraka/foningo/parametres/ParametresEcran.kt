@@ -1,0 +1,203 @@
+package dev.sitraka.foningo.parametres
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import dev.sitraka.foningo.FoningoApp
+import dev.sitraka.foningo.R
+import dev.sitraka.foningo.actions.Action
+import dev.sitraka.foningo.actions.ListeActions
+import dev.sitraka.foningo.theme.ThemeFoningo
+import dev.sitraka.foningo.theme.Typo
+import dev.sitraka.foningo.ui.Icone
+import kotlin.math.roundToInt
+
+@Composable
+fun ParametresEcran(onRetour: () -> Unit) {
+    val couleurs = ThemeFoningo.couleurs
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(couleurs.fond)
+            .safeDrawingPadding()
+            .verticalScroll(rememberScrollState()),
+    ) {
+        Box(Modifier.size(48.dp).padding(start = 12.dp).clickable(onClick = onRetour), contentAlignment = Alignment.Center) {
+            Icone(R.drawable.ic_chevron_left, stringResource(R.string.retour))
+        }
+        Text(
+            text = stringResource(R.string.parametres),
+            style = Typo.titreEcran,
+            color = couleurs.texte,
+            modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 16.dp),
+        )
+        CarteActions()
+        Box(Modifier.height(32.dp))
+    }
+}
+
+@Composable
+private fun Carte(contenu: @Composable () -> Unit) {
+    Column(
+        Modifier
+            .padding(horizontal = 24.dp, vertical = 8.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(ThemeFoningo.couleurs.carte)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+    ) { contenu() }
+}
+
+private val HAUTEUR_LIGNE = 56.dp
+
+@Composable
+private fun CarteActions() {
+    val couleurs = ThemeFoningo.couleurs
+    val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
+    val liste by reglages.actions.collectAsState()
+    val hauteurPx = with(LocalDensity.current) { HAUTEUR_LIGNE.toPx() }
+
+    // Row being dragged and how far it moved; the list changes when the finger lifts
+    var enDeplacement by remember { mutableStateOf<Int?>(null) }
+    var decalage by remember { mutableFloatStateOf(0f) }
+
+    // Thick separator after the 4th switched-on action: the favorites
+    val finFavorites = liste.ordre.withIndex().filter { it.value in liste.actives }
+        .getOrNull(ListeActions.NB_FAVORITES - 1)?.index
+
+    Carte {
+        Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.actions_titre), style = Typo.secondaire, color = couleurs.texteSecondaire, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.glisser), style = Typo.labelAction, color = couleurs.texteSecondaire)
+        }
+        liste.ordre.forEachIndexed { index, action ->
+            val indexActuel by rememberUpdatedState(index)
+            val listeActuelle by rememberUpdatedState(liste)
+            val glisse = enDeplacement == index
+            LigneAction(
+                action = action,
+                active = action in liste.actives,
+                separateurEpais = index == finFavorites,
+                dernier = index == liste.ordre.lastIndex,
+                modifier = Modifier.graphicsLayer {
+                    translationY = if (glisse) decalage else 0f
+                    shadowElevation = if (glisse) 12f else 0f
+                },
+                poignee = Modifier.pointerInput(action) {
+                    detectDragGestures(
+                        onDragStart = { enDeplacement = indexActuel; decalage = 0f },
+                        onDrag = { change, delta -> change.consume(); decalage += delta.y },
+                        onDragEnd = {
+                            val de = indexActuel
+                            val vers = (de + (decalage / hauteurPx).roundToInt()).coerceIn(0, listeActuelle.ordre.lastIndex)
+                            reglages.changerActions(listeActuelle.deplacer(de, vers))
+                            enDeplacement = null
+                            decalage = 0f
+                        },
+                        onDragCancel = { enDeplacement = null; decalage = 0f },
+                    )
+                },
+                onBasculer = { reglages.changerActions(liste.basculer(action)) },
+                onMonter = { reglages.changerActions(liste.deplacer(index, index - 1)) },
+                onDescendre = { reglages.changerActions(liste.deplacer(index, index + 1)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun LigneAction(
+    action: Action,
+    active: Boolean,
+    separateurEpais: Boolean,
+    dernier: Boolean,
+    modifier: Modifier,
+    poignee: Modifier,
+    onBasculer: () -> Unit,
+    onMonter: () -> Unit,
+    onDescendre: () -> Unit,
+) {
+    val couleurs = ThemeFoningo.couleurs
+    val nom = stringResource(action.label)
+    val monter = stringResource(R.string.monter)
+    val descendre = stringResource(R.string.descendre)
+    Box(modifier.fillMaxWidth().height(HAUTEUR_LIGNE).background(couleurs.carte)) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(HAUTEUR_LIGNE)
+                .semantics {
+                    // Moving without dragging, for TalkBack
+                    customActions = listOf(
+                        CustomAccessibilityAction(monter) { onMonter(); true },
+                        CustomAccessibilityAction(descendre) { onDescendre(); true },
+                    )
+                },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(poignee.size(48.dp), contentAlignment = Alignment.Center) {
+                Icone(R.drawable.ic_drag_indicator, stringResource(R.string.deplacer))
+            }
+            Icone(action.icone, null)
+            Text(nom, style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f).padding(start = 16.dp))
+            Switch(
+                checked = active,
+                onCheckedChange = { onBasculer() },
+                modifier = Modifier.semantics { contentDescription = nom },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = couleurs.fond,
+                    checkedTrackColor = couleurs.icones,
+                    checkedBorderColor = couleurs.icones,
+                    uncheckedThumbColor = couleurs.fond,
+                    uncheckedTrackColor = couleurs.bordure,
+                    uncheckedBorderColor = couleurs.bordure,
+                ),
+            )
+        }
+        if (!dernier) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(if (separateurEpais) 3.dp else 1.dp)
+                    .background(couleurs.bordure),
+            )
+        }
+    }
+}

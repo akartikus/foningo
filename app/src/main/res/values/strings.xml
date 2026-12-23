@@ -54,4 +54,9 @@
     <string name="echec_fichier">Fichier inaccessible</string>
     <string name="transforme">Texte transformé</string>
     <string name="annuler">Annuler</string>
+    <string name="actions_titre">Actions</string>
+    <string name="glisser">Glisser pour déplacer</string>
+    <string name="deplacer">Déplacer</string>
+    <string name="monter">Monter</string>
+    <string name="descendre">Descendre</string>
 </resources>

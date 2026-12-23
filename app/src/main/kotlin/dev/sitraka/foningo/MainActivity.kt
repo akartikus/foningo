@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.sitraka.foningo.actions.ActionsEcran
 import dev.sitraka.foningo.nouveau.NouveauEcran
+import dev.sitraka.foningo.parametres.ParametresEcran
 import dev.sitraka.foningo.prets.PretsEcran
 import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.ThemeFoningo
@@ -44,7 +45,7 @@ class MainActivity : ComponentActivity() {
                         onModifier = { nav.aller(Ecran.Nouveau, etape.id) },
                         onParametres = { nav.aller(Ecran.Parametres) },
                     )
-                    Ecran.Parametres -> Unit
+                    Ecran.Parametres -> ParametresEcran(onRetour = { nav.retour() })
                     Ecran.Archive -> Unit
                 }
             }
