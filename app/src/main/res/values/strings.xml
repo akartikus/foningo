@@ -72,4 +72,5 @@
     <string name="vider_texte">Tout sera supprimé pour de bon.</string>
     <string name="archive_apres_action">Archiver après action</string>
     <string name="recents">Récents</string>
+    <string name="tuile_label">Nouveau</string>
 </resources>
