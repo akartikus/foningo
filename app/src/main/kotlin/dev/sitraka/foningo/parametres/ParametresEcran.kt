@@ -54,6 +54,8 @@ import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.couleursDe
 import dev.sitraka.foningo.theme.Typo
+import dev.sitraka.foningo.ui.EntreeBarre
+import dev.sitraka.foningo.ui.FeuilleChoix
 import dev.sitraka.foningo.ui.Icone
 import kotlin.math.roundToInt
 
@@ -80,6 +82,7 @@ fun ParametresEcran(onRetour: () -> Unit) {
         CarteTexte()
         CarteActions()
         CarteReglages()
+        CarteEchange()
         Box(Modifier.height(32.dp))
     }
 }
@@ -331,5 +334,37 @@ private fun LigneInterrupteur(icone: Int, label: Int, actif: Boolean, onChange: 
                 uncheckedBorderColor = couleurs.bordure,
             ),
         )
+    }
+}
+
+// Export asks the format in a sheet, then where to put the file
+@Composable
+private fun CarteEchange() {
+    val (exporter, importer) = rememberEchange()
+    var choixFormat by remember { mutableStateOf(false) }
+    Carte {
+        LigneBouton(R.drawable.ic_ios_share, R.string.exporter) { choixFormat = true }
+        LigneBouton(R.drawable.ic_description, R.string.importer, importer)
+    }
+    if (choixFormat) {
+        FeuilleChoix(
+            listOf(
+                EntreeBarre(0, R.string.export_markdown) { exporter(Format.Markdown) },
+                EntreeBarre(0, R.string.export_texte) { exporter(Format.Texte) },
+                EntreeBarre(0, R.string.export_json) { exporter(Format.Json) },
+            ),
+            onFermer = { choixFormat = false },
+        )
+    }
+}
+
+@Composable
+private fun LigneBouton(icone: Int, label: Int, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().height(HAUTEUR_LIGNE).clickable(role = Role.Button, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icone(icone, null)
+        Text(stringResource(label), style = Typo.item, color = ThemeFoningo.couleurs.texte, modifier = Modifier.padding(start = 16.dp))
     }
 }

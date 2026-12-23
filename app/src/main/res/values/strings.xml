@@ -85,4 +85,14 @@
     <string name="taille_normal">Normal</string>
     <string name="taille_grand">Grand</string>
     <string name="ouvrir_sur_prets">Ouvrir sur Prêts</string>
+    <string name="exporter">Exporter</string>
+    <string name="importer">Importer</string>
+    <string name="export_markdown">Markdown</string>
+    <string name="export_texte">Texte</string>
+    <string name="export_json">JSON, avec l\'archive</string>
+    <string name="export_fait">Fichier créé</string>
+    <string name="export_echec">Fichier non créé</string>
+    <string name="export_rien">Rien à exporter</string>
+    <string name="import_fait">Ajoutés : %1$d, déjà là : %2$d</string>
+    <string name="import_invalide">Fichier non valide, rien n\'a changé</string>
 </resources>
