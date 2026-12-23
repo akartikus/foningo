@@ -169,7 +169,7 @@ des testeurs avant la production : à vérifier dans la console.
 Skills : `foningo-design`
 
 - [ ] Texte secondaire Bleu pigeon : `#7A8CA0` vers `#5C6F83`
-- [ ] Écran 03 : retirer avatars et prénoms des récents
+- [x] Écran 03 : avatars et prénoms gardés (décision du 23/12/2026), rien à changer
 - [ ] Réexporter `docs/penpot/` après chaque changement de maquette
 
 ## Hors MVP
@@ -456,7 +456,7 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   est en gras, les autres en gris. Plus de trois gros boutons.
 - **Icône, thème** : inchangés, à la demande de l'auteur. L'icône
   définitive sera fournie plus tard.
-- **Récents** : à clarifier avec l'auteur (voir la question posée).
+- **Récents** : des personnes sont ajoutées (voir la section suivante).
 
 ### Récents avec des personnes
 
