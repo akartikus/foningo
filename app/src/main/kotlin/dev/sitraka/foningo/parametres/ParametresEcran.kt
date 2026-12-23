@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.border
@@ -43,10 +44,12 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.sitraka.foningo.FoningoApp
 import dev.sitraka.foningo.R
 import dev.sitraka.foningo.actions.Action
 import dev.sitraka.foningo.actions.ListeActions
+import dev.sitraka.foningo.donnees.TailleTexte
 import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.couleursDe
@@ -74,6 +77,7 @@ fun ParametresEcran(onRetour: () -> Unit) {
             modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 16.dp),
         )
         CarteTheme()
+        CarteTexte()
         CarteActions()
         CarteReglages()
         Box(Modifier.height(32.dp))
@@ -93,6 +97,46 @@ private fun Carte(contenu: @Composable () -> Unit) {
 }
 
 private val HAUTEUR_LIGNE = 56.dp
+
+// Three sizes, shown at their own size so the choice can be seen
+@Composable
+private fun CarteTexte() {
+    val couleurs = ThemeFoningo.couleurs
+    val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
+    val choisie by reglages.tailleTexte.collectAsState()
+    val tailles = listOf(
+        Triple(TailleTexte.Petit, R.string.taille_petit, 14.sp),
+        Triple(TailleTexte.Normal, R.string.taille_normal, 17.sp),
+        Triple(TailleTexte.Grand, R.string.taille_grand, 21.sp),
+    )
+    Carte {
+        Text(
+            stringResource(R.string.taille_texte),
+            style = Typo.secondaire,
+            color = couleurs.texteSecondaire,
+            modifier = Modifier.height(40.dp).wrapContentHeight(Alignment.CenterVertically),
+        )
+        Row(Modifier.fillMaxWidth().height(HAUTEUR_LIGNE), verticalAlignment = Alignment.CenterVertically) {
+            tailles.forEach { (taille, label, police) ->
+                val actif = taille == choisie
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .padding(horizontal = 4.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (actif) couleurs.barre else couleurs.carte)
+                        .border(if (actif) 2.dp else 1.dp, if (actif) couleurs.icones else couleurs.bordure, RoundedCornerShape(14.dp))
+                        .semantics { selected = actif }
+                        .clickable(role = Role.RadioButton) { reglages.changerTailleTexte(taille) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(stringResource(label), style = Typo.item.copy(fontSize = police), color = couleurs.texte)
+                }
+            }
+        }
+    }
+}
 
 // Three round swatches, a check on the chosen one
 @Composable
@@ -259,7 +303,9 @@ private fun CarteReglages() {
     val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
     val archiver by reglages.archiverApresAction.collectAsState()
     val recents by reglages.recents.collectAsState()
+    val ouvrirSurPrets by reglages.ouvrirSurPrets.collectAsState()
     Carte {
+        LigneInterrupteur(R.drawable.ic_description, R.string.ouvrir_sur_prets, ouvrirSurPrets, reglages::changerOuvrirSurPrets)
         LigneInterrupteur(R.drawable.ic_archive, R.string.archive_apres_action, archiver, reglages::changerArchiverApresAction)
         LigneInterrupteur(R.drawable.ic_history, R.string.recents, recents, reglages::changerRecents)
     }

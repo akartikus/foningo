@@ -8,7 +8,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
 import androidx.activity.viewModels
 import android.content.Intent
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import dev.sitraka.foningo.actions.ActionsEcran
 import dev.sitraka.foningo.archive.ArchiveEcran
 import dev.sitraka.foningo.nouveau.NouveauEcran
@@ -23,9 +26,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Only the first launch: after a rotation the saved screen is kept
-        if (savedInstanceState == null) ouvrirDepuis(intent)
+        if (savedInstanceState == null) {
+            ouvrirDepuis(intent)
+            val reglages = (application as FoningoApp).reglages
+            // Plain launch only: shortcuts and the like already chose their screen
+            if (intent.action == Intent.ACTION_MAIN && reglages.ouvrirSurPrets.value) nav.repartirDePrets()
+        }
         setContent {
             val theme by (application as FoningoApp).reglages.theme.collectAsState()
+            val taille by (application as FoningoApp).reglages.tailleTexte.collectAsState()
+            val densite = LocalDensity.current
+            // Our factor is applied on top of the system font size
+            CompositionLocalProvider(
+                LocalDensity provides Density(densite.density, densite.fontScale * taille.facteur),
+            ) {
             ThemeFoningo(theme) {
                 val etape by nav.etape.collectAsState()
 
@@ -61,6 +75,7 @@ class MainActivity : ComponentActivity() {
                         onElement = { nav.aller(Ecran.Actions, it) },
                     )
                 }
+            }
             }
         }
     }

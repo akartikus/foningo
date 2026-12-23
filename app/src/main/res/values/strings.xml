@@ -80,4 +80,9 @@
     <string name="theme_bleu_pigeon">Bleu pigeon</string>
     <string name="theme_gris_fonce">Gris foncé</string>
     <string name="theme_sombre">Sombre</string>
+    <string name="taille_texte">Taille du texte</string>
+    <string name="taille_petit">Petit</string>
+    <string name="taille_normal">Normal</string>
+    <string name="taille_grand">Grand</string>
+    <string name="ouvrir_sur_prets">Ouvrir sur Prêts</string>
 </resources>

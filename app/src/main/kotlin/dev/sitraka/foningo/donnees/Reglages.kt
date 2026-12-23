@@ -6,6 +6,9 @@ import dev.sitraka.foningo.theme.NomTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
+// Multiplies the size chosen in Android settings, it never replaces it
+enum class TailleTexte(val facteur: Float) { Petit(0.9f), Normal(1f), Grand(1.2f) }
+
 // Small settings kept in SharedPreferences (no extra library for a few values)
 class Reglages(contexte: Context) {
     private val prefs = contexte.getSharedPreferences("reglages", Context.MODE_PRIVATE)
@@ -17,6 +20,14 @@ class Reglages(contexte: Context) {
         NomTheme.entries.firstOrNull { it.name == prefs.getString("theme", null) } ?: NomTheme.BleuPigeon,
     )
     val theme: StateFlow<NomTheme> = _theme
+
+    private val _tailleTexte = MutableStateFlow(
+        TailleTexte.entries.firstOrNull { it.name == prefs.getString("taille_texte", null) } ?: TailleTexte.Normal,
+    )
+    val tailleTexte: StateFlow<TailleTexte> = _tailleTexte
+
+    private val _ouvrirSurPrets = MutableStateFlow(prefs.getBoolean("ouvrir_sur_prets", false))
+    val ouvrirSurPrets: StateFlow<Boolean> = _ouvrirSurPrets
 
     private val _archiverApresAction = MutableStateFlow(prefs.getBoolean("archiver", true))
     val archiverApresAction: StateFlow<Boolean> = _archiverApresAction
@@ -36,6 +47,16 @@ class Reglages(contexte: Context) {
     fun changerTheme(nom: NomTheme) {
         _theme.value = nom
         prefs.edit().putString("theme", nom.name).apply()
+    }
+
+    fun changerTailleTexte(taille: TailleTexte) {
+        _tailleTexte.value = taille
+        prefs.edit().putString("taille_texte", taille.name).apply()
+    }
+
+    fun changerOuvrirSurPrets(valeur: Boolean) {
+        _ouvrirSurPrets.value = valeur
+        prefs.edit().putBoolean("ouvrir_sur_prets", valeur).apply()
     }
 
     fun changerArchiverApresAction(valeur: Boolean) {
