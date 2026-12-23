@@ -491,3 +491,25 @@ disait « pas de personnes au MVP » : elle est mise à jour.
 - **Vérifié** : émulateur, contact « Annah Rakoto », SMS puis récent
   « Annah » puis envoi direct en un tap. Non vérifié : E-mail, WhatsApp,
   thèmes sombres, plusieurs numéros pour un même contact.
+
+### Finitions sans intervention de l'auteur
+
+- **Flash blanc au lancement en Sombre** : la couleur de fond de la fenêtre
+  suit maintenant le thème choisi, avant le premier dessin de l'écran
+  (`MainActivity`). Limite : l'écran de démarrage d'Android 12+ garde la
+  couleur du thème XML (blanc). Le changer demanderait la bibliothèque
+  `core-splashscreen` et un thème par réglage : pas fait, à décider. Non vu
+  à l'œil : l'émulateur est trop lent pour voir un flash d'une image.
+- **Sélecteur de date en Sombre** : un style sombre (`DialogueSombre`) est
+  utilisé seulement quand le thème est Sombre. Vu sur l'émulateur. En
+  clair, le sélecteur reste celui du système.
+- **Widget** : il prend les couleurs du thème choisi et se redessine quand
+  on change de thème. Non vu à l'écran : placer le widget dans le lanceur de
+  l'émulateur par adb est trop fragile. La police reste celle du système
+  (Glance ne sait pas charger Source Sans 3).
+- **Gris foncé et Sombre contre la maquette** : j'ai lu les couleurs des 8
+  écrans de la page Thèmes dans `Maquettes.penpot`. Les couleurs de fond,
+  carte, barre, bordure, texte, texte secondaire et icônes sont les mêmes
+  que dans `Couleurs.kt` pour les deux thèmes. Non comparés : les
+  espacements et les tailles. Reste à valider à l'œil par l'auteur
+  (section 10 de la référence).
