@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark date picker, for the Sombre theme. Colors match theme/Couleurs.kt -->
+    <style name="DialogueSombre" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#A9BCCD</item>
+        <item name="android:colorBackground">#1C2026</item>
+        <item name="android:colorPrimary">#2A3038</item>
+    </style>
+</resources>

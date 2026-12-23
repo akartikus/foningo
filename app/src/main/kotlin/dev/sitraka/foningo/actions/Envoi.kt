@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import dev.sitraka.foningo.FoningoApp
 import dev.sitraka.foningo.R
 import dev.sitraka.foningo.donnees.Destination
+import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.ui.EntreeBarre
 import dev.sitraka.foningo.ui.FeuilleChoix
 import kotlinx.coroutines.Dispatchers
@@ -202,6 +203,7 @@ fun rememberEnvoi(
             val aujourdhui = LocalDate.now()
             val dialogue = DatePickerDialog(
                 contexte,
+                if (reglages.theme.value == NomTheme.Sombre) R.style.DialogueSombre else 0,
                 { _, annee, mois, jour ->
                     val debut = LocalDate.of(annee, mois + 1, jour).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
                     ouvrir(intentCalendrier(texte, debut, cible), Action.Calendrier)
