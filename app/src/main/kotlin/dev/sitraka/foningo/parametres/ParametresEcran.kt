@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.sitraka.foningo.FoningoApp
@@ -101,40 +102,36 @@ private fun Carte(contenu: @Composable () -> Unit) {
 
 private val HAUTEUR_LIGNE = 56.dp
 
-// Three sizes, shown at their own size so the choice can be seen
+// One quiet row: the chosen size is darker, the others are grey
 @Composable
 private fun CarteTexte() {
     val couleurs = ThemeFoningo.couleurs
     val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
     val choisie by reglages.tailleTexte.collectAsState()
     val tailles = listOf(
-        Triple(TailleTexte.Petit, R.string.taille_petit, 14.sp),
-        Triple(TailleTexte.Normal, R.string.taille_normal, 17.sp),
-        Triple(TailleTexte.Grand, R.string.taille_grand, 21.sp),
+        TailleTexte.Petit to R.string.taille_petit,
+        TailleTexte.Normal to R.string.taille_normal,
+        TailleTexte.Grand to R.string.taille_grand,
     )
     Carte {
-        Text(
-            stringResource(R.string.taille_texte),
-            style = Typo.secondaire,
-            color = couleurs.texteSecondaire,
-            modifier = Modifier.height(40.dp).wrapContentHeight(Alignment.CenterVertically),
-        )
         Row(Modifier.fillMaxWidth().height(HAUTEUR_LIGNE), verticalAlignment = Alignment.CenterVertically) {
-            tailles.forEach { (taille, label, police) ->
+            Text(stringResource(R.string.taille_texte), style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f))
+            tailles.forEach { (taille, label) ->
                 val actif = taille == choisie
                 Box(
                     Modifier
-                        .weight(1f)
                         .height(48.dp)
-                        .padding(horizontal = 4.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (actif) couleurs.barre else couleurs.carte)
-                        .border(if (actif) 2.dp else 1.dp, if (actif) couleurs.icones else couleurs.bordure, RoundedCornerShape(14.dp))
                         .semantics { selected = actif }
-                        .clickable(role = Role.RadioButton) { reglages.changerTailleTexte(taille) },
+                        .clickable(role = Role.RadioButton) { reglages.changerTailleTexte(taille) }
+                        .padding(horizontal = 8.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(stringResource(label), style = Typo.item.copy(fontSize = police), color = couleurs.texte)
+                    Text(
+                        stringResource(label),
+                        style = Typo.secondaire,
+                        color = if (actif) couleurs.texte else couleurs.texteSecondaire,
+                        fontWeight = if (actif) FontWeight.SemiBold else FontWeight.Normal,
+                    )
                 }
             }
         }
