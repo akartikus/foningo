@@ -1,1 +1,16 @@
-<resources><string name="app_name">Foningo</string></resources>
+<resources>
+    <string name="app_name">Foningo</string>
+
+    <string name="retour">Retour</string>
+    <string name="menu">Menu</string>
+    <string name="parametres">Paramètres</string>
+
+    <string name="nouveau_indice">Écrire…</string>
+    <plurals name="mots">
+        <item quantity="one">%d mot</item>
+        <item quantity="other">%d mots</item>
+    </plurals>
+    <string name="compteur">%1$s · %2$s</string>
+    <string name="sauve">sauvé</string>
+    <string name="en_cours">…</string>
+</resources>

@@ -2,38 +2,107 @@ package dev.sitraka.foningo.nouveau
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.lifecycle.ViewModelProvider
+import dev.sitraka.foningo.R
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.Typo
+import dev.sitraka.foningo.ui.EnTete
 
-// Empty editor for now, text input comes with ticket 2
+// idElement: item to edit, or 0 for a blank page
 @Composable
-fun NouveauEcran() {
+fun NouveauEcran(idElement: Long, onRetour: () -> Unit, onParametres: () -> Unit) {
+    val vm: NouveauViewModel = viewModel(
+        key = "nouveau-$idElement",
+        factory = viewModelFactory {
+            initializer {
+                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]!!
+                NouveauViewModel(app, createSavedStateHandle(), idElement)
+            }
+        },
+    )
     val couleurs = ThemeFoningo.couleurs
-    Box(
+    val champ = rememberTextFieldState()
+    val focus = remember { FocusRequester() }
+    val pret by vm.pret.collectAsState()
+    val sauve by vm.sauve.collectAsState()
+    val texte by vm.texte.collectAsState()
+
+    // Fill the field once the saved text is loaded, then raise the keyboard
+    LaunchedEffect(pret) {
+        if (pret) {
+            champ.setTextAndPlaceCursorAtEnd(vm.texte.value)
+            focus.requestFocus()
+        }
+    }
+    LaunchedEffect(pret) {
+        if (pret) snapshotFlow { champ.text.toString() }.collect { vm.saisir(it) }
+    }
+
+    val retour = {
+        vm.quitter()
+        onRetour()
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(couleurs.fond)
             .safeDrawingPadding(),
     ) {
-        Text(
-            text = "Foningo",
-            style = Typo.titreEcran,
-            color = couleurs.texte,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp)
-                .align(Alignment.TopCenter),
-        )
+        EnTete(onRetour = retour, onParametres = onParametres)
+        Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) {
+            BasicTextField(
+                state = champ,
+                textStyle = Typo.texteSaisi.copy(color = couleurs.texte),
+                cursorBrush = SolidColor(couleurs.texte),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                decorator = { champInterne ->
+                    if (champ.text.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.nouveau_indice),
+                            style = Typo.texteSaisi,
+                            color = couleurs.texteSecondaire,
+                        )
+                    }
+                    champInterne()
+                },
+            )
+        }
+        if (texte.isNotBlank()) {
+            val mots = pluralStringResource(R.plurals.mots, compterMots(texte), compterMots(texte))
+            val etat = stringResource(if (sauve) R.string.sauve else R.string.en_cours)
+            Text(
+                text = stringResource(R.string.compteur, mots, etat),
+                style = Typo.secondaire,
+                color = couleurs.texteSecondaire,
+                modifier = Modifier.padding(horizontal = 24.dp),
+            )
+        }
     }
 }

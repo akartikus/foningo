@@ -44,10 +44,14 @@ Skills : `foningo-dev`, `foningo-design` (thèmes)
 ### 2. Nouveau
 
 Skills : `foningo-dev`, `foningo-design`
-À trancher : phrase du premier Nouveau
+À trancher : phrase du premier Nouveau (tranché, voir Décisions)
 
-- [ ] Écran 01 sans la barre d'actions
-- [ ] Critère : écrire, fermer, rouvrir, l'élément est dans Prêts
+- [x] Base Room : table `element`, accès, schéma exporté
+- [x] Écran 01 sans la barre d'actions : sauvegarde à chaque frappe,
+  compteur de mots, clavier levé, retour, menu ⋯
+- [x] Critère : écrire, fermer, rouvrir, l'élément est en base
+  (vérifié dans la base de l'émulateur ; l'affichage dans Prêts se
+  vérifie au ticket 3)
 
 ### 3. Prêts et Actions
 
@@ -117,3 +121,42 @@ Skills : `foningo-design`
 ## Hors MVP
 
 - v1.1 : parsing de dates en langage naturel (section 6)
+
+## Décisions prises en autonomie
+
+Choix faits sans l'auteur, avec la raison. À relire en revue.
+
+### Ticket 2
+
+- **Room 2.8.4 + KSP + `lifecycle-viewmodel-compose`** : Room est
+  imposé par la référence. KSP est le générateur de code que Room
+  demande. `lifecycle-viewmodel-compose` donne `viewModel()` dans
+  Compose. Sans Room, il faudrait écrire du SQL et des fichiers à
+  la main.
+- **Colonne `archiveLe` dès la version 1** : l'archivage arrive au
+  ticket 5c. Ajouter la colonne maintenant évite une migration plus
+  tard. Le schéma est exporté dans `app/schemas/` pour tester les
+  futures migrations.
+- **Pas de `@Database` injecté** : `FoningoApp` crée la base à la
+  demande. Pas de framework d'injection, comme le demande le skill.
+- **Brouillon vide** : une ligne vide est supprimée à l'ouverture et à
+  la sortie de Nouveau, et Prêts ne l'affiche jamais. Vider une note
+  puis tout effacer ne casse donc rien.
+- **Sauvegarde sans délai** : chaque frappe est écrite, sans
+  temporisation. C'est le plus simple et c'est ce que dit la
+  référence (« à chaque frappe »).
+- **Une valeur à la fois** : la sauvegarde traite les frappes l'une
+  après l'autre, pour ne jamais créer deux fois le même brouillon.
+- **Champ de texte à état** (`rememberTextFieldState`) : évite que le
+  curseur saute quand le texte est enregistré en arrière-plan.
+- **Indice du premier Nouveau : « Écrire… »** : deux mots simples, qui
+  disent l'action sans expliquer. À remplacer si l'auteur préfère
+  autre chose.
+- **Navigation dans un `ViewModel`** : l'écran affiché et l'élément
+  ouvert survivent à la rotation et à l'arrêt par le système.
+  Le bouton retour du système suit les mêmes règles que les flèches.
+- **Icônes** : fichiers XML tirés de `google/material-design-icons`
+  (Material Symbols Outlined, graisse 400), sans la teinte du thème,
+  car Compose les teinte lui-même.
+- **Textes dans `strings.xml`** : l'anglais viendra ensuite sans
+  toucher au code.
