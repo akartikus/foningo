@@ -91,6 +91,10 @@ Réponses que l'application permet de donner, vérifiées dans le code :
   widget (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`,
   `FOREGROUND_SERVICE`). Pas de `INTERNET`. À revérifier dans le manifeste
   fusionné avant chaque envoi.
+- Contacts : l'app ne lit pas le carnet d'adresses. Elle utilise la liste
+  de contacts d'Android, qui ne lui donne que le contact choisi. Son nom
+  et son numéro ou son adresse restent sur le téléphone (20 derniers),
+  pour la ligne « Récents ». Aucune donnée collectée au sens du formulaire.
 - Sauvegarde cloud d'Android : **désactivée** (`allowBackup=false`).
 - Publicités : **non**. Achats intégrés : **non**.
 

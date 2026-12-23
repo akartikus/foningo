@@ -119,10 +119,15 @@ Valeurs relevées dans `docs/penpot/Maquettes.penpot` (23/12/2026).
 | Texte | `#33475B` | `#1C1E21` | `#EEF1F5` |
 | Texte secondaire | `#5C6F83` (*) | `#6B7280` | `#9AA6B5` |
 | Icônes (accent) | `#6E87A3` | `#3F454D` | `#A9BCCD` |
+| Suppression (rouge) | `#C62828` | `#C62828` | `#FF8A80` |
 
 - (*) La maquette a encore `#7A8CA0`, trop clair : à reporter dans
-  Penpot.
+  Penpot. Les autres valeurs de Gris foncé et Sombre sont identiques
+  dans la maquette et dans le code (vérifié le 23/12/2026).
 - Bleu pigeon : l'accent sert aux icônes, jamais aux petits textes.
+- Suppression : seule l'icône corbeille (balayage) et le bouton de
+  confirmation « Vider » sont en rouge, jamais de fond rouge. Contraste
+  calculé : 4,8 à 5,2 en clair, 7,2 en Sombre.
 - Gris foncé : interface claire, texte quasi noir.
 - Sombre : interface entière sombre.
 
@@ -161,8 +166,8 @@ minimale.
   - Personnes (décision de l'auteur, 23/12/2026) : pour SMS, E-mail
     et WhatsApp, un tap propose « Un contact » (liste des contacts
     d'Android, sans permission) ou « Autre personne » (l'app s'ouvre
-    sans destinataire, rien n'est gardé). Pour un contact, Foningo ouvre ensuite l'app adressée à la personne
-    et la garde en récent : rond avec l'initiale, petite icône de
+    sans destinataire, rien n'est gardé). Pour un contact, Foningo
+    ouvre ensuite l'app adressée à la personne et la garde en récent : rond avec l'initiale, petite icône de
     l'action, prénom dessous. Un tap dessus envoie directement. Les
     20 derniers sont gardés. Pas de photo, pas de lecture du carnet.
   - Apps et fichiers : icône générique, nom dessous (Calendrier,
@@ -172,8 +177,15 @@ minimale.
   - Carte Actions : toutes dans la même carte, poignée de glisser
     à gauche, interrupteur à droite, même espacement partout,
     séparateur légèrement plus épais après les 4 premières.
-  - Carte sans titre : « Archiver après action » et « Récents »,
-    simples interrupteurs sans poignée.
+  - Carte Taille du texte : une seule ligne discrète, Petit, Normal,
+    Grand, le choix actif en gras, les autres en gris.
+  - Carte sans titre : « Ouvrir sur Prêts », « Archiver après
+    action » et « Récents », simples interrupteurs sans poignée.
+  - Carte Échange : Exporter (Markdown, texte, JSON) et Importer
+    (JSON).
+- **05 Archive** (proposée puis validée par l'auteur) : balayer à
+  droite restaure vers Prêts, à gauche supprime (icône rouge), « Vider »
+  demande confirmation. Seul geste non annulable : vider.
 
 ## 5. Comportements
 
@@ -181,11 +193,11 @@ minimale.
 
 | Action | Icône | Précision | Archive |
 |---|---|---|---|
-| SMS | `sms` | | oui |
-| E-mail | `mail` | 1re ligne = objet | oui |
+| SMS | `sms` | contact choisi ou autre personne | oui |
+| E-mail | `mail` | 1re ligne = objet ; contact choisi ou autre personne | oui |
 | Calendrier | `calendar_month` | sélecteur de date classique | oui |
 | Tâche | `check_box` | partage ciblé vers l'app de tâches installée | oui |
-| WhatsApp | `forum` | | oui |
+| WhatsApp | `forum` | contact choisi ou autre personne | oui |
 | Partager | `ios_share` | | oui |
 | Markdown nouveau | `markdown_document` | crée un fichier | oui |
 | Markdown ajouter | `markdown_paste` | ajoute à un fichier | oui |
@@ -254,7 +266,8 @@ Règles :
   `Icon(painter = painterResource(...))`, teinté à la couleur du
   thème. Ni police d'icônes, ni `material-icons-extended`, ancienne
   bibliothèque non maintenue.
-- **Surfaces système** : widget d'accueil Glance (Nouveau + Prêts),
+- **Surfaces système** : widget d'accueil Glance (Nouveau + Prêts,
+  couleurs du thème choisi, police du système),
   tuile Quick Settings (TileService), raccourcis appui long,
   « Nouveau » dans le menu de sélection de texte. Intent filters
   pour le partage et les raccourcis.
@@ -310,13 +323,16 @@ dépend, puis déplacer la décision dans la section concernée.
 
 **Design à valider ou à maquetter**
 
-- Palettes Gris foncé et Sombre, à valider à l'œil.
+- Palettes Gris foncé et Sombre : valeurs identiques à la maquette, à
+  valider à l'œil sur le téléphone.
 - Texte secondaire `#5C6F83` (remplace `#7A8CA0`, trop clair) : à
   valider à l'œil, puis à reporter dans Penpot.
-- Écran archive : à proposer avant de l'inventer.
-- Paramètres : taille de texte, ouverture, export/import.
-- Suivre ou non le thème clair/sombre du système, en plus des trois
-  thèmes.
+- Icône de l'app : celle dessinée à la main reste en attendant
+  l'icône définitive, que l'auteur fournira.
+- Suivre le thème du système : non, on garde les trois thèmes pour le
+  moment (décision de l'auteur).
+- Écran de démarrage Android 12+ blanc en Sombre : demanderait
+  `core-splashscreen`, à décider.
 
 **Au ticket concerné**
 
@@ -333,8 +349,5 @@ dépend, puis déplacer la décision dans la section concernée.
 - **Transformations** : liste exacte.
 - **Markdown** : choix du fichier et accès persistant (Storage
   Access Framework).
-- **Archive** : restaurer vers Prêts, supprimer définitivement,
-  vider.
-- **Ouverture** : ce que propose ce réglage.
-- **Export JSON** : inclure ou non l'archive et les réglages.
+- **Export JSON** : décidé, il inclut l'archive et pas les réglages.
 - **Politique de confidentialité** : texte et lieu d'hébergement.
