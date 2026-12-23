@@ -32,7 +32,8 @@ import dev.sitraka.foningo.theme.Typo
 import dev.sitraka.foningo.ui.Icone
 
 // What a swipe does: icon and name shown behind the card, then the action
-class Geste(@DrawableRes val icone: Int, @StringRes val label: Int, val onFait: () -> Unit)
+// danger = red icon, for deleting
+class Geste(@DrawableRes val icone: Int, @StringRes val label: Int, val danger: Boolean = false, val onFait: () -> Unit)
 
 // An item of Prets or Archive. Swipe right = debut, swipe left = fin.
 @Composable
@@ -69,7 +70,11 @@ fun ElementBalayable(element: Element, onOuvrir: () -> Unit, debut: Geste, fin: 
                     .padding(horizontal = 24.dp),
                 contentAlignment = if (versLaDroite) Alignment.CenterStart else Alignment.CenterEnd,
             ) {
-                Icone(geste.icone, stringResource(geste.label))
+                Icone(
+                    geste.icone,
+                    stringResource(geste.label),
+                    couleur = if (geste.danger) couleurs.danger else couleurs.icones,
+                )
             }
         },
     ) {

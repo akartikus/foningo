@@ -12,6 +12,7 @@ class Couleurs(
     val texte: Color,
     val texteSecondaire: Color,
     val icones: Color,
+    val danger: Color,
 )
 
 // Values come from docs/reference.md, section 3
@@ -23,6 +24,7 @@ private val bleuPigeon = Couleurs(
     texte = Color(0xFF33475B),
     texteSecondaire = Color(0xFF5C6F83),
     icones = Color(0xFF6E87A3),
+    danger = Color(0xFFC62828),
 )
 
 private val grisFonce = Couleurs(
@@ -33,6 +35,7 @@ private val grisFonce = Couleurs(
     texte = Color(0xFF1C1E21),
     texteSecondaire = Color(0xFF6B7280),
     icones = Color(0xFF3F454D),
+    danger = Color(0xFFC62828),
 )
 
 private val sombre = Couleurs(
@@ -43,6 +46,7 @@ private val sombre = Couleurs(
     texte = Color(0xFFEEF1F5),
     texteSecondaire = Color(0xFF9AA6B5),
     icones = Color(0xFFA9BCCD),
+    danger = Color(0xFFFF8A80),
 )
 
 fun couleursDe(nom: NomTheme): Couleurs = when (nom) {

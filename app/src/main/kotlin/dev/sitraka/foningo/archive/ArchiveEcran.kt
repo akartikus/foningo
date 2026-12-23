@@ -83,7 +83,7 @@ fun ArchiveEcran(onRetour: () -> Unit, onElement: (Long) -> Unit) {
                             element = element,
                             onOuvrir = { onElement(element.id) },
                             debut = Geste(R.drawable.ic_undo, R.string.restaurer) { vm.restaurer(element) },
-                            fin = Geste(R.drawable.ic_delete, R.string.supprimer) { vm.supprimer(element) },
+                            fin = Geste(R.drawable.ic_delete, R.string.supprimer, danger = true) { vm.supprimer(element) },
                         )
                     }
                 }
@@ -101,7 +101,7 @@ fun ArchiveEcran(onRetour: () -> Unit, onElement: (Long) -> Unit) {
             text = { Text(stringResource(R.string.vider_texte), style = Typo.secondaire, color = couleurs.texteSecondaire) },
             confirmButton = {
                 TextButton(onClick = { confirmer = false; vm.vider() }) {
-                    Text(stringResource(R.string.vider), style = Typo.item, color = couleurs.texte)
+                    Text(stringResource(R.string.vider), style = Typo.item, color = couleurs.danger)
                 }
             },
             dismissButton = {

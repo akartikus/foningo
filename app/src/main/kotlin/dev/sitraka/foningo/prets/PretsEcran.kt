@@ -157,7 +157,7 @@ private fun Contenu(
                     element = element,
                     onOuvrir = { onElement(element.id) },
                     debut = Geste(R.drawable.ic_archive, R.string.archiver) { onArchiver(element) },
-                    fin = Geste(R.drawable.ic_delete, R.string.supprimer) { onSupprimer(element) },
+                    fin = Geste(R.drawable.ic_delete, R.string.supprimer, danger = true) { onSupprimer(element) },
                 )
             }
         }
