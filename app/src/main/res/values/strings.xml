@@ -50,6 +50,8 @@
     <string name="echec_aucune_app">Aucune app pour cette action</string>
     <string name="echec_whatsapp">WhatsApp n\'est pas installé</string>
     <string name="echec_taches">Aucune app de tâches</string>
+    <string name="un_contact">Un contact</string>
+    <string name="autre_personne">Autre personne</string>
     <string name="echec_contact">Contact illisible</string>
     <string name="echec_lien">Pas de lien</string>
     <string name="echec_fichier">Fichier inaccessible</string>

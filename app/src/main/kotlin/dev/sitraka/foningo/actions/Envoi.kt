@@ -69,6 +69,8 @@ fun rememberEnvoi(
     var choixDate by remember { mutableStateOf(false) }
     var choixTransf by remember { mutableStateOf(false) }
     var actionContact by remember { mutableStateOf<Action?>(null) }
+    // Asking "a contact or someone else" before SMS, e-mail and WhatsApp
+    var choixPersonne by remember { mutableStateOf<Action?>(null) }
 
     // Remember where the note went, only when we really know the app
     fun noter(action: Action, cle: String?, nom: String?) {
@@ -212,6 +214,32 @@ fun rememberEnvoi(
         }
     }
 
+    choixPersonne?.let { action ->
+        val texte = enAttente
+        FeuilleChoix(
+            entrees = listOf(
+                EntreeBarre(0, R.string.un_contact) {
+                    actionContact = action
+                    try {
+                        choisirContact.launch(Intent(Intent.ACTION_PICK, listeContacts(action)))
+                    } catch (_: ActivityNotFoundException) {
+                        actionContact = null
+                        message(R.string.echec_aucune_app)
+                    }
+                },
+                // The other app asks for the number: nothing is remembered
+                EntreeBarre(0, R.string.autre_personne) {
+                    when (action) {
+                        Action.Sms -> ouvrir(intentSms(texte), action)
+                        Action.Email -> ouvrir(intentEmail(texte), action)
+                        else -> ouvrir(intentWhatsApp(texte), action, R.string.echec_whatsapp)
+                    }
+                },
+            ),
+            onFermer = { choixPersonne = null },
+        )
+    }
+
     if (choixTransf) {
         val texte = enAttente
         FeuilleChoix(
@@ -232,13 +260,7 @@ fun rememberEnvoi(
                     if (valeur != null) {
                         envoyerAContact(action, texte, valeur, null)
                     } else {
-                        actionContact = action
-                        try {
-                            choisirContact.launch(Intent(Intent.ACTION_PICK, listeContacts(action)))
-                        } catch (_: ActivityNotFoundException) {
-                            actionContact = null
-                            message(R.string.echec_aucune_app)
-                        }
+                        choixPersonne = action
                     }
                 }
                 Action.Calendrier -> choixDate = true

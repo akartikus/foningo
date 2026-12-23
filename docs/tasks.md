@@ -470,10 +470,14 @@ disait « pas de personnes au MVP » : elle est mise à jour.
   l'historique des SMS a été écarté : permission sensible, refusée par
   Google sans raison forte.
 - **Coût** : un tap de plus la première fois pour une personne. Ensuite,
-  un tap sur son prénom envoie directement. Un numéro absent des
-  contacts ne peut plus être saisi dans Foningo : il faut l'ajouter aux
-  contacts d'abord. À signaler à l'auteur, une option « Autre personne »
-  reste possible.
+  un tap sur son prénom envoie directement.
+- **Autre personne** (demandé ensuite par l'auteur) : un tap sur SMS,
+  E-mail ou WhatsApp ouvre une feuille « Un contact » ou « Autre
+  personne ». Le second ouvre l'app sans destinataire : l'utilisateur y
+  tape le numéro. Rien n'est gardé en récent. Foningo n'a pas de champ de
+  saisie de numéro : l'autre app en a déjà un, donc rien à ajouter ici.
+  Vu sur l'émulateur avec SMS (« New conversation », champ « To » vide).
+  Coût : un tap de plus, même pour un contact.
 - **Stockage** : table `destination` existante, pas de migration. La clé
   est `contact:` + numéro ou adresse, le nom est le nom complet. Seuls les
   20 derniers sont gardés. Les anciens récents SMS/E-mail/WhatsApp (qui
