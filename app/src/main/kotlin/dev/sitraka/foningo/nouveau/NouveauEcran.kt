@@ -43,9 +43,16 @@ import dev.sitraka.foningo.ui.Message
 
 // idElement: item to edit, or 0 for a blank page
 @Composable
-fun NouveauEcran(idElement: Long, onRetour: () -> Unit, onParametres: () -> Unit) {
+fun NouveauEcran(
+    idElement: Long,
+    visite: Long,
+    onRetour: () -> Unit,
+    onApresAction: () -> Unit,
+    onArchive: () -> Unit,
+    onParametres: () -> Unit,
+) {
     val vm: NouveauViewModel = viewModel(
-        key = "nouveau-$idElement",
+        key = "nouveau-$idElement-$visite",
         factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]!!
@@ -83,7 +90,7 @@ fun NouveauEcran(idElement: Long, onRetour: () -> Unit, onParametres: () -> Unit
             .background(couleurs.fond)
             .safeDrawingPadding(),
     ) {
-        EnTete(onRetour = retour, onParametres = onParametres)
+        EnTete(onRetour = retour, onArchive = onArchive, onParametres = onParametres)
         Column(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
         Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) {
             BasicTextField(
@@ -118,7 +125,8 @@ fun NouveauEcran(idElement: Long, onRetour: () -> Unit, onParametres: () -> Unit
         if (texte.isNotBlank()) {
             BarreEnvoi(
                 texte = texte,
-                onFait = {},
+                idElement = { vm.idCourant },
+                onArchive = onApresAction,
                 onMessage = { message = Message(it) },
                 onTransforme = { nouveau ->
                     val ancien = champ.text.toString()

@@ -44,6 +44,8 @@ fun ActionsEcran(
     idElement: Long,
     onRetour: () -> Unit,
     onModifier: () -> Unit,
+    onApresAction: () -> Unit,
+    onArchive: () -> Unit,
     onParametres: () -> Unit,
 ) {
     val vm: ActionsViewModel = viewModel(
@@ -61,7 +63,7 @@ fun ActionsEcran(
     var message by remember { mutableStateOf<Message?>(null) }
 
     Column(Modifier.fillMaxSize().background(couleurs.fond).safeDrawingPadding()) {
-        EnTete(onRetour = onRetour, onParametres = onParametres)
+        EnTete(onRetour = onRetour, onArchive = onArchive, onParametres = onParametres)
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -92,7 +94,8 @@ fun ActionsEcran(
         Bandeau(message, onFin = { message = null })
         BarreEnvoi(
             texte = texte,
-            onFait = {},
+            idElement = { idElement },
+            onArchive = onApresAction,
             onMessage = { message = Message(it) },
             onTransforme = { nouveau ->
                 val ancien = texte

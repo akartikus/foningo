@@ -24,6 +24,8 @@ class NouveauViewModel(
     // After the system kills the app, the saved id brings the draft back
     private var id: Long = etat[CLE_ID] ?: idInitial
 
+    val idCourant: Long get() = id
+
     private val _texte = MutableStateFlow("")
     val texte: StateFlow<String> = _texte
 

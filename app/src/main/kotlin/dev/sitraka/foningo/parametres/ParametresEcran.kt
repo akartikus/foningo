@@ -68,6 +68,7 @@ fun ParametresEcran(onRetour: () -> Unit) {
             modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 16.dp),
         )
         CarteActions()
+        CarteReglages()
         Box(Modifier.height(32.dp))
     }
 }
@@ -199,5 +200,38 @@ private fun LigneAction(
                     .background(couleurs.bordure),
             )
         }
+    }
+}
+
+// Card without a title: simple switches, no handle
+@Composable
+private fun CarteReglages() {
+    val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
+    val archiver by reglages.archiverApresAction.collectAsState()
+    Carte {
+        LigneInterrupteur(R.drawable.ic_archive, R.string.archive_apres_action, archiver, reglages::changerArchiverApresAction)
+    }
+}
+
+@Composable
+private fun LigneInterrupteur(icone: Int, label: Int, actif: Boolean, onChange: (Boolean) -> Unit) {
+    val couleurs = ThemeFoningo.couleurs
+    val nom = stringResource(label)
+    Row(Modifier.fillMaxWidth().height(HAUTEUR_LIGNE), verticalAlignment = Alignment.CenterVertically) {
+        Icone(icone, null)
+        Text(nom, style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f).padding(start = 16.dp))
+        Switch(
+            checked = actif,
+            onCheckedChange = onChange,
+            modifier = Modifier.semantics { contentDescription = nom },
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = couleurs.fond,
+                checkedTrackColor = couleurs.icones,
+                checkedBorderColor = couleurs.icones,
+                uncheckedThumbColor = couleurs.fond,
+                uncheckedTrackColor = couleurs.bordure,
+                uncheckedBorderColor = couleurs.bordure,
+            ),
+        )
     }
 }

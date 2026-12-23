@@ -18,14 +18,27 @@ import dev.sitraka.foningo.ui.FeuilleChoix
 @Composable
 fun BarreEnvoi(
     texte: String,
-    onFait: (Action) -> Unit,
+    idElement: () -> Long,
+    onArchive: () -> Unit,
     onMessage: (Int) -> Unit,
     onTransforme: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
+    val app = LocalContext.current.applicationContext as FoningoApp
+    val reglages = app.reglages
     val liste by reglages.actions.collectAsState()
-    val envoyer = rememberEnvoi(onFait, onMessage, onTransforme)
+    // The item leaves Prets once the other app is open (if the setting is on)
+    val envoyer = rememberEnvoi(
+        onFait = { action ->
+            val id = idElement()
+            if (action.archive && reglages.archiverApresAction.value && id != 0L) {
+                app.archivage.archiver(id)
+                onArchive()
+            }
+        },
+        onMessage = onMessage,
+        onTransforme = onTransforme,
+    )
     var plus by remember { mutableStateOf(false) }
 
     fun entree(action: Action) = EntreeBarre(action.icone, action.label) { envoyer(action, texte) }

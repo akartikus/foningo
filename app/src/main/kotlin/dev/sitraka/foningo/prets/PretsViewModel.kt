@@ -28,4 +28,10 @@ class PretsViewModel(application: Application, private val etat: SavedStateHandl
     fun rechercher(texte: String) {
         etat["requete"] = texte
     }
+
+    private val archivage = (application as FoningoApp).archivage
+
+    fun archiver(element: Element) = archivage.archiver(element.id)
+
+    fun supprimer(element: Element) = archivage.supprimer(element)
 }

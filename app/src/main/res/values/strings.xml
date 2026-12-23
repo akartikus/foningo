@@ -59,4 +59,17 @@
     <string name="deplacer">Déplacer</string>
     <string name="monter">Monter</string>
     <string name="descendre">Descendre</string>
+    <string name="archive">Archive</string>
+    <string name="archive_vide">Archive vide</string>
+    <string name="archive_message">Archivé</string>
+    <string name="supprime_message">Supprimé</string>
+    <string name="restaure_message">Restauré</string>
+    <string name="archiver">Archiver</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="restaurer">Restaurer</string>
+    <string name="vider">Vider</string>
+    <string name="vider_titre">Vider l\'archive ?</string>
+    <string name="vider_texte">Tout sera supprimé pour de bon.</string>
+    <string name="archive_apres_action">Archiver après action</string>
+    <string name="recents">Récents</string>
 </resources>

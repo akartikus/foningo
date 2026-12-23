@@ -28,7 +28,7 @@ import dev.sitraka.foningo.theme.Typo
 
 // Menu "..." shared by Nouveau, Prets and Actions
 @Composable
-fun MenuPlus(onParametres: () -> Unit) {
+fun MenuPlus(onArchive: () -> Unit, onParametres: () -> Unit) {
     val couleurs = ThemeFoningo.couleurs
     var ouvert by remember { mutableStateOf(false) }
     Box {
@@ -44,6 +44,13 @@ fun MenuPlus(onParametres: () -> Unit) {
             containerColor = couleurs.carte,
         ) {
             DropdownMenuItem(
+                text = { Text(stringResource(R.string.archive), style = Typo.item, color = couleurs.texte) },
+                onClick = {
+                    ouvert = false
+                    onArchive()
+                },
+            )
+            DropdownMenuItem(
                 text = { Text(stringResource(R.string.parametres), style = Typo.item, color = couleurs.texte) },
                 onClick = {
                     ouvert = false
@@ -56,7 +63,7 @@ fun MenuPlus(onParametres: () -> Unit) {
 
 // Back arrow, centered app name, menu
 @Composable
-fun EnTete(onRetour: () -> Unit, onParametres: () -> Unit) {
+fun EnTete(onRetour: () -> Unit, onArchive: () -> Unit, onParametres: () -> Unit) {
     val couleurs = ThemeFoningo.couleurs
     Row(
         modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 12.dp),
@@ -75,6 +82,6 @@ fun EnTete(onRetour: () -> Unit, onParametres: () -> Unit) {
             modifier = Modifier.weight(1f),
             textAlign = TextAlign.Center,
         )
-        MenuPlus(onParametres)
+        MenuPlus(onArchive, onParametres)
     }
 }
