@@ -50,4 +50,15 @@ interface ElementDao {
 
     @Query("DELETE FROM element WHERE TRIM(texte) = ''")
     suspend fun supprimerVides()
+
+    // Export: Prets only, or everything with the archive
+    @Query("SELECT * FROM element WHERE archiveLe IS NULL AND TRIM(texte) != '' ORDER BY creeLe DESC")
+    suspend fun listerPrets(): List<Element>
+
+    @Query("SELECT * FROM element WHERE TRIM(texte) != '' ORDER BY creeLe DESC")
+    suspend fun listerTous(): List<Element>
+
+    // Import: a note already here (same text, same creation time) is not added twice
+    @Query("SELECT COUNT(*) FROM element WHERE texte = :texte AND creeLe = :creeLe")
+    suspend fun compterIdentiques(texte: String, creeLe: Long): Int
 }
