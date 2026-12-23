@@ -86,7 +86,11 @@ Réponses que l'application permet de donner, vérifiées dans le code :
 | Données chiffrées en transit ? | Sans objet | Aucune connexion réseau |
 | Suppression des données | Désinstaller l'app, ou vider l'archive et supprimer les éléments | Tout est local |
 
-- Permissions Android demandées : **aucune**.
+- Permissions Android : **aucune permission sensible**. Le manifeste final
+  contient quatre permissions techniques ajoutées par la bibliothèque du
+  widget (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`,
+  `FOREGROUND_SERVICE`). Pas de `INTERNET`. À revérifier dans le manifeste
+  fusionné avant chaque envoi.
 - Sauvegarde cloud d'Android : **désactivée** (`allowBackup=false`).
 - Publicités : **non**. Achats intégrés : **non**.
 
@@ -100,4 +104,5 @@ Réponses que l'application permet de donner, vérifiées dans le code :
 
 - [ ] Les textes ci-dessus correspondent à l'app au moment de l'envoi.
 - [ ] Les noms des actions et des écrans sont ceux de l'app (Prêts, Récents…).
-- [ ] « Aucun accès à Internet » reste vrai (pas de permission `INTERNET`).
+- [ ] « Aucun accès à Internet » reste vrai : chercher `INTERNET` dans
+      `app/build/intermediates/merged_manifests/release/`.

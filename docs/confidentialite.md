@@ -42,9 +42,16 @@ message a été envoyé.
 
 ## Autorisations
 
-Foningo ne demande aucune autorisation Android. Pour lire ou écrire
-un fichier, il utilise le sélecteur de fichiers d'Android : il ne voit
-que le fichier que vous choisissez.
+Foningo ne demande aucune autorisation sensible : ni Internet, ni
+contacts, ni stockage, ni micro, ni position. Pour lire ou écrire un
+fichier, il utilise le sélecteur de fichiers d'Android : il ne voit que
+le fichier que vous choisissez.
+
+Le widget de l'écran d'accueil utilise une bibliothèque d'Android qui
+ajoute quatre autorisations techniques (rester éveillé pour se mettre à
+jour, connaître l'état du réseau, se relancer au démarrage, tâche en
+arrière-plan). Elles ne donnent accès à aucune de vos données et ne
+permettent pas d'envoyer quoi que ce soit.
 
 ## Supprimer vos données
 
