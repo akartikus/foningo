@@ -8,6 +8,7 @@ import dev.sitraka.foningo.ui.Annulations
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import dev.sitraka.foningo.donnees.Archivage
 import dev.sitraka.foningo.donnees.BaseDeDonnees
@@ -18,9 +19,10 @@ class FoningoApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // The widget shows Prets: redraw it each time the list changes
+        // The widget shows Prets and the theme colors: redraw it when either changes
         portee.launch {
-            base.elementDao().observerPrets().collect { FoningoWidget().updateAll(this@FoningoApp) }
+            combine(base.elementDao().observerPrets(), reglages.theme) { _, _ -> }
+                .collect { FoningoWidget().updateAll(this@FoningoApp) }
         }
     }
 

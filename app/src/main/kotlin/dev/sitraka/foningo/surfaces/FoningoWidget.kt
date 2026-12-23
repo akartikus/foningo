@@ -40,7 +40,6 @@ import dev.sitraka.foningo.R
 import dev.sitraka.foningo.donnees.Element
 import dev.sitraka.foningo.prets.titreDe
 import dev.sitraka.foningo.theme.Couleurs
-import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.couleursDe
 import kotlinx.coroutines.flow.first
 
@@ -52,8 +51,8 @@ class FoningoWidget : GlanceAppWidget() {
     override suspend fun provideGlance(contexte: Context, id: GlanceId) {
         val base = (contexte.applicationContext as FoningoApp).base
         val elements = base.elementDao().observerPrets().first()
-        // The widget cannot follow the theme chosen in the app yet
-        val couleurs = couleursDe(NomTheme.BleuPigeon)
+        // Colors of the theme chosen in the app (the font stays the system one)
+        val couleurs = couleursDe((contexte.applicationContext as FoningoApp).reglages.theme.value)
         provideContent { Contenu(contexte, elements, couleurs) }
     }
 }
