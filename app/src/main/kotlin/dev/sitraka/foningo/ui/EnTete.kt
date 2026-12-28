@@ -1,6 +1,7 @@
 package dev.sitraka.foningo.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.sitraka.foningo.R
@@ -61,9 +61,14 @@ fun MenuPlus(onArchive: () -> Unit, onParametres: () -> Unit) {
     }
 }
 
-// Back arrow, centered app name, menu
+// Back arrow, centered app name, menu. The editor adds the pigeon.
 @Composable
-fun EnTete(onRetour: () -> Unit, onArchive: () -> Unit, onParametres: () -> Unit) {
+fun EnTete(
+    onRetour: () -> Unit,
+    onArchive: () -> Unit,
+    onParametres: () -> Unit,
+    avecPigeon: Boolean = false,
+) {
     val couleurs = ThemeFoningo.couleurs
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
@@ -75,13 +80,19 @@ fun EnTete(onRetour: () -> Unit, onArchive: () -> Unit, onParametres: () -> Unit
         ) {
             Icone(R.drawable.ic_chevron_left, stringResource(R.string.retour))
         }
-        Text(
-            text = stringResource(R.string.app_name),
-            style = Typo.item.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
-            color = couleurs.icones,
+        Row(
             modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center,
-        )
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // Decoration only, the name next to it says it all
+            if (avecPigeon) Icone(R.drawable.ic_pigeon_petit, null, Modifier.padding(end = 6.dp), taille = 28.dp)
+            Text(
+                text = stringResource(R.string.app_name),
+                style = Typo.item.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
+                color = couleurs.icones,
+            )
+        }
         MenuPlus(onArchive, onParametres)
     }
 }

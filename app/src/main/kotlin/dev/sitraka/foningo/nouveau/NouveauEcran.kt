@@ -102,7 +102,7 @@ fun NouveauEcran(
             .background(couleurs.fond)
             .safeDrawingPadding(),
     ) {
-        EnTete(onRetour = retour, onArchive = onArchive, onParametres = onParametres)
+        EnTete(onRetour = retour, onArchive = onArchive, onParametres = onParametres, avecPigeon = true)
         Column(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
         Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) {
             BasicTextField(
