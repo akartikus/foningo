@@ -172,16 +172,18 @@ minimale.
     20 derniers sont gardés. Pas de photo, pas de lecture du carnet.
   - Apps et fichiers : icône générique, nom dessous (Calendrier,
     Tâche, Markdown).
-- **04 Paramètres** :
-  - Carte Thème : 3 pastilles rondes, coche sur la sélection.
+- **04 Paramètres**, cartes dans cet ordre : Actions, Thème, Taille
+  du texte, Options avancées.
   - Carte Actions : toutes dans la même carte, icônes alignées avec
     celles des autres cartes, poignée de glisser puis interrupteur
     à droite, même espacement partout,
     séparateur légèrement plus épais après les 4 premières.
+  - Carte Thème : 3 pastilles rondes, coche sur la sélection.
   - Carte Taille du texte : une seule ligne discrète, Petit, Normal,
     Grand, le choix actif en gras, les autres en gris.
-  - Carte sans titre : « Ouvrir sur Prêts », « Archiver après
-    action » et « Récents », simples interrupteurs sans poignée.
+  - Carte « Options avancées » : accordéon fermé par défaut avec
+    « Ouvrir sur Prêts », « Archiver après action » et « Récents »,
+    simples interrupteurs sans poignée.
   - Carte Échange : Exporter (Markdown, texte, JSON) et Importer
     (JSON). Masquée pour le moment (décision de l'auteur,
     28/12/2026).

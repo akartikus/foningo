@@ -28,14 +28,18 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -79,10 +83,10 @@ fun ParametresEcran(onRetour: () -> Unit) {
             color = couleurs.texte,
             modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 16.dp),
         )
+        CarteActions()
         CarteTheme()
         CarteTexte()
-        CarteActions()
-        CarteReglages()
+        CarteOptions()
         if (AFFICHER_ECHANGE) CarteEchange()
         Box(Modifier.height(32.dp))
     }
@@ -300,17 +304,40 @@ private fun LigneAction(
     }
 }
 
-// Card without a title: simple switches, no handle
+// Closed accordion: simple switches, no handle
 @Composable
-private fun CarteReglages() {
+private fun CarteOptions() {
+    var ouvert by rememberSaveable { mutableStateOf(false) }
     val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
     val archiver by reglages.archiverApresAction.collectAsState()
     val recents by reglages.recents.collectAsState()
     val ouvrirSurPrets by reglages.ouvrirSurPrets.collectAsState()
     Carte {
-        LigneInterrupteur(R.drawable.ic_description, R.string.ouvrir_sur_prets, ouvrirSurPrets, reglages::changerOuvrirSurPrets)
-        LigneInterrupteur(R.drawable.ic_archive, R.string.archive_apres_action, archiver, reglages::changerArchiverApresAction)
-        LigneInterrupteur(R.drawable.ic_history, R.string.recents, recents, reglages::changerRecents)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(HAUTEUR_LIGNE)
+                // Tells TalkBack if the section is open or closed
+                .semantics {
+                    if (ouvert) collapse { ouvert = false; true } else expand { ouvert = true; true }
+                }
+                .clickable(role = Role.Button) { ouvert = !ouvert },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.options_avancees),
+                style = Typo.item,
+                color = ThemeFoningo.couleurs.texte,
+                modifier = Modifier.weight(1f),
+            )
+            // Same chevron as the back button, turned down or up
+            Icone(R.drawable.ic_chevron_left, null, Modifier.rotate(if (ouvert) 90f else -90f))
+        }
+        if (ouvert) {
+            LigneInterrupteur(R.drawable.ic_description, R.string.ouvrir_sur_prets, ouvrirSurPrets, reglages::changerOuvrirSurPrets)
+            LigneInterrupteur(R.drawable.ic_archive, R.string.archive_apres_action, archiver, reglages::changerArchiverApresAction)
+            LigneInterrupteur(R.drawable.ic_history, R.string.recents, recents, reglages::changerRecents)
+        }
     }
 }
 

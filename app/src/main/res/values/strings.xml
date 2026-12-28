@@ -88,6 +88,7 @@
     <string name="taille_normal">Normal</string>
     <string name="taille_grand">Grand</string>
     <string name="ouvrir_sur_prets">Ouvrir sur Prêts</string>
+    <string name="options_avancees">Options avancées</string>
     <string name="exporter">Exporter</string>
     <string name="importer">Importer</string>
     <string name="export_markdown">Markdown</string>

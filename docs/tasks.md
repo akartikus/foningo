@@ -185,6 +185,8 @@ Skills : `foningo-dev`, `foningo-design`
   corps sont passés en extras d'un `mailto:`, que certaines apps
   ignorent. Les mettre aussi dans l'adresse `mailto:`. Critère : vu
   dans l'app de courrier du Galaxy S25, avec contact et sans.
+- [x] 9e Paramètres : ordre Actions, Thème, Taille du texte, puis les
+  interrupteurs dans un accordéon « Options avancées », fermé.
 
 Vérifié sur l'émulateur (thème Sombre) : carte Échange absente, icônes
 alignées, glisser-déposer, message « Annuler » affiché puis disparu
