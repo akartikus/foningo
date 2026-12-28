@@ -104,6 +104,11 @@ générique et un label qui la nomme, jamais par sa propre icône.
 - Items de Prêts : automatique selon le contenu détecté (`link`,
   `lightbulb`, `description`…), jamais choisie à la main.
 
+### Logo
+
+- Icône de l'app : pigeon plein avec ses pattes, sans le nom.
+- Logo avec le nom : `docs/logo/foningo-logo-final.svg`.
+
 ### Thèmes
 
 Mêmes écrans, seules les couleurs changent.
@@ -359,16 +364,3 @@ dépend, puis déplacer la décision dans la section concernée.
 
 - Clé de signature Play Store : où elle est gardée, qui y a accès.
 - Politique de confidentialité : texte et lieu d'hébergement.
-
-**Design à valider ou à maquetter**
-
-- Palettes Gris foncé et Sombre : à valider à l'œil sur le
-  téléphone.
-- Texte secondaire `#5C6F83` (remplace `#7A8CA0`, trop clair) : à
-  valider à l'œil, puis à reporter dans Penpot.
-- Icône de l'app : pigeon plein avec ses pattes, sans le nom
-  (choisie par l'auteur, 28/12/2026). Le logo avec le nom est dans
-  `docs/logo/foningo-logo-final.svg`.
-- Pigeon de Prêts vide : au trait, à passer en plein ou non.
-- Écran de démarrage Android 12+ blanc en Sombre : demanderait
-  `core-splashscreen`, à décider.
