@@ -4,7 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
@@ -66,7 +66,7 @@ fun MenuPlus(onArchive: () -> Unit, onParametres: () -> Unit) {
 fun EnTete(onRetour: () -> Unit, onArchive: () -> Unit, onParametres: () -> Unit) {
     val couleurs = ThemeFoningo.couleurs
     Row(
-        modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 12.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

@@ -193,6 +193,9 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] 9f Paramètres : plus de texte coupé avec de gros caractères (les
   lignes grandissent, « Taille du texte » passe à la ligne). Vu sur
   l'émulateur avec la police système à 2.
+- [x] 9g Titre « Foningo » et barre du bas : plus de texte coupé avec de
+  gros caractères (libellés de la barre limités à 1,3). Vu sur
+  l'émulateur à la largeur du S25, police système à 2 et « Grand ».
 
 Vérifié sur l'émulateur (thème Sombre) : carte Échange absente, icônes
 alignées, glisser-déposer, message « Annuler » affiché puis disparu

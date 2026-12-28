@@ -147,7 +147,9 @@ Actions mène à l'archive et aux paramètres.
 **Barre d'actions**, identique sur Nouveau et Actions (même place,
 même taille) : les 4 favorites puis **+** pour le reste, icône et
 label dessous, fin séparateur au-dessus, fond très léger, hauteur
-minimale.
+minimale. Avec de gros caractères, les libellés de la barre arrêtent
+de grandir à 1,3 fois : cinq côte à côte ne tiennent pas au-delà
+(décision de l'auteur, 28/12/2026).
 
 - **01 Nouveau** : l'app s'ouvre sur une page blanche, clavier
   levé. Sauvegarde automatique à chaque frappe, compteur de mots
