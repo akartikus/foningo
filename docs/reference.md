@@ -156,7 +156,8 @@ de grandir à 1,3 fois : cinq côte à côte ne tiennent pas au-delà
   discret, dictée système, retour ← vers Prêts. La barre se pose
   au-dessus du clavier système et descend en bas quand il se ferme.
 - **02 Prêts** : liste chronologique inverse, recherche
-  instantanée, bouton **+** rond d'ajout, état vide soigné. Appui
+  instantanée, bouton **+** rond d'ajout, rempli avec la couleur
+  d'accent, état vide soigné. Appui
   sur un élément = écran Actions, jamais l'édition directe. Swipe
   pour archiver, suppression, toutes deux annulables.
 - **03 Actions** : comme Nouveau, sans clavier. Contenu en plein

@@ -92,11 +92,11 @@ fun PretsEcran(
                 .padding(24.dp)
                 .size(64.dp)
                 .clip(CircleShape)
-                .background(couleurs.barre)
+                .background(couleurs.icones)
                 .clickable(onClick = onNouveau),
             contentAlignment = Alignment.Center,
         ) {
-            Icone(R.drawable.ic_add, stringResource(R.string.nouvel_element), taille = 32.dp)
+            Icone(R.drawable.ic_add, stringResource(R.string.nouvel_element), taille = 32.dp, couleur = couleurs.fond)
         }
     }
 }
