@@ -9,6 +9,7 @@ import dev.sitraka.foningo.donnees.Element
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 class PretsViewModel(application: Application, private val etat: SavedStateHandle) :
@@ -24,6 +25,11 @@ class PretsViewModel(application: Application, private val etat: SavedStateHandl
         combine(dao.observerPrets(), requete) { tous, cherche ->
             tous.filter { correspond(it.texte, cherche) }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    // True when no note at all, whatever the search says
+    val vide: StateFlow<Boolean?> =
+        dao.observerPrets().map { it.isEmpty() }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun rechercher(texte: String) {
         etat["requete"] = texte

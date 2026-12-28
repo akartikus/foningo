@@ -157,7 +157,7 @@ de grandir à 1,3 fois : cinq côte à côte ne tiennent pas au-delà
   au-dessus du clavier système et descend en bas quand il se ferme.
 - **02 Prêts** : liste chronologique inverse, recherche
   instantanée, bouton **+** rond d'ajout, rempli avec la couleur
-  d'accent, état vide soigné. Appui
+  d'accent, état vide soigné, sans barre de recherche. Appui
   sur un élément = écran Actions, jamais l'édition directe. Swipe
   pour archiver, suppression, toutes deux annulables.
 - **03 Actions** : comme Nouveau, sans clavier. Contenu en plein

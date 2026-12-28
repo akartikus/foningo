@@ -58,6 +58,7 @@ fun PretsEcran(
     val couleurs = ThemeFoningo.couleurs
     val elements by vm.elements.collectAsState()
     val requete by vm.requete.collectAsState()
+    val vide by vm.vide.collectAsState()
     val champ = rememberTextFieldState(requete)
 
     LaunchedEffect(Unit) { snapshotFlow { champ.text.toString() }.collect { vm.rechercher(it) } }
@@ -77,8 +78,11 @@ fun PretsEcran(
                         color = couleurs.texteSecondaire,
                     )
                 }
-                Spacer(Modifier.height(16.dp))
-                Recherche(champ)
+                // Nothing to search when empty. Stays while a search is typed.
+                if (vide == false || champ.text.isNotEmpty()) {
+                    Spacer(Modifier.height(16.dp))
+                    Recherche(champ)
+                }
             }
             Spacer(Modifier.height(16.dp))
             Contenu(elements, requete.isNotBlank(), onElement, vm::archiver, vm::supprimer)

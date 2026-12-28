@@ -198,6 +198,7 @@ Skills : `foningo-dev`, `foningo-design`
   l'émulateur à la largeur du S25, police système à 2 et « Grand ».
 - [x] 9h Prêts : bouton + rempli avec la couleur d'accent. Vu sur
   l'émulateur dans les trois thèmes.
+- [x] 9i Prêts vide : pas de barre de recherche. Vu sur l'émulateur.
 
 Vérifié sur l'émulateur (thème Sombre) : carte Échange absente, icônes
 alignées, glisser-déposer, message « Annuler » affiché puis disparu
