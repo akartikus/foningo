@@ -187,6 +187,9 @@ Skills : `foningo-dev`, `foningo-design`
   dans l'app de courrier du Galaxy S25, avec contact et sans.
 - [x] 9e Paramètres : ordre Actions, Thème, Taille du texte, puis les
   interrupteurs dans un accordéon « Options avancées », fermé.
+- [x] 9f Paramètres : plus de texte coupé avec de gros caractères (les
+  lignes grandissent, « Taille du texte » passe à la ligne). Vu sur
+  l'émulateur avec la police système à 2.
 
 Vérifié sur l'émulateur (thème Sombre) : carte Échange absente, icônes
 alignées, glisser-déposer, message « Annuler » affiché puis disparu

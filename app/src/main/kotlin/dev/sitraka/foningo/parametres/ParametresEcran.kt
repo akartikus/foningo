@@ -2,12 +2,16 @@ package dev.sitraka.foningo.parametres
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -104,12 +108,17 @@ private fun Carte(contenu: @Composable () -> Unit) {
     ) { contenu() }
 }
 
-private val HAUTEUR_LIGNE = 56.dp
+// Rows grow with the text size, so large text is not cut.
+// All rows keep the same height, dragging relies on it.
+@Composable
+private fun hauteurLigne() = 56.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
 
 // Export and import are hidden for now, the code stays
 private const val AFFICHER_ECHANGE = false
 
-// One quiet row: the chosen size is darker, the others are grey
+// One quiet row: the chosen size is darker, the others are grey.
+// With large text the choices move below the label.
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CarteTexte() {
     val couleurs = ThemeFoningo.couleurs
@@ -121,24 +130,35 @@ private fun CarteTexte() {
         TailleTexte.Grand to R.string.taille_grand,
     )
     Carte {
-        Row(Modifier.fillMaxWidth().height(HAUTEUR_LIGNE), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.taille_texte), style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f))
-            tailles.forEach { (taille, label) ->
-                val actif = taille == choisie
-                Box(
-                    Modifier
-                        .height(48.dp)
-                        .semantics { selected = actif }
-                        .clickable(role = Role.RadioButton) { reglages.changerTailleTexte(taille) }
-                        .padding(horizontal = 8.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        stringResource(label),
-                        style = Typo.secondaire,
-                        color = if (actif) couleurs.texte else couleurs.texteSecondaire,
-                        fontWeight = if (actif) FontWeight.SemiBold else FontWeight.Normal,
-                    )
+        FlowRow(
+            Modifier.fillMaxWidth().heightIn(min = hauteurLigne()),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(
+                stringResource(R.string.taille_texte),
+                style = Typo.item,
+                color = couleurs.texte,
+                modifier = Modifier.align(Alignment.CenterVertically),
+            )
+            Row(Modifier.align(Alignment.CenterVertically)) {
+                tailles.forEach { (taille, label) ->
+                    val actif = taille == choisie
+                    Box(
+                        Modifier
+                            .height(48.dp)
+                            .semantics { selected = actif }
+                            .clickable(role = Role.RadioButton) { reglages.changerTailleTexte(taille) }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            stringResource(label),
+                            style = Typo.secondaire,
+                            color = if (actif) couleurs.texte else couleurs.texteSecondaire,
+                            fontWeight = if (actif) FontWeight.SemiBold else FontWeight.Normal,
+                        )
+                    }
                 }
             }
         }
@@ -157,7 +177,7 @@ private fun CarteTheme() {
         NomTheme.Sombre to R.string.theme_sombre,
     )
     Carte {
-        Row(Modifier.fillMaxWidth().height(HAUTEUR_LIGNE), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(hauteurLigne()), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.theme), style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f))
             themes.forEach { (nom, label) ->
                 val pastille = couleursDe(nom)
@@ -193,7 +213,8 @@ private fun CarteActions() {
     val couleurs = ThemeFoningo.couleurs
     val reglages = (LocalContext.current.applicationContext as FoningoApp).reglages
     val liste by reglages.actions.collectAsState()
-    val hauteurPx = with(LocalDensity.current) { HAUTEUR_LIGNE.toPx() }
+    val hauteur = hauteurLigne()
+    val hauteurPx = with(LocalDensity.current) { hauteur.toPx() }
 
     // Row being dragged and how far it moved; the list changes when the finger lifts
     var enDeplacement by remember { mutableStateOf<Int?>(null) }
@@ -204,7 +225,7 @@ private fun CarteActions() {
         .getOrNull(ListeActions.NB_FAVORITES - 1)?.index
 
     Carte {
-        Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.actions_titre), style = Typo.secondaire, color = couleurs.texteSecondaire, modifier = Modifier.weight(1f))
             Text(stringResource(R.string.glisser), style = Typo.labelAction, color = couleurs.texteSecondaire)
         }
@@ -221,7 +242,7 @@ private fun CarteActions() {
                     translationY = if (glisse) decalage else 0f
                     shadowElevation = if (glisse) 12f else 0f
                 },
-                poignee = Modifier.pointerInput(action) {
+                poignee = Modifier.pointerInput(action, hauteurPx) {
                     detectDragGestures(
                         onDragStart = { enDeplacement = indexActuel; decalage = 0f },
                         onDrag = { change, delta -> change.consume(); decalage += delta.y },
@@ -259,11 +280,11 @@ private fun LigneAction(
     val nom = stringResource(action.label)
     val monter = stringResource(R.string.monter)
     val descendre = stringResource(R.string.descendre)
-    Box(modifier.fillMaxWidth().height(HAUTEUR_LIGNE).background(couleurs.carte)) {
+    Box(modifier.fillMaxWidth().height(hauteurLigne()).background(couleurs.carte)) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(HAUTEUR_LIGNE)
+                .height(hauteurLigne())
                 .semantics {
                     // Moving without dragging, for TalkBack
                     customActions = listOf(
@@ -316,7 +337,7 @@ private fun CarteOptions() {
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(HAUTEUR_LIGNE)
+                .height(hauteurLigne())
                 // Tells TalkBack if the section is open or closed
                 .semantics {
                     if (ouvert) collapse { ouvert = false; true } else expand { ouvert = true; true }
@@ -345,7 +366,7 @@ private fun CarteOptions() {
 private fun LigneInterrupteur(icone: Int, label: Int, actif: Boolean, onChange: (Boolean) -> Unit) {
     val couleurs = ThemeFoningo.couleurs
     val nom = stringResource(label)
-    Row(Modifier.fillMaxWidth().height(HAUTEUR_LIGNE), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(hauteurLigne()), verticalAlignment = Alignment.CenterVertically) {
         Icone(icone, null)
         Text(nom, style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f).padding(start = 16.dp))
         Switch(
@@ -388,7 +409,7 @@ private fun CarteEchange() {
 @Composable
 private fun LigneBouton(icone: Int, label: Int, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(HAUTEUR_LIGNE).clickable(role = Role.Button, onClick = onClick),
+        Modifier.fillMaxWidth().height(hauteurLigne()).clickable(role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icone(icone, null)
