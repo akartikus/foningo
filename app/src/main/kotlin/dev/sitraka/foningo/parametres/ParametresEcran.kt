@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -303,14 +304,7 @@ private fun LigneAction(
                 checked = active,
                 onCheckedChange = { onBasculer() },
                 modifier = Modifier.semantics { contentDescription = nom },
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = couleurs.fond,
-                    checkedTrackColor = couleurs.icones,
-                    checkedBorderColor = couleurs.icones,
-                    uncheckedThumbColor = couleurs.fond,
-                    uncheckedTrackColor = couleurs.bordure,
-                    uncheckedBorderColor = couleurs.bordure,
-                ),
+                colors = couleursInterrupteur(),
             )
         }
         if (!dernier) {
@@ -373,16 +367,23 @@ private fun LigneInterrupteur(icone: Int, label: Int, actif: Boolean, onChange: 
             checked = actif,
             onCheckedChange = onChange,
             modifier = Modifier.semantics { contentDescription = nom },
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = couleurs.fond,
-                checkedTrackColor = couleurs.icones,
-                checkedBorderColor = couleurs.icones,
-                uncheckedThumbColor = couleurs.fond,
-                uncheckedTrackColor = couleurs.bordure,
-                uncheckedBorderColor = couleurs.bordure,
-            ),
+            colors = couleursInterrupteur(),
         )
     }
+}
+
+// Off state uses a darker grey, to stay visible (3:1)
+@Composable
+private fun couleursInterrupteur(): SwitchColors {
+    val couleurs = ThemeFoningo.couleurs
+    return SwitchDefaults.colors(
+        checkedThumbColor = couleurs.fond,
+        checkedTrackColor = couleurs.icones,
+        checkedBorderColor = couleurs.icones,
+        uncheckedThumbColor = couleurs.texteSecondaire,
+        uncheckedTrackColor = couleurs.fond,
+        uncheckedBorderColor = couleurs.texteSecondaire,
+    )
 }
 
 // Export asks the format in a sheet, then where to put the file
