@@ -180,7 +180,7 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] 9c Message « Annuler » après archivage ou suppression : 3 s au
   lieu de 6 (`ui/Bandeau.kt`). Plus long seulement si le réglage
   d'accessibilité d'Android le demande.
-- [~] 9d E-mail : objet et corps non pré-remplis. Attendu : ligne 1 =
+- [x] 9d E-mail : objet et corps non pré-remplis. Attendu : ligne 1 =
   objet, le reste = corps. Cause probable, non vérifiée : objet et
   corps sont passés en extras d'un `mailto:`, que certaines apps
   ignorent. Les mettre aussi dans l'adresse `mailto:`. Critère : vu
@@ -190,9 +190,9 @@ Vérifié sur l'émulateur (thème Sombre) : carte Échange absente, icônes
 alignées, glisser-déposer, message « Annuler » affiché puis disparu
 (moins de 6 s, durée non chronométrée). E-mail sans contact : Gmail
 reçoit l'objet et le corps dans l'adresse.
-Non vérifié : écran de rédaction (pas de compte Gmail), e-mail avec
-contact (test unitaire seulement), réglage d'accessibilité qui allonge
-le message, thèmes clairs.
+Confirmé par l'auteur sur le Galaxy S25 : l'e-mail est pré-rempli.
+Non vérifié : réglage d'accessibilité qui allonge le message, thèmes
+clairs.
 
 ## Design à reporter dans Penpot
 
