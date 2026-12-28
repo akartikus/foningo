@@ -1,36 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pigeon facing left, kept inside the 66 dp safe zone of the adaptive icon -->
+<!-- Pigeon facing left, sized for the 66 dp safe zone of the adaptive icon.
+     Wing and eye are holes, so the one colour themed icon keeps them. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Tail -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M70,56 L90,47 L91,61 L72,66 Z" />
-    <!-- Body -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M36,58 a20,13 0 1,0 40,0 a20,13 0 1,0 -40,0 Z" />
-    <!-- Neck -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M31,50 L45,48 L50,62 L34,64 Z" />
-    <!-- Head -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M30,43 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 Z" />
-    <!-- Beak -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M31,41 L21,45 L31,48 Z" />
-    <!-- Wing -->
-    <path
-        android:fillColor="#DCE6EF"
-        android:pathData="M44,56 Q60,47 80,56 Q64,71 46,63 Z" />
-    <!-- Eye -->
-    <path
-        android:fillColor="#33475B"
-        android:pathData="M35,41.5 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 Z" />
+    <group
+        android:scaleX="0.47"
+        android:scaleY="0.47"
+        android:translateX="8.9"
+        android:translateY="15.5">
+        <!-- Body, then wing and eye cut out -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M46,52C46,42 53,34 63,34S80,42 80,52C80,56 83,59 88,61C104,66 122,73 140,88L160,94L138,100C130,110 116,116 100,116C70,116 48,98 46,74C45.7,68 46,61 46,52ZM78,80C92,74 114,78 130,92C116,100 90,100 78,80ZM58,50a4,4 0,1 0,8 0a4,4 0,1 0,-8 0Z" />
+        <!-- Beak -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M47,50L32,56L47,61Z" />
+        <!-- Legs -->
+        <path
+            android:pathData="M90,113v17M110,113v17M82,130h14M104,130h14"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="5" />
+    </group>
 </vector>

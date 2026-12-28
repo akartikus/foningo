@@ -366,9 +366,9 @@ dépend, puis déplacer la décision dans la section concernée.
   téléphone.
 - Texte secondaire `#5C6F83` (remplace `#7A8CA0`, trop clair) : à
   valider à l'œil, puis à reporter dans Penpot.
-- Icône de l'app : celle dessinée à la main reste en attendant
-  l'icône définitive, que l'auteur fournira.
-- Pigeon de Prêts vide : remplacer l'esquisse
-  (`ic_pigeon_trait.xml`) par le dessin de l'auteur.
+- Icône de l'app : pigeon plein avec ses pattes, sans le nom
+  (choisie par l'auteur, 28/12/2026). Le logo avec le nom est dans
+  `docs/logo/foningo-logo-final.svg`.
+- Pigeon de Prêts vide : au trait, à passer en plein ou non.
 - Écran de démarrage Android 12+ blanc en Sombre : demanderait
   `core-splashscreen`, à décider.

@@ -201,6 +201,8 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] 9i Prêts vide : pas de barre de recherche. Vu sur l'émulateur.
 - [x] 9j Prêts vide : pigeon au trait à la place de la coche. Vu sur
   l'émulateur.
+- [x] 9k Icône de l'app : pigeon plein avec pattes (logo dans
+  `docs/logo/`). Vu sur l'émulateur.
 
 Vérifié sur l'émulateur (thème Sombre) : carte Échange absente, icônes
 alignées, glisser-déposer, message « Annuler » affiché puis disparu
