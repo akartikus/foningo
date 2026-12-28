@@ -243,8 +243,8 @@ En place, essayés par l'auteur sur le Galaxy S25 (28/12/2026).
 
 ### Prêts et Nouveau
 
-- Indice du premier Nouveau : « Écrire… ». Prêts vide : coche et
-  « Rien à traiter ».
+- Indice du premier Nouveau : « Écrire… ». Prêts vide : pigeon au
+  trait (esquisse, à remplacer) et « Rien à traiter ».
 - Ordre par création, la plus récente en haut. Pas de date affichée.
 - Recherche sans accents ni majuscules.
 
@@ -368,7 +368,7 @@ dépend, puis déplacer la décision dans la section concernée.
   valider à l'œil, puis à reporter dans Penpot.
 - Icône de l'app : celle dessinée à la main reste en attendant
   l'icône définitive, que l'auteur fournira.
-- Pigeon sur Prêts vide à la place de la coche : proposé, à décider
-  avec le dessin de l'icône.
+- Pigeon de Prêts vide : remplacer l'esquisse
+  (`ic_pigeon_trait.xml`) par le dessin de l'auteur.
 - Écran de démarrage Android 12+ blanc en Sombre : demanderait
   `core-splashscreen`, à décider.

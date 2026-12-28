@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sketch for the empty list, to be replaced by the final drawing -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="140dp"
+    android:viewportWidth="180"
+    android:viewportHeight="140">
+    <!-- Body and head -->
+    <path
+        android:pathData="M46,52c0,-10 7,-18 17,-18s17,8 17,18c0,4 3,7 8,9 16,5 34,12 52,27l20,6 -22,6c-8,10 -22,16 -38,16 -30,0 -52,-18 -54,-42 -0.3,-6 0,-13 0,-22z"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Beak, wing, legs and ground -->
+    <path
+        android:pathData="M46,50L32,56l14,4M78,80c14,-6 36,-2 52,12 -14,8 -40,8 -52,-12zM90,116v14M110,115v15M82,130h14M104,130h14M24,134h132"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+    <!-- Eye -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M59.5,50a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0" />
+</vector>

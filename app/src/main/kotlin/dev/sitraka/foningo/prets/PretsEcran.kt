@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalContext
@@ -147,8 +148,10 @@ private fun Contenu(
     when {
         elements == null -> Unit
         elements.isEmpty() -> EtatVide(
-            icone = if (enRecherche) R.drawable.ic_search else R.drawable.ic_check,
+            icone = if (enRecherche) R.drawable.ic_search else R.drawable.ic_pigeon_trait,
             texte = stringResource(if (enRecherche) R.string.aucun_resultat else R.string.prets_vide),
+            // The drawing is larger than a plain icon
+            taille = if (enRecherche) 40.dp else 160.dp,
         )
         else -> LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -170,14 +173,14 @@ private fun Contenu(
 
 // Empty screen: one icon, three words at most
 @Composable
-fun EtatVide(icone: Int, texte: String) {
+fun EtatVide(icone: Int, texte: String, taille: Dp = 40.dp) {
     val couleurs = ThemeFoningo.couleurs
     Column(
         modifier = Modifier.fillMaxSize().padding(bottom = 112.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icone(icone, null, taille = 40.dp)
+        Icone(icone, null, taille = taille)
         Text(texte, style = Typo.item, color = couleurs.texteSecondaire, modifier = Modifier.padding(top = 12.dp))
     }
 }
