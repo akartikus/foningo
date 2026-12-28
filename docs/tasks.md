@@ -209,6 +209,8 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] 9n Nouveau : petit pigeon à côté du titre. Vu sur l'émulateur.
 - [x] 9o Bleu pigeon : accent plus vif (`#2F6FB7`), icône de l'app et
   logo compris. Vu sur l'émulateur.
+- [x] 9p Jaune ambre : le « go » du titre, dans les trois thèmes. Vu
+  sur l'émulateur.
 
 Validés par l'auteur (28/12/2026) : thèmes Gris foncé et Sombre, texte
 secondaire `#5C6F83`, écran Archive.

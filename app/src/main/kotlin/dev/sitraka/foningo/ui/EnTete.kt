@@ -18,7 +18,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -88,11 +91,19 @@ fun EnTete(
             // Decoration only, the name next to it says it all
             if (avecPigeon) Icone(R.drawable.ic_pigeon_petit, null, Modifier.padding(end = 6.dp), taille = 28.dp)
             Text(
-                text = stringResource(R.string.app_name),
+                text = titre(stringResource(R.string.app_name)),
                 style = Typo.item.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
                 color = couleurs.icones,
             )
         }
         MenuPlus(onArchive, onParametres)
     }
+}
+
+// The final "go" is yellow in every theme
+private val JauneTitre = Color(0xFFF5B83D)
+
+private fun titre(nom: String) = buildAnnotatedString {
+    append(nom)
+    addStyle(SpanStyle(color = JauneTitre), nom.length - 2, nom.length)
 }

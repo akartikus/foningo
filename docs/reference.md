@@ -129,12 +129,16 @@ Valeurs relevées dans `docs/penpot/Maquettes.penpot` (23/12/2026).
 | Texte secondaire | `#5C6F83` (*) | `#6B7280` | `#9AA6B5` |
 | Icônes (accent) | `#2F6FB7` (**) | `#3F454D` | `#A9BCCD` |
 | Suppression (rouge) | `#C62828` | `#C62828` | `#FF8A80` |
+| « go » du titre (jaune ambre) | `#F5B83D` | `#F5B83D` | `#F5B83D` |
 
 - (*) La maquette a encore `#7A8CA0`, trop clair : à reporter dans
   Penpot. Les autres valeurs de Gris foncé et Sombre sont identiques
   dans la maquette et dans le code (vérifié le 23/12/2026).
 - (**) Bleu plus vif, choisi par l'auteur (28/12/2026). La maquette a
   encore `#6E87A3`.
+- Jaune ambre (décision de l'auteur, 28/12/2026) : seulement le
+  « go » du titre « Foningo », dans les trois thèmes. Le pigeon,
+  l'icône de l'app et le logo restent sans jaune.
 - Bleu pigeon : l'accent sert aux icônes, jamais aux petits textes.
 - Suppression : seule l'icône corbeille (balayage) et le bouton de
   confirmation « Vider » sont en rouge, jamais de fond rouge. Contraste
