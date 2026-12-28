@@ -15,6 +15,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -29,7 +30,7 @@ import kotlinx.coroutines.delay
 // Short message, with "Annuler" when the change can be undone
 class Message(@StringRes val texte: Int, val annuler: (() -> Unit)? = null)
 
-private const val DUREE_MS = 6_000L
+private const val DUREE_MS = 3_000L
 
 @Composable
 fun Bandeau(message: Message?, onFin: () -> Unit, modifier: Modifier = Modifier) {
@@ -37,11 +38,18 @@ fun Bandeau(message: Message?, onFin: () -> Unit, modifier: Modifier = Modifier)
     val couleurs = ThemeFoningo.couleurs
     val cycle = LocalLifecycleOwner.current.lifecycle
 
+    // Longer only if the phone's accessibility settings ask for it
+    val duree = LocalAccessibilityManager.current?.calculateRecommendedTimeoutMillis(
+        originalTimeoutMillis = DUREE_MS,
+        containsText = true,
+        containsControls = message.annuler != null,
+    ) ?: DUREE_MS
+
     // The timer only runs while the app is on screen: after leaving for
     // another app, the message is still there when the user comes back
     LaunchedEffect(message) {
         cycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            delay(DUREE_MS)
+            delay(duree)
             onFin()
         }
     }
