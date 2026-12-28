@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small filled pigeon next to the app name -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="132"
+    android:viewportHeight="132">
+    <group
+        android:translateX="-30"
+        android:translateY="-16">
+        <!-- Body, then wing and eye cut out -->
+        <path
+            android:fillColor="#000000"
+            android:fillType="evenOdd"
+            android:pathData="M46,52C46,42 53,34 63,34S80,42 80,52C80,56 83,59 88,61C104,66 122,73 140,88L160,94L138,100C130,110 116,116 100,116C70,116 48,98 46,74C45.7,68 46,61 46,52ZM78,80C92,74 114,78 130,92C116,100 90,100 78,80ZM58,50a4,4 0,1 0,8 0a4,4 0,1 0,-8 0Z" />
+        <!-- Beak -->
+        <path
+            android:fillColor="#000000"
+            android:pathData="M47,50L32,56L47,61Z" />
+        <!-- Legs -->
+        <path
+            android:pathData="M90,113v17M110,113v17M82,130h14M104,130h14"
+            android:strokeColor="#000000"
+            android:strokeLineCap="round"
+            android:strokeWidth="6" />
+    </group>
+</vector>

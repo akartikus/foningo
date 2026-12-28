@@ -5,6 +5,8 @@ Android app, Kotlin + Jetpack Compose.
 ## Où trouver les règles
 
 - Produit, écrans, tickets : `docs/reference.md`. Il fait foi.
+- Avancement, ticket suivant : `docs/tasks.md`. Le lire au début de
+  chaque session, puis charger les skills du ticket.
 - Code, tests, choix techniques : skill `foningo-dev`.
 - Écrans, textes, icônes, maquettes : skill `foningo-design`.
 

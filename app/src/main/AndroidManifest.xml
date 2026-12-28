@@ -1,16 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed to know which task apps are installed (Android 11+ package visibility) -->
+    <queries>
+        <package android:name="com.google.android.apps.tasks" />
+        <package android:name="com.microsoft.todos" />
+        <package android:name="com.todoist" />
+        <package android:name="com.ticktick.task" />
+        <package android:name="com.samsung.android.app.reminder" />
+        <package android:name="com.anydo" />
+        <package android:name="com.whatsapp" />
+        <!-- To name the app that opens for SMS, e-mail and calendar -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.INSERT" />
+            <data android:mimeType="vnd.android.cursor.dir/event" />
+        </intent>
+    </queries>
+
     <application
-        android:allowBackup="true"
+        android:name=".FoningoApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
+        <!-- Home screen widget: Nouveau and the latest items of Prets -->
+        <receiver
+            android:name=".surfaces.FoningoWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <!-- Quick Settings tile: one tap opens a blank page -->
+        <service
+            android:name=".surfaces.NouveauTuile"
+            android:exported="true"
+            android:icon="@drawable/ic_edit"
+            android:label="@string/tuile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Receives text shared from other apps, shows no screen -->
+        <activity
+            android:name=".partage.PartageActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Nouveau dans Foningo" in the text selection menu of other apps.
+             Same job as sharing: save the selected text, no screen -->
+        <activity-alias
+            android:name=".SelectionTexte"
+            android:exported="true"
+            android:label="@string/menu_selection"
+            android:targetActivity=".partage.PartageActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

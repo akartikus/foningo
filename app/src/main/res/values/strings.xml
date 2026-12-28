@@ -1,1 +1,102 @@
-<resources><string name="app_name">Foningo</string></resources>
+<resources>
+    <string name="app_name">Foningo</string>
+
+    <string name="retour">Retour</string>
+    <string name="menu">Menu</string>
+    <string name="parametres">Paramètres</string>
+
+    <string name="nouveau_indice">Écrire…</string>
+    <plurals name="mots">
+        <item quantity="one">%d mot</item>
+        <item quantity="other">%d mots</item>
+    </plurals>
+    <string name="compteur">%1$s · %2$s</string>
+    <string name="sauve">sauvé</string>
+    <string name="en_cours">…</string>
+
+    <string name="prets">Prêts</string>
+    <plurals name="elements">
+        <item quantity="one">%d élément</item>
+        <item quantity="other">%d éléments</item>
+    </plurals>
+    <string name="rechercher">Rechercher</string>
+    <string name="nouvel_element">Nouveau</string>
+    <string name="prets_vide">Rien à traiter</string>
+    <string name="aucun_resultat">Aucun résultat</string>
+
+    <string name="modifier">Modifier</string>
+    <string name="copier">Copier</string>
+    <string name="partager">Partager</string>
+    <string name="copie">Copié</string>
+
+    <string name="partage_ajoute">Ajouté à Prêts</string>
+    <string name="partage_existe">Déjà dans Prêts</string>
+
+    <string name="action_sms">SMS</string>
+    <string name="action_email">E-mail</string>
+    <string name="action_calendrier">Calendrier</string>
+    <string name="action_tache">Tâche</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_markdown_nouveau">Markdown nouveau</string>
+    <string name="action_markdown_ajouter">Markdown ajouter</string>
+    <string name="action_ouvrir_lien">Ouvrir le lien</string>
+    <string name="action_transformations">Transformer</string>
+    <string name="plus">Plus</string>
+    <string name="transf_majuscules">MAJUSCULES</string>
+    <string name="transf_minuscules">minuscules</string>
+    <string name="transf_une_ligne">Une seule ligne</string>
+    <string name="transf_espaces">Retirer les espaces en trop</string>
+    <string name="transf_puces">Liste à puces</string>
+    <string name="echec_aucune_app">Aucune app pour cette action</string>
+    <string name="echec_whatsapp">WhatsApp n\'est pas installé</string>
+    <string name="echec_taches">Aucune app de tâches</string>
+    <string name="un_contact">Un contact</string>
+    <string name="autre_personne">Autre personne</string>
+    <string name="echec_contact">Contact illisible</string>
+    <string name="echec_lien">Pas de lien</string>
+    <string name="echec_fichier">Fichier inaccessible</string>
+    <string name="transforme">Texte transformé</string>
+    <string name="annuler">Annuler</string>
+    <string name="actions_titre">Actions</string>
+    <string name="glisser">Glisser pour déplacer</string>
+    <string name="deplacer">Déplacer</string>
+    <string name="monter">Monter</string>
+    <string name="descendre">Descendre</string>
+    <string name="archive">Archive</string>
+    <string name="archive_vide">Archive vide</string>
+    <string name="archive_message">Archivé</string>
+    <string name="supprime_message">Supprimé</string>
+    <string name="restaure_message">Restauré</string>
+    <string name="archiver">Archiver</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="restaurer">Restaurer</string>
+    <string name="vider">Vider</string>
+    <string name="vider_titre">Vider l\'archive ?</string>
+    <string name="vider_texte">Tout sera supprimé pour de bon.</string>
+    <string name="archive_apres_action">Archiver après action</string>
+    <string name="recents">Récents</string>
+    <string name="tuile_label">Nouveau</string>
+    <string name="menu_selection">Nouveau dans Foningo</string>
+    <string name="widget_description">Nouveau et les derniers éléments de Prêts</string>
+    <string name="widget_vide">Rien à traiter</string>
+    <string name="theme">Thème</string>
+    <string name="theme_bleu_pigeon">Bleu pigeon</string>
+    <string name="theme_gris_fonce">Gris foncé</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="taille_texte">Taille du texte</string>
+    <string name="taille_petit">Petit</string>
+    <string name="taille_normal">Normal</string>
+    <string name="taille_grand">Grand</string>
+    <string name="ouvrir_sur_prets">Ouvrir sur Prêts</string>
+    <string name="options_avancees">Options avancées</string>
+    <string name="exporter">Exporter</string>
+    <string name="importer">Importer</string>
+    <string name="export_markdown">Markdown</string>
+    <string name="export_texte">Texte</string>
+    <string name="export_json">JSON, avec l\'archive</string>
+    <string name="export_fait">Fichier créé</string>
+    <string name="export_echec">Fichier non créé</string>
+    <string name="export_rien">Rien à exporter</string>
+    <string name="import_fait">Ajoutés : %1$d, déjà là : %2$d</string>
+    <string name="import_invalide">Fichier non valide, rien n\'a changé</string>
+</resources>
