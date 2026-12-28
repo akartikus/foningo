@@ -269,11 +269,11 @@ private fun LigneAction(
                 },
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            Icone(action.icone, null)
+            Text(nom, style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f).padding(start = 16.dp))
             Box(poignee.size(48.dp), contentAlignment = Alignment.Center) {
                 Icone(R.drawable.ic_drag_indicator, stringResource(R.string.deplacer))
             }
-            Icone(action.icone, null)
-            Text(nom, style = Typo.item, color = couleurs.texte, modifier = Modifier.weight(1f).padding(start = 16.dp))
             Switch(
                 checked = active,
                 onCheckedChange = { onBasculer() },
