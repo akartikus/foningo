@@ -61,8 +61,8 @@ Skills : `foningo-dev`, `foningo-design`
 
 - [x] Écran 02 Prêts : liste, recherche, bouton +, état vide
 - [x] Écran Actions : Modifier, Copier, Partager
-- [x] Écran 03 : pas d'avatars ni de prénoms dans l'app (la ligne de
-  récents arrive au 5d). La maquette Penpot les montre encore.
+- [x] Écran 03 : sans récents à ce stade (arrivés au 5d, avec les
+  personnes).
 - [x] Critère : 10 brouillons traités en moins de 2 minutes, sans menu.
   Vérifié par l'auteur sur le Galaxy S25 (28/12/2026).
 
@@ -84,7 +84,7 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] 5a Actions : les 11 actions, app absente et échecs
 - [x] 5b Barre : favorites, +, activation, ordre dans les paramètres
 - [x] 5c Archivage : après action, annulation, réglage, écran Archive
-  (écran **proposé par moi, non validé** : à relire, voir Décisions)
+  (écran validé, voir la référence)
 - [x] 5d Récents : ligne de destinations et réglage
 
 Vérifié sur l'émulateur : SMS ouvre Messages, E-mail ouvre la
@@ -131,10 +131,10 @@ texte, « Ouvrir sur Prêts » (lancement par l'icône) tandis que le
 raccourci ouvre toujours une page blanche, export JSON et Markdown par
 le vrai sélecteur de fichiers, import du même fichier (rien en double),
 import d'un fichier avec une note nouvelle (ajoutée), import d'un fichier
-dont une note est cassée (tout refusé, base inchangée).
+dont une note est cassée (tout refusé, base inchangée). La police système
+agrandie a été vérifiée au ticket 9.
 Non vérifié : export Texte (même code que Markdown, testé en unitaire),
-import après un export fait sur un autre téléphone, très gros fichier,
-taille de texte avec une police système déjà agrandie.
+import après un export fait sur un autre téléphone, très gros fichier.
 
 ### 8. Finition
 
@@ -213,6 +213,9 @@ clairs.
 Skills : `foningo-design`
 
 - [ ] Texte secondaire Bleu pigeon : `#7A8CA0` vers `#5C6F83`
+- [ ] 02 Prêts : bouton + rempli, pas de recherche quand c'est vide
+- [ ] 04 Paramètres : ordre des cartes, accordéon, poignée à droite,
+  carte Échange retirée, interrupteurs éteints
 - [x] Écran 03 : avatars et prénoms gardés (décision du 23/12/2026), rien à changer
 - [ ] Réexporter `docs/penpot/` après chaque changement de maquette
 
@@ -225,7 +228,8 @@ Skills : `foningo-design`
 
 ## Décisions prises en autonomie
 
-Choix faits sans l'auteur, avec la raison. À relire en revue.
+Choix faits sans l'auteur, avec la raison. Journal d'époque : en cas
+d'écart, la référence fait foi.
 
 ### Ticket 2
 
@@ -361,7 +365,7 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   s'ouvre (ou que le fichier est écrit), jamais en cas d'échec. Copier,
   Ouvrir le lien et Transformer n'archivent pas (tableau de la référence).
 - **Message « Annuler » commun**, gardé dans l'application : il survit à
-  l'aller-retour vers l'autre app, et son compte à rebours (6 s) ne
+  l'aller-retour vers l'autre app, et son compte à rebours (6 s, 3 s depuis le 9c) ne
   tourne que quand Foningo est à l'écran.
 - **Écran Archive (non validé)** : même liste que Prêts, sans recherche
   ni bouton +. Balayer vers la droite = restaurer, vers la gauche =
@@ -378,7 +382,8 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   récent sert toujours à **ajouter**, jamais à écraser. Quatre au
   maximum, du plus récent. Table `destination` (migration 1 vers 2
   testée avec des données).
-- **Glisser les actions** : poignée à gauche, aucun paquet externe.
+- **Glisser les actions** : poignée à gauche (à droite depuis le 9b),
+  aucun paquet externe.
   Pour TalkBack : actions « Monter » et « Descendre ».
 
 ### Ticket 6
@@ -415,7 +420,8 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
 - **Thème** : 3 pastilles rondes, la coche sur le thème choisi. L'anneau
   de chaque pastille prend la couleur d'accent de son thème (sans cela,
   Gris foncé était presque invisible sur la carte). Rien dans la
-  référence ne dit où poser le choix : première carte de Paramètres.
+  référence ne dit où poser le choix : première carte de Paramètres
+  (deuxième depuis le 9e).
 - **Thème système : non fait.** La question reste ouverte dans la
   référence. Les trois thèmes sont choisis à la main, Bleu pigeon par
   défaut. Si vous voulez « suivre le système », il faudra décider quel
@@ -469,7 +475,8 @@ Choix faits sans l'auteur, avec la raison. À relire en revue.
   référence dit que rien ne sort sans action de l'utilisateur : la
   sauvegarde automatique d'Android envoyait les notes vers Google sans
   qu'on le demande. Conséquence : changer de téléphone ne restaure plus
-  les notes toute seule. Le remède est l'export JSON puis l'import. Pour
+  les notes toute seule. Le remède était l'export JSON puis l'import,
+  masqué depuis le 9a. Pour
   revenir en arrière, remettre `true` dans le manifeste.
 - **Build réduit** (R8 et ressources) : 2,3 Mo au lieu de 14,9 Mo. Essayé
   sur l'émulateur, aucune règle spéciale n'a été nécessaire. Le fichier

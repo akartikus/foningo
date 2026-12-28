@@ -128,6 +128,10 @@ Valeurs relevées dans `docs/penpot/Maquettes.penpot` (23/12/2026).
 - Suppression : seule l'icône corbeille (balayage) et le bouton de
   confirmation « Vider » sont en rouge, jamais de fond rouge. Contraste
   calculé : 4,8 à 5,2 en clair, 7,2 en Sombre.
+- Interrupteur éteint : contour et rond en texte secondaire, pour
+  rester visible (3:1).
+- Trois thèmes choisis à la main : Foningo ne suit pas le thème du
+  système pour le moment (décision de l'auteur).
 - Gris foncé : interface claire, texte quasi noir.
 - Sombre : interface entière sombre.
 
@@ -221,13 +225,38 @@ de grandir à 1,3 fois : cinq côte à côte ne tiennent pas au-delà
   sait pas si l'envoi a abouti et n'affiche jamais « envoyé ».
 - **Échec** : l'élément reste dans Prêts, avec un message court.
 
+### Cas particuliers
+
+En place, essayés par l'auteur sur le Galaxy S25 (28/12/2026).
+
+- **Tâche** : une seule app installée, elle s'ouvre ; plusieurs,
+  liste d'Android ; aucune, message « Aucune app de tâches ».
+- **WhatsApp absent** : message court.
+- **E-mail** : une première ligne de plus de 80 caractères est coupée
+  dans l'objet, et tout le texte va dans le corps.
+- **Ouvrir le lien** : le premier s'il y en a plusieurs ; sans lien,
+  « Pas de lien ».
+- **Transformations** : MAJUSCULES, minuscules, une seule ligne,
+  retirer les espaces en trop, liste à puces. Annulable.
+- **Markdown** : « nouveau » demande où créer le fichier ;
+  « ajouter » demande le fichier une fois puis le retient.
+
+### Prêts et Nouveau
+
+- Indice du premier Nouveau : « Écrire… ». Prêts vide : coche et
+  « Rien à traiter ».
+- Ordre par création, la plus récente en haut. Pas de date affichée.
+- Recherche sans accents ni majuscules.
+
 ### Entrée et sortie du texte
 
 - **Brouillon vide** : jamais enregistré.
 - **Réception par partage** : texte et liens, confirmation discrète
   sans quitter l'app d'origine. Le titre du lien est gardé si cette
-  app le fournit, jamais cherché sur le site.
-- **Export** : Markdown, texte, JSON.
+  app le fournit, jamais cherché sur le site. Le même texte encore
+  dans Prêts n'est pas ajouté deux fois.
+- **Export** : Markdown et texte (Prêts seulement), JSON (Prêts et
+  archive, sans les réglages).
 - **Import JSON** : ajoute aux éléments existants sans les écraser.
   Un import raté ne modifie rien. Exporter puis réimporter dans une
   app vide restitue Prêts à l'identique.
@@ -326,37 +355,20 @@ Ne pas reproposer :
 Rien ici n'est acquis. Demander à l'auteur avant de coder ce qui en
 dépend, puis déplacer la décision dans la section concernée.
 
-**Avant le ticket 1**
+**Avant la publication**
 
 - Clé de signature Play Store : où elle est gardée, qui y a accès.
+- Politique de confidentialité : texte et lieu d'hébergement.
 
 **Design à valider ou à maquetter**
 
-- Palettes Gris foncé et Sombre : valeurs identiques à la maquette, à
-  valider à l'œil sur le téléphone.
+- Palettes Gris foncé et Sombre : à valider à l'œil sur le
+  téléphone.
 - Texte secondaire `#5C6F83` (remplace `#7A8CA0`, trop clair) : à
   valider à l'œil, puis à reporter dans Penpot.
 - Icône de l'app : celle dessinée à la main reste en attendant
   l'icône définitive, que l'auteur fournira.
-- Suivre le thème du système : non, on garde les trois thèmes pour le
-  moment (décision de l'auteur).
+- Pigeon sur Prêts vide à la place de la coche : proposé, à décider
+  avec le dessin de l'icône.
 - Écran de démarrage Android 12+ blanc en Sombre : demanderait
   `core-splashscreen`, à décider.
-
-**Au ticket concerné**
-
-- **Nouveau et Prêts** : une phrase pour le premier Nouveau, une
-  pour Prêts vide, à écrire avec l'auteur.
-- **Prêts** : ordre par création ou modification, date affichée ou
-  non, recherche insensible aux accents et à la casse.
-- **Partage** : le même lien partagé deux fois crée un ou deux
-  éléments.
-- **Tâche** : plusieurs apps de tâches installées, ou aucune.
-- **WhatsApp** : app absente.
-- **E-mail** : première ligne très longue.
-- **Ouvrir le lien** : lequel s'ouvre s'il y en a plusieurs.
-- **Transformations** : liste exacte.
-- **Markdown** : choix du fichier et accès persistant (Storage
-  Access Framework).
-- **Export JSON** : décidé, il inclut l'archive et pas les réglages.
-- **Politique de confidentialité** : texte et lieu d'hébergement.
