@@ -169,22 +169,30 @@ des testeurs avant la production : à vérifier dans la console.
 Skills : `foningo-dev`, `foningo-design`
 À trancher : rien (poignée à droite et 3 s, décidés le 28/12/2026)
 
-- [ ] 9a Paramètres : masquer la carte Échange (Exporter, Importer).
+- [x] 9a Paramètres : masquer la carte Échange (Exporter, Importer).
   La sauvegarde cloud étant coupée, l'utilisateur n'aura plus aucun
   moyen de récupérer ses notes sur un autre téléphone. Mettre à jour
   `docs/reference.md`, `docs/play-store.md` (ligne « Export ») et
   `docs/confidentialite.md`.
-- [ ] 9b Paramètres, carte Actions : icônes alignées à gauche avec
+- [x] 9b Paramètres, carte Actions : icônes alignées à gauche avec
   celles des autres cartes. La poignée (48 dp) passe à droite, juste
   avant l'interrupteur.
-- [ ] 9c Message « Annuler » après archivage ou suppression : 3 s au
+- [x] 9c Message « Annuler » après archivage ou suppression : 3 s au
   lieu de 6 (`ui/Bandeau.kt`). Plus long seulement si le réglage
   d'accessibilité d'Android le demande.
-- [ ] 9d E-mail : objet et corps non pré-remplis. Attendu : ligne 1 =
+- [~] 9d E-mail : objet et corps non pré-remplis. Attendu : ligne 1 =
   objet, le reste = corps. Cause probable, non vérifiée : objet et
   corps sont passés en extras d'un `mailto:`, que certaines apps
   ignorent. Les mettre aussi dans l'adresse `mailto:`. Critère : vu
   dans l'app de courrier du Galaxy S25, avec contact et sans.
+
+Vérifié sur l'émulateur (thème Sombre) : carte Échange absente, icônes
+alignées, glisser-déposer, message « Annuler » affiché puis disparu
+(moins de 6 s, durée non chronométrée). E-mail sans contact : Gmail
+reçoit l'objet et le corps dans l'adresse.
+Non vérifié : écran de rédaction (pas de compte Gmail), e-mail avec
+contact (test unitaire seulement), réglage d'accessibilité qui allonge
+le message, thèmes clairs.
 
 ## Design à reporter dans Penpot
 
