@@ -63,9 +63,8 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] Écran Actions : Modifier, Copier, Partager
 - [x] Écran 03 : pas d'avatars ni de prénoms dans l'app (la ligne de
   récents arrive au 5d). La maquette Penpot les montre encore.
-- [~] Critère : 10 brouillons traités en moins de 2 minutes, sans menu.
-  Les moyens existent (balayer pour archiver, action puis archivage
-  automatique). Le chrono se mesure à la main sur le Galaxy S25.
+- [x] Critère : 10 brouillons traités en moins de 2 minutes, sans menu.
+  Vérifié par l'auteur sur le Galaxy S25 (28/12/2026).
 
 ### 4. Réception par partage
 
@@ -75,8 +74,8 @@ Skills : `foningo-dev`
 - [x] Critère : partager vers Foningo = ouvrir le partage Android, un
   tap sur Foningo, c'est fini (2 taps). Vérifié avec un partage
   simulé par `adb` : l'app d'origine reste devant, le titre est gardé,
-  le doublon est ignoré. Le temps réel avec YouTube reste à essayer
-  sur le Galaxy S25.
+  le doublon est ignoré. Partage depuis YouTube vérifié par l'auteur
+  sur le Galaxy S25 (28/12/2026).
 
 ### 5. Envoyer
 
@@ -94,7 +93,9 @@ archivage après E-mail, annulation après retour de l'autre app,
 glisser-déposer des actions, migration 1 vers 2 avec des données.
 Non vérifié : Calendrier (date puis agenda), Tâche (aucune app de
 tâches sur l'émulateur), Markdown (choix de fichier), Ouvrir le lien,
-Transformer (feuille et annulation). À essayer sur le Galaxy S25.
+Transformer (feuille et annulation).
+Vérifié ensuite par l'auteur sur le Galaxy S25 (28/12/2026) : ces cinq
+actions et WhatsApp.
 
 ### 6. Surfaces système
 
@@ -110,6 +111,8 @@ Skills : `foningo-dev`
   raccourci et la sélection de texte (simulée avec `adb`).
   Non vérifié : tuile sur Android 13 ou moins, redimensionnement du
   widget, widget sur un fond sombre, appui long réel sur l'icône.
+  Vérifié ensuite par l'auteur sur le Galaxy S25 (28/12/2026) : widget
+  (fond sombre, redimensionnement) et appui long sur l'icône.
 
 ### 7. Réglages et export
 
