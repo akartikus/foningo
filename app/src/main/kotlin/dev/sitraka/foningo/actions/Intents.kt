@@ -21,7 +21,7 @@ fun intentSms(texte: String, numero: String? = null) =
 
 fun intentEmail(texte: String, adresse: String? = null): Intent {
     val c = courrier(texte)
-    return Intent(Intent.ACTION_SENDTO, "mailto:${Uri.encode(adresse.orEmpty(), "@")}".toUri())
+    return Intent(Intent.ACTION_SENDTO, adresseMailto(adresse.orEmpty(), c).toUri())
         .putExtra(Intent.EXTRA_SUBJECT, c.objet)
         .putExtra(Intent.EXTRA_TEXT, c.corps)
 }

@@ -24,6 +24,13 @@ class ActionsLogiqueTest {
         assertEquals(longue + "\nSuite", c.corps)
     }
 
+    @Test fun mailtoPorteObjetEtCorps() = assertEquals(
+        "mailto:a.b%2Bc@x.fr?subject=Objet%20%26%20co&body=1%20%2B%201%0D%0Asuite",
+        adresseMailto("a.b+c@x.fr", courrier("Objet & co\n1 + 1\nsuite")),
+    )
+    @Test fun mailtoSansContact() =
+        assertEquals("mailto:?subject=Idee&body=", adresseMailto("", courrier("Idee")))
+
     // Links
     @Test fun lienHttps() = assertEquals("https://a.fr/x?y=1", premierLien("Voir https://a.fr/x?y=1 merci"))
     @Test fun lienWwwDevientHttps() = assertEquals("https://www.a.fr", premierLien("www.a.fr"))

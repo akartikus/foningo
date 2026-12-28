@@ -1,5 +1,7 @@
 package dev.sitraka.foningo.actions
 
+import java.net.URLEncoder
+
 fun premiereLigne(texte: String): String =
     texte.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }.orEmpty()
 
@@ -17,6 +19,15 @@ fun courrier(texte: String): Courrier {
     val corps = propre.substringAfter(ligne, "").trim()
     return Courrier(ligne, corps)
 }
+
+// Some mail apps ignore the extras and only read the address
+fun adresseMailto(adresse: String, c: Courrier): String {
+    val corps = c.corps.replace("\r\n", "\n").replace("\n", "\r\n")
+    return "mailto:${encoder(adresse).replace("%40", "@")}?subject=${encoder(c.objet)}&body=${encoder(corps)}"
+}
+
+// URLEncoder writes a space as "+", mail apps expect "%20"
+private fun encoder(texte: String) = URLEncoder.encode(texte, "UTF-8").replace("+", "%20")
 
 private val lien = Regex("""https?://[^\s<>"]+|www\.[^\s<>"]+""", RegexOption.IGNORE_CASE)
 
