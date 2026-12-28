@@ -174,8 +174,9 @@ minimale.
     Tâche, Markdown).
 - **04 Paramètres** :
   - Carte Thème : 3 pastilles rondes, coche sur la sélection.
-  - Carte Actions : toutes dans la même carte, poignée de glisser
-    à gauche, interrupteur à droite, même espacement partout,
+  - Carte Actions : toutes dans la même carte, icônes alignées avec
+    celles des autres cartes, poignée de glisser puis interrupteur
+    à droite, même espacement partout,
     séparateur légèrement plus épais après les 4 premières.
   - Carte Taille du texte : une seule ligne discrète, Petit, Normal,
     Grand, le choix actif en gras, les autres en gris.
@@ -302,6 +303,7 @@ Règles :
 8. **Finition** : icône pigeon, fiche Play Store FR (mots-clés
    « capture rapide », « brouillons », « notes rapides »),
    politique de confidentialité, publication.
+9. **Retours après essai** : détail dans `docs/tasks.md`.
 
 ## 9. Rejeté
 

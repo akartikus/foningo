@@ -164,6 +164,28 @@ Ce qu'il reste à faire à la main, dans l'ordre :
 Pour les comptes personnels récents, Google demande un test fermé avec
 des testeurs avant la production : à vérifier dans la console.
 
+### 9. Retours après essai (28/12/2026)
+
+Skills : `foningo-dev`, `foningo-design`
+À trancher : rien (poignée à droite et 3 s, décidés le 28/12/2026)
+
+- [ ] 9a Paramètres : masquer la carte Échange (Exporter, Importer).
+  La sauvegarde cloud étant coupée, l'utilisateur n'aura plus aucun
+  moyen de récupérer ses notes sur un autre téléphone. Mettre à jour
+  `docs/reference.md`, `docs/play-store.md` (ligne « Export ») et
+  `docs/confidentialite.md`.
+- [ ] 9b Paramètres, carte Actions : icônes alignées à gauche avec
+  celles des autres cartes. La poignée (48 dp) passe à droite, juste
+  avant l'interrupteur.
+- [ ] 9c Message « Annuler » après archivage ou suppression : 3 s au
+  lieu de 6 (`ui/Bandeau.kt`). Plus long seulement si le réglage
+  d'accessibilité d'Android le demande.
+- [ ] 9d E-mail : objet et corps non pré-remplis. Attendu : ligne 1 =
+  objet, le reste = corps. Cause probable, non vérifiée : objet et
+  corps sont passés en extras d'un `mailto:`, que certaines apps
+  ignorent. Les mettre aussi dans l'adresse `mailto:`. Critère : vu
+  dans l'app de courrier du Galaxy S25, avec contact et sans.
+
 ## Design à reporter dans Penpot
 
 Skills : `foningo-design`
@@ -175,6 +197,9 @@ Skills : `foningo-design`
 ## Hors MVP
 
 - v1.1 : parsing de dates en langage naturel (section 6)
+- v1.1 : reconnaître plus de types dans Prêts (date, etc.), avec la
+  partie déterministe. Aujourd'hui : lien, note, idée seulement
+  (`prets/TypeElement.kt`). Un lien avec l'ampoule serait un bug.
 
 ## Décisions prises en autonomie
 
