@@ -23,7 +23,7 @@ private val bleuPigeon = Couleurs(
     bordure = Color(0xFFDCE6EF),
     texte = Color(0xFF33475B),
     texteSecondaire = Color(0xFF5C6F83),
-    icones = Color(0xFF6E87A3),
+    icones = Color(0xFF2F6FB7),
     danger = Color(0xFFC62828),
 )
 

@@ -207,6 +207,8 @@ Skills : `foningo-dev`, `foningo-design`
 - [x] 9m Écran de démarrage sombre avec le thème Sombre (Android 13 et
   plus). Vu sur l'émulateur.
 - [x] 9n Nouveau : petit pigeon à côté du titre. Vu sur l'émulateur.
+- [x] 9o Bleu pigeon : accent plus vif (`#2F6FB7`), icône de l'app et
+  logo compris. Vu sur l'émulateur.
 
 Validés par l'auteur (28/12/2026) : thèmes Gris foncé et Sombre, texte
 secondaire `#5C6F83`, écran Archive.
@@ -224,6 +226,7 @@ clairs.
 Skills : `foningo-design`
 
 - [ ] Texte secondaire Bleu pigeon : `#7A8CA0` vers `#5C6F83`
+- [ ] Accent Bleu pigeon : `#6E87A3` vers `#2F6FB7`
 - [ ] 02 Prêts : bouton + rempli, pas de recherche quand c'est vide
 - [ ] 04 Paramètres : ordre des cartes, accordéon, poignée à droite,
   carte Échange retirée, interrupteurs éteints

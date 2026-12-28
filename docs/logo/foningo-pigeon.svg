@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <title>Foningo</title>
-  <g transform="translate(256 256) scale(2.2) translate(-96 -75)" fill="none" stroke="#6E87A3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(256 256) scale(2.2) translate(-96 -75)" fill="none" stroke="#2F6FB7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M46,52C46,42 53,34 63,34S80,42 80,52C80,56 83,59 88,61C104,66 122,73 140,88L160,94L138,100C130,110 116,116 100,116C70,116 48,98 46,74C45.7,68 46,61 46,52Z"/>
     <path d="M46,50L32,56L46,60"/>
     <path d="M78,80C92,74 114,78 130,92C116,100 90,100 78,80Z"/>
-    <circle cx="62" cy="50" r="4" fill="#6E87A3" stroke="none"/>
+    <circle cx="62" cy="50" r="4" fill="#2F6FB7" stroke="none"/>
   </g>
 </svg>
