@@ -203,6 +203,7 @@ Skills : `foningo-dev`, `foningo-design`
   l'émulateur.
 - [x] 9k Icône de l'app : pigeon plein avec pattes (logo dans
   `docs/logo/`). Vu sur l'émulateur.
+- [x] 9l Prêts vide : pigeon plein. Vu sur l'émulateur.
 
 Validés par l'auteur (28/12/2026) : thèmes Gris foncé et Sombre, texte
 secondaire `#5C6F83`, écran Archive.

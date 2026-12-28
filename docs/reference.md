@@ -248,8 +248,8 @@ En place, essayés par l'auteur sur le Galaxy S25 (28/12/2026).
 
 ### Prêts et Nouveau
 
-- Indice du premier Nouveau : « Écrire… ». Prêts vide : pigeon au
-  trait (esquisse, à remplacer) et « Rien à traiter ».
+- Indice du premier Nouveau : « Écrire… ». Prêts vide : pigeon
+  plein et « Rien à traiter ».
 - Ordre par création, la plus récente en haut. Pas de date affichée.
 - Recherche sans accents ni majuscules.
 

@@ -148,7 +148,7 @@ private fun Contenu(
     when {
         elements == null -> Unit
         elements.isEmpty() -> EtatVide(
-            icone = if (enRecherche) R.drawable.ic_search else R.drawable.ic_pigeon_trait,
+            icone = if (enRecherche) R.drawable.ic_search else R.drawable.ic_pigeon_vide,
             texte = stringResource(if (enRecherche) R.string.aucun_resultat else R.string.prets_vide),
             // The drawing is larger than a plain icon
             taille = if (enRecherche) 40.dp else 160.dp,
