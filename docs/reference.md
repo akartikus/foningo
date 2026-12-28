@@ -108,6 +108,8 @@ générique et un label qui la nomme, jamais par sa propre icône.
 
 - Icône de l'app : pigeon plein avec ses pattes, sans le nom.
 - Logo avec le nom : `docs/logo/foningo-logo-final.svg`.
+- Écran de démarrage : fond sombre avec le thème Sombre, à partir
+  d'Android 13. Blanc sinon.
 
 ### Thèmes
 

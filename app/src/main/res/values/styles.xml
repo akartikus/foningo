@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Start screen of Android 13+, picked from the chosen theme -->
+    <style name="DemarrageClair" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">#FFFFFF</item>
+    </style>
+    <style name="DemarrageSombre" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">#121417</item>
+    </style>
+
     <!-- Dark date picker, for the Sombre theme. Colors match theme/Couleurs.kt -->
     <style name="DialogueSombre" parent="@android:style/Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">#A9BCCD</item>

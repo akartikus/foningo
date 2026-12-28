@@ -1,6 +1,7 @@
 package dev.sitraka.foningo
 
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -20,6 +21,7 @@ import dev.sitraka.foningo.archive.ArchiveEcran
 import dev.sitraka.foningo.nouveau.NouveauEcran
 import dev.sitraka.foningo.parametres.ParametresEcran
 import dev.sitraka.foningo.prets.PretsEcran
+import dev.sitraka.foningo.theme.NomTheme
 import dev.sitraka.foningo.theme.ThemeFoningo
 import dev.sitraka.foningo.theme.couleursDe
 
@@ -44,6 +46,7 @@ class MainActivity : ComponentActivity() {
             val taille by (application as FoningoApp).reglages.tailleTexte.collectAsState()
             LaunchedEffect(theme) {
                 window.setBackgroundDrawable(ColorDrawable(couleursDe(theme).fond.toArgb()))
+                choisirEcranDemarrage(theme)
             }
             val densite = LocalDensity.current
             // Our factor is applied on top of the system font size
@@ -88,6 +91,13 @@ class MainActivity : ComponentActivity() {
             }
             }
         }
+    }
+
+    // Android keeps this for the next launches. Android 13 and later only.
+    private fun choisirEcranDemarrage(theme: NomTheme) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val style = if (theme == NomTheme.Sombre) R.style.DemarrageSombre else R.style.DemarrageClair
+        splashScreen.setSplashScreenTheme(style)
     }
 
     // The app is already open and a shortcut, the tile or the widget was used
