@@ -83,7 +83,7 @@ fun ParametresEcran(onRetour: () -> Unit) {
         CarteTexte()
         CarteActions()
         CarteReglages()
-        CarteEchange()
+        if (AFFICHER_ECHANGE) CarteEchange()
         Box(Modifier.height(32.dp))
     }
 }
@@ -101,6 +101,9 @@ private fun Carte(contenu: @Composable () -> Unit) {
 }
 
 private val HAUTEUR_LIGNE = 56.dp
+
+// Export and import are hidden for now, the code stays
+private const val AFFICHER_ECHANGE = false
 
 // One quiet row: the chosen size is darker, the others are grey
 @Composable

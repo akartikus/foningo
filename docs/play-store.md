@@ -43,7 +43,6 @@ CE QUE FONINGO FAIT
 • Notez depuis l'écran d'accueil : widget, tuile des réglages rapides, raccourcis de l'icône.
 • Recevez du texte et des liens depuis les autres applications.
 • Trois thèmes : Bleu pigeon, Gris foncé, Sombre.
-• Export en Markdown, en texte ou en JSON. Import du JSON.
 
 VOS DONNÉES RESTENT CHEZ VOUS
 • Pas de compte, pas d'inscription.

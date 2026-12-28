@@ -183,7 +183,8 @@ minimale.
   - Carte sans titre : « Ouvrir sur Prêts », « Archiver après
     action » et « Récents », simples interrupteurs sans poignée.
   - Carte Échange : Exporter (Markdown, texte, JSON) et Importer
-    (JSON).
+    (JSON). Masquée pour le moment (décision de l'auteur,
+    28/12/2026).
 - **05 Archive** (proposée puis validée par l'auteur) : balayer à
   droite restaure vers Prêts, à gauche supprime (icône rouge), « Vider »
   demande confirmation. Seul geste non annulable : vider.
@@ -273,7 +274,8 @@ Règles :
   « Nouveau » dans le menu de sélection de texte. Intent filters
   pour le partage et les raccourcis.
 - **Sauvegarde automatique Android** vers le compte Google :
-  désactivée au MVP. L'export la remplace.
+  désactivée au MVP. L'export, qui la remplaçait, est masqué : les
+  notes ne passent pas d'un téléphone à l'autre.
 - **Tests** sur le Galaxy S25 de l'auteur.
 - **Aussi hors MVP** : actions personnalisées, workspaces,
   scripting, collaboration, Wear OS, iOS, web.

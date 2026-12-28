@@ -31,13 +31,14 @@ statistiques, ni rapport de plantage, ni service tiers. Aucune donnée
 n'est transmise à l'auteur ni à personne.
 
 La sauvegarde automatique d'Android vers votre compte Google est
-désactivée pour Foningo : vos notes n'y partent pas.
+désactivée pour Foningo : vos notes n'y partent pas. En changeant de
+téléphone, elles ne sont donc pas reprises.
 
 ## Quand une note sort de l'application
 
 Seulement quand vous le décidez : en touchant une action (SMS,
-e-mail, calendrier, tâche, WhatsApp, partager, fichier Markdown…),
-ou en exportant un fichier. Le texte est alors confié à l'application
+e-mail, calendrier, tâche, WhatsApp, partager, fichier Markdown…).
+Le texte est alors confié à l'application
 ou au fichier que vous avez choisi. Cette application a sa propre
 politique de confidentialité. Foningo ne peut pas savoir si le
 message a été envoyé.
@@ -62,7 +63,7 @@ permettent pas d'envoyer quoi que ce soit.
 - Supprimer un élément, ou vider l'archive : dans l'application.
 - Tout effacer : désinstaller Foningo, ou « Stockage » puis « Effacer
   les données » dans les réglages d'Android.
-- Les fichiers que vous avez exportés vous appartiennent : Foningo ne
+- Les fichiers Markdown que vous avez créés vous appartiennent : Foningo ne
   peut pas les effacer.
 
 ## Enfants
