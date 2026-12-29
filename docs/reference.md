@@ -21,8 +21,9 @@ utiliser le nom « Drafts » pour l'app.
 - **Public** : switchers iPhone → Android ayant perdu Drafts,
   personnes qui notent plusieurs fois par jour. Hors cible :
   usage occasionnel, Google Keep suffit.
-- **Langues** : français d'abord, anglais ensuite, pour
-  l'interface comme pour le parsing de dates.
+- **Langues** : interface en anglais (par défaut) et en français,
+  selon la langue du téléphone. Parsing de dates : français
+  d'abord, anglais ensuite.
 - **Modèle** : MVP gratuit. Phase 2 : abonnement pour des services
   serveur (synchro, cloud, e-mail vers la liste, à définir).
 - Le risque principal est l'adoption, pas la technique.
@@ -51,7 +52,7 @@ utiliser le nom « Drafts » pour l'app.
      action**, **Récents**.
 10. **Interface épurée inspirée iOS**, couleurs très légères et
     discrètes, aucun bruit visuel. Seuls textes d'aide permis :
-    « Glisser pour déplacer » et les messages courts d'erreur ou
+    l'indice de Nouveau, « Glisser pour déplacer » et les messages courts d'erreur ou
     d'écran vide.
 
 ## 3. Design
@@ -225,8 +226,8 @@ de grandir à 1,3 fois : cinq côte à côte ne tiennent pas au-delà
 | Tâche | `check_box` | partage ciblé vers l'app de tâches installée | oui |
 | WhatsApp | `forum` | contact choisi ou autre personne | oui |
 | Partager | `ios_share` | | oui |
-| Markdown nouveau | `markdown_document` | crée un fichier | oui |
-| Markdown ajouter | `markdown_paste` | ajoute à un fichier | oui |
+| Nouveau Markdown | `markdown_document` | crée un fichier | oui |
+| Ajouter au Markdown | `markdown_paste` | ajoute à un fichier | oui |
 | Copier | `content_copy` | | non |
 | Ouvrir le lien | `open_in_new` | | non |
 | Transformations | `text_fields` | transformations de texte simples | non |
@@ -245,12 +246,12 @@ de grandir à 1,3 fois : cinq côte à côte ne tiennent pas au-delà
 En place, essayés par l'auteur sur le Galaxy S25 (28/12/2026).
 
 - **Tâche** : une seule app installée, elle s'ouvre ; plusieurs,
-  liste d'Android ; aucune, message « Aucune app de tâches ».
+  liste d'Android ; aucune, message « Aucune app de tâches installée ».
 - **WhatsApp absent** : message court.
 - **E-mail** : une première ligne de plus de 80 caractères est coupée
   dans l'objet, et tout le texte va dans le corps.
 - **Ouvrir le lien** : le premier s'il y en a plusieurs ; sans lien,
-  « Pas de lien ».
+  « Aucun lien trouvé ».
 - **Transformations** : MAJUSCULES, minuscules, une seule ligne,
   retirer les espaces en trop, liste à puces. Annulable.
 - **Markdown** : « nouveau » demande où créer le fichier ;
@@ -258,7 +259,8 @@ En place, essayés par l'auteur sur le Galaxy S25 (28/12/2026).
 
 ### Prêts et Nouveau
 
-- Indice du premier Nouveau : « Écrire… ». Prêts vide : pigeon
+- Indice de Nouveau : « Écrire d'abord,
+  décider après… ». Prêts vide : pigeon
   plein et « Rien à traiter ».
 - Ordre par création, la plus récente en haut. Pas de date affichée.
 - Recherche sans accents ni majuscules.
