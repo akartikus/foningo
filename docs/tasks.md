@@ -24,8 +24,8 @@ Ce fichier ne garde que l'avancement. Ne pas y recopier les règles.
 **Où on en est** : tout le MVP (tickets 1 à 9) est fait et installé
 sur le Galaxy S25. Reste la publication (section 10).
 
-**Git** : travail sur `feature/mvp`. Vérifier `git status` : à cette
-date, les derniers commits ne sont pas poussés. `feature/mvp` n'est
+**Git** : travail sur `feature/mvp`. Elle est
+poussée sur GitHub. Elle n'est
 pas fusionnée dans `master`, qui a aussi 6 commits non poussés.
 
 **À confirmer par l'auteur** sur le téléphone : les nouveaux textes,
