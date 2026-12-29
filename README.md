@@ -4,7 +4,9 @@ Application Android en Kotlin + Jetpack Compose : noter vite, puis
 envoyer la note vers une autre application.
 
 - Produit et règles : `docs/reference.md`
-- Avancement : `docs/tasks.md`
+- Avancement et reprise : `docs/tasks.md`
+- Textes de l'app : `app/src/main/res/values/` (anglais, par défaut)
+  et `values-fr/` (français). Tout texte ajouté va dans les deux.
 
 Toutes les commandes se lancent dans un terminal, depuis la racine du
 projet.
@@ -44,6 +46,19 @@ projet.
    ```bash
    adb -s RFGL22WE8PY shell am start -n dev.sitraka.foningo/.MainActivity
    ```
+
+### Sans câble (Wi-Fi)
+
+Sur le téléphone : Options de développement > Débogage sans fil. La
+première fois, associer l'ordinateur avec `adb pair` (code affiché par
+le téléphone). Ensuite, avec l'adresse et le port affichés :
+
+```bash
+adb connect 192.168.1.25:33287
+ANDROID_SERIAL=192.168.1.25:33287 ./gradlew installDebug
+```
+
+Le port change souvent : reprendre celui de l'écran.
 
 ### En cas de problème
 

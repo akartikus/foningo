@@ -31,8 +31,11 @@ comportements validés, tokens, tailles, propositions rejetées.
   - Bannis : « inbox », « capture », « routage », « envoi ».
   - Validés : Nouveau, Prêts, Envoyer, Modifier, Archiver après
     action, Récents.
-- **Pas de texte explicatif**, sauf l'indice « Glisser pour
-  déplacer » et les messages d'erreur ou d'écran vide.
+- **Pas de texte explicatif**, sauf l'indice de Nouveau,
+  « Glisser pour déplacer » et les messages d'erreur ou d'écran
+  vide.
+- Tout texte existe en anglais (`values/`) et en français
+  (`values-fr/`).
 - **Minimum visible par défaut**, le reste s'active dans les
   paramètres : actions activables et glissables (4 premières =
   favorites, reste dans le +), archivage configurable, récents
@@ -66,8 +69,8 @@ comportements validés, tokens, tailles, propositions rejetées.
   Nouveau et Actions.
 - **Paramètres** : actions dans une même carte, même espacement
   partout, séparateur légèrement plus épais après les 4
-  premières. Autres réglages dans une carte sans titre, simples
-  interrupteurs sans poignée.
+  premières. Les interrupteurs sont dans « Options avancées »,
+  repliée par défaut, sans poignée.
 - **Trois thèmes, mêmes écrans, seules les couleurs changent** :
   Bleu pigeon par défaut, Gris foncé = texte quasi noir sur
   interface claire, Sombre = interface entière sombre.

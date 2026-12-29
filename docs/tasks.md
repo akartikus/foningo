@@ -19,6 +19,24 @@ Ce fichier ne garde que l'avancement. Ne pas y recopier les règles.
   toute décision validée dans `docs/reference.md`.
 - Un ticket = un ou plusieurs commits, jamais de ticket mélangé.
 
+## Reprendre ici (29/12/2026)
+
+**Où on en est** : tout le MVP (tickets 1 à 9) est fait et installé
+sur le Galaxy S25. Reste la publication (section 10).
+
+**Git** : travail sur `feature/mvp`. Vérifier `git status` : à cette
+date, les derniers commits ne sont pas poussés. `feature/mvp` n'est
+pas fusionnée dans `master`, qui a aussi 6 commits non poussés.
+
+**À confirmer par l'auteur** sur le téléphone : les nouveaux textes,
+l'anglais, le « go » jaune.
+
+**Pas encore vu à l'écran** en anglais ni avec les nouveaux textes :
+widget, tuile, menu de sélection, messages d'erreur.
+
+**Prochaine étape** : section 10, en commençant par la clé de
+signature (décision de l'auteur).
+
 ## État
 
 Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
@@ -224,6 +242,18 @@ Confirmé par l'auteur sur le Galaxy S25 : l'e-mail est pré-rempli.
 Non vérifié : réglage d'accessibilité qui allonge le message, thèmes
 clairs.
 
+### 10. Publication (prévue à la fin, décision de l'auteur)
+
+Skills : `foningo-dev`, `foningo-design`
+
+- [ ] Clé de signature (section 0 et référence section 10)
+- [ ] Politique de confidentialité : relire `docs/confidentialite.md`,
+  choisir où l'héberger
+- [ ] Relire `docs/play-store.md`, fournir l'adresse de contact
+- [ ] Fiche Play en anglais (l'app est traduite, pas la fiche)
+- [ ] Captures d'écran, icône 512×512, image 1024×500
+- [ ] AAB signé, puis test interne
+
 ## Design à reporter dans Penpot
 
 Skills : `foningo-design`
@@ -242,6 +272,11 @@ Skills : `foningo-design`
 - v1.1 : reconnaître plus de types dans Prêts (date, etc.), avec la
   partie déterministe. Aujourd'hui : lien, note, idée seulement
   (`prets/TypeElement.kt`). Un lien avec l'ampoule serait un bug.
+
+## Idées proposées, non décidées
+
+- Fermeture animée de la ligne archivée ou supprimée
+- Vibration légère au balayage
 
 ## Décisions prises en autonomie
 
