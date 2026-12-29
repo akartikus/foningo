@@ -1,30 +1,31 @@
 # Fiche Play Store (français)
 
 Textes prêts à coller dans la Play Console. Brouillon à relire par
-l'auteur : rien n'est publié.
+l'auteur : rien n'est publié. L'app est aussi en anglais : la fiche
+anglaise reste à écrire.
 
 ## Titre (30 caractères maximum)
 
 ```
-Foningo : notes rapides
+Foningo : notes vers vos apps
 ```
 
-(23 caractères)
+(29 caractères)
 
 ## Description courte (80 caractères maximum)
 
 ```
-Notez vite, envoyez en 2 taps : SMS, e-mail, agenda, tâches. Sans compte.
+Notez et envoyez vers vos apps : SMS, e-mail, agenda, tâche, WhatsApp.
 ```
 
-(73 caractères)
+(70 caractères)
 
 ## Description complète (4000 caractères maximum)
 
 ```
 Foningo, c'est la capture rapide : vous écrivez une idée, puis vous l'envoyez au bon endroit en 1 ou 2 taps.
 
-Fini les notes oubliées dans un coin. Le texte entre vite, repart là où il doit aller, et la liste se vide.
+Fini les notes rapides oubliées dans un coin. Le texte entre vite, repart là où il doit aller, et la liste se vide.
 
 COMMENT ÇA MARCHE
 1. Ouvrez Foningo : une page blanche et le clavier, prêts à écrire.
@@ -59,7 +60,7 @@ descriptions. Les trois expressions voulues y sont :
 
 - « capture rapide » (première phrase de la description)
 - « brouillons » (liste « Ce que Foningo fait »)
-- « notes rapides » (titre)
+- « notes rapides » (deuxième paragraphe de la description)
 
 ## Catégorie et coordonnées
 
